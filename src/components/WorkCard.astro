@@ -1,0 +1,36 @@
+---
+import { ArrowLeft } from 'lucide-astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image: string;
+  href?: string;
+}
+
+const { title, description, image, href = '/works' } = Astro.props;
+---
+
+<a
+  href={href}
+  class="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-white/20 bg-ink-soft shadow-lg"
+>
+  <img
+    src={image}
+    alt={title}
+    loading="lazy"
+    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+  />
+
+  <!-- الشريط السفلي -->
+  <div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-ink/85 px-4 py-3 backdrop-blur-sm">
+    <div class="min-w-0">
+      <h3 class="truncate text-sm font-bold text-white">{title}</h3>
+      <p class="truncate text-xs text-white/70">{description}</p>
+    </div>
+
+    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-colors group-hover:bg-brand-dark">
+      <ArrowLeft class="h-4 w-4" />
+    </span>
+  </div>
+</a>

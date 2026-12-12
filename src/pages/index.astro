@@ -1,7 +1,88 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import WorkCard from '../components/WorkCard.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { CodeXml, ShieldCheck, Headphones, BrainCircuit, Cog, CloudUpload, ArrowLeft } from 'lucide-astro';
+
+const services = [
+  { title: 'تطوير تطبيقات الويب', description: 'مواقع وتطبيقات ويب احترافية', icon: CodeXml },
+  { title: 'المنصات الإلكترونية', description: 'متاجر ومنصات تجارة رقمية', icon: ShieldCheck },
+  { title: 'الدعم الفني', description: 'دعم مستمر لإنجاح مشروعك', icon: Headphones },
+  { title: 'حلول الذكاء الاصطناعي', description: 'تقنية أعمال بذكاء', icon: BrainCircuit },
+  { title: 'الأنظمة الإدارية', description: 'حلول مخصصة لإدارة عملك', icon: Cog },
+  { title: 'الحوسبة السحابية', description: 'بنية تقنية آمنة وموثوقة', icon: CloudUpload },
+];
+
+const works = [
+  { title: 'لوحة تحليلات الأعمال', description: 'تقارير ذكية لاتخاذ قرارات أفضل', image: '/images/work-4.jpg' },
+  { title: 'متجر إلكتروني متكامل', description: 'تجربة تسوق مميزة', image: '/images/work-1.jpg' },
+  { title: 'منصة التعليم الذكي', description: 'تعليم أفضل لمستقبل أذكى', image: '/images/work-2.jpg' },
+  { title: 'نظام إدارة المستشفيات', description: 'حلول طبية متكاملة', image: '/images/work-1.jpg' },
+];
+
+const posts = [
+  { title: 'كيف تستفيد من الذكاء الاصطناعي في أعمالك؟', date: '20 نوفمبر 2024', image: '/images/blog-3.jpg' },
+  { title: 'مقدمة في تطوير تطبيقات الويب الحديثة', date: '02 ديسمبر 2024', image: '/images/blog-2.jpg' },
+  { title: 'أفضل ممارسات أمان المواقع والتطبيقات', date: '12 ديسمبر 2024', image: '/images/blog-3.jpg' },
+];
 ---
 
-<MainLayout title="أفق | الرئيسية">
-  <h1 class="p-8 text-3xl font-bold text-[--color-primary]">مرحباً بك في أفق</h1>
+<MainLayout title="OFOQ | شريكك التقني نحو المستقبل">
+  <!-- الهيرو -->
+  <Hero />
+
+  <!-- خدماتنا -->
+  <section class="bg-white py-14">
+    <div class="mx-auto max-w-7xl px-4 lg:px-8">
+      <SectionTitle title="خدماتنا" subtitle="نطور ونقدم أفضل الحلول التقنية في مختلف المجالات" />
+
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((service) => <ServiceCard {...service} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- أخر أعمالنا -->
+  <section class="bg-ink py-14">
+    <div class="mx-auto max-w-7xl px-4 lg:px-8">
+      <div class="relative">
+        <SectionTitle dark title="أخر أعمالنا" subtitle="مشاريع نعتز بها ونشاركم نجاحنا" />
+
+        <a
+          href="/works"
+          class="mx-auto mt-6 flex w-fit items-center gap-2 rounded-full border border-white/40 px-5 py-2 text-sm font-medium text-white transition-colors hover:border-brand hover:text-brand sm:absolute sm:left-0 sm:top-1/2 sm:mx-0 sm:mt-0 sm:-translate-y-1/2"
+        >
+          <span>عرض جميع الأعمال</span>
+          <ArrowLeft class="h-4 w-4" />
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {works.map((work) => <WorkCard {...work} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- أخر مدوناتنا -->
+  <section class="bg-surface py-14">
+    <div class="mx-auto max-w-7xl px-4 lg:px-8">
+      <div class="relative">
+        <SectionTitle title="أخر مدوناتنا" subtitle="مقالات وأفكار تقنية تهمك" />
+
+        <a
+          href="/blog"
+          class="mx-auto mt-6 flex w-fit items-center gap-2 rounded-full border border-brand px-5 py-2 text-sm font-medium text-brand transition-colors hover:bg-brand hover:text-white sm:absolute sm:left-0 sm:top-1/2 sm:mx-0 sm:mt-0 sm:-translate-y-1/2"
+        >
+          <span>عرض جميع المقالات</span>
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => <BlogCard {...post} />)}
+      </div>
+    </div>
+  </section>
 </MainLayout>

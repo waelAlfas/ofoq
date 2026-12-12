@@ -1,0 +1,124 @@
+---
+import { Linkedin, Youtube, Twitter, Github, MapPin, Mail, Phone } from 'lucide-astro';
+
+const quickLinks = [
+  { href: '/', label: 'الرئيسية' },
+  { href: '/about', label: 'من نحن' },
+  { href: '/services', label: 'خدماتنا' },
+  { href: '/works', label: 'أعمالنا' },
+  { href: '/blog', label: 'المدونة' },
+];
+
+const services = [
+  { href: '/services', label: 'تطوير الويب' },
+  { href: '/services', label: 'الأنظمة الإدارية' },
+  { href: '/services', label: 'الحوسبة السحابية' },
+  { href: '/services', label: 'الذكاء الاصطناعي' },
+  { href: '/services', label: 'الدعم الفني' },
+];
+
+const socials = [
+  { href: '#', label: 'LinkedIn', icon: Linkedin },
+  { href: '#', label: 'YouTube', icon: Youtube },
+  { href: '#', label: 'X', icon: Twitter },
+  { href: '#', label: 'GitHub', icon: Github },
+];
+---
+
+<footer class="bg-ink text-white">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-5 lg:px-8">
+    <!-- النشرة البريدية -->
+    <div>
+      <h3 class="mb-3 text-sm font-bold">اشترك في نشرتنا البريدية</h3>
+      <p class="mb-4 text-xs text-white/70">ليصلك كل جديد من أخبار وفعالياتنا</p>
+      <form class="flex overflow-hidden rounded-lg bg-white">
+        <input
+          type="email"
+          placeholder="أدخل بريدك الإلكتروني"
+          class="min-w-0 flex-1 px-3 py-2.5 text-xs text-ink outline-none"
+        />
+        <button type="submit" class="bg-brand px-4 text-xs font-bold text-white hover:bg-brand-dark">
+          اشتراك
+        </button>
+      </form>
+    </div>
+
+    <!-- تواصل معنا -->
+    <div>
+      <h3 class="mb-4 text-sm font-bold">تواصل معنا</h3>
+      <ul class="space-y-3 text-xs text-white/80">
+        <li class="flex items-center gap-2">
+          <MapPin class="h-4 w-4 text-brand" />
+          <span>اليمن - صنعاء</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <Mail class="h-4 w-4 text-brand" />
+          <span>info@ofoq.com</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <Phone class="h-4 w-4 text-brand" />
+          <span dir="ltr">+967 770 000 000</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- خدماتنا -->
+    <div>
+      <h3 class="mb-4 text-sm font-bold">خدماتنا</h3>
+      <ul class="space-y-3 text-xs text-white/80">
+        {
+          services.map(({ href, label }) => (
+            <li>
+              <a href={href} class="transition-colors hover:text-brand">{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- روابط سريعة -->
+    <div>
+      <h3 class="mb-4 text-sm font-bold text-brand">روابط سريعة</h3>
+      <ul class="space-y-3 text-xs text-white/80">
+        {
+          quickLinks.map(({ href, label }) => (
+            <li>
+              <a href={href} class="transition-colors hover:text-brand">{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- الشعار + التواصل الاجتماعي -->
+    <div>
+      <img src="/images/logo.png" alt="OFOQ Technology Solutions" class="mb-4 h-12 w-auto" />
+      <p class="mb-5 text-xs text-white/80">معاً نحو مستقبل رقمي أفضل</p>
+      <div class="flex gap-3">
+        {
+          socials.map(({ href, label, icon: Icon }) => (
+            <a
+              href={href}
+              aria-label={label}
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 transition-colors hover:border-brand hover:text-brand"
+            >
+              <Icon class="h-4 w-4" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- الشريط السفلي -->
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-white/70 sm:flex-row lg:px-8">
+      <p>© جميع الحقوق محفوظة لشركة OFOQ Technology Solutions</p>
+      <div class="flex items-center gap-4">
+        <a href="/terms" class="hover:text-brand">الشروط والأحكام</a>
+        <span class="text-white/30">|</span>
+        <a href="/privacy" class="hover:text-brand">سياسة الخصوصية</a>
+      </div>
+    </div>
+  </div>
+</footer>

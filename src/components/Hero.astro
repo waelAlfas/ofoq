@@ -1,0 +1,75 @@
+---
+import { ArrowLeft, ArrowRight } from 'lucide-astro';
+---
+
+<section class="relative isolate overflow-hidden bg-slate-100">
+  <!-- صورة الخلفية ممتدة على كامل القسم كما في التصميم -->
+  <img
+    src="/images/hero-bg.jpg"
+    alt="حلول تقنية متكاملة"
+    class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+  />
+
+  <!-- تدرج أبيض ناعم من جهة اليمين فقط خلف النصوص مع إبقاء صورة اللابتوب في اليسار واضحة تماماً -->
+  <div
+    class="absolute inset-0 -z-10 bg-gradient-to-l from-white via-white/85 via-40% to-transparent"
+  ></div>
+
+  <div class="mx-auto flex min-h-[680px] max-w-7xl items-center px-4 pb-32 pt-36 lg:px-8">
+    <!-- محاذاة النص في جهة اليمين (RTL) -->
+    <div class="w-full max-w-xl text-right">
+      <!-- العبارة الصغيرة -->
+      <div class="mb-5 flex items-center gap-3">
+        <span class="h-0.5 w-12 bg-brand"></span>
+        <span class="text-sm font-semibold text-ink">شريكك التقني نحو المستقبل</span>
+      </div>
+
+      <!-- العنوان -->
+      <h1 class="text-4xl font-extrabold leading-tight text-ink sm:text-5xl lg:text-6xl">
+        نحو مستقبل رقمي
+        <span class="mt-2 block text-brand">أكثر ذكاءً وابتكاراً</span>
+      </h1>
+
+      <!-- الفقرة -->
+      <p class="mt-6 text-lg leading-relaxed text-ink/85">
+        نقدم حلولاً برمجية متكاملة تساعد الشركات والمؤسسات على تطوير أعمالها وتحقيق التميز في عالم التكنولوجيا.
+      </p>
+
+      <!-- الزر -->
+      <a
+        href="/contact"
+        class="mt-8 inline-flex items-center gap-3 rounded-full bg-brand px-8 py-3.5 text-lg font-bold text-white shadow-lg shadow-brand/30 transition-all hover:bg-brand-dark"
+      >
+        <span>تواصل معنا</span>
+        <ArrowLeft class="h-5 w-5" />
+      </a>
+
+      <!-- نقاط السلايدر -->
+      <div class="mt-10 flex items-center gap-2">
+        <span class="h-3 w-3 rounded-full bg-brand"></span>
+        <span class="h-3 w-3 rounded-full bg-slate-300"></span>
+        <span class="h-3 w-3 rounded-full bg-slate-300"></span>
+        <span class="h-3 w-3 rounded-full bg-slate-300"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- المنحنى الأبيض والبرتقالي في الأسفل -->
+  <svg
+    class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-24 w-full sm:h-28"
+    viewBox="0 0 1440 120"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <!-- الخط البرتقالي المنحني -->
+    <path
+      d="M0,75 C420,125 980,95 1440,15 L1440,35 C980,115 420,138 0,90 Z"
+      fill="#f26a1b"
+    ></path>
+    <!-- الموجة البيضاء السفلية -->
+    <path
+      d="M0,120 L0,88 C420,135 980,110 1440,30 L1440,120 Z"
+      fill="#ffffff"
+    ></path>
+  </svg>
+</section>
