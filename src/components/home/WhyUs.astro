@@ -14,12 +14,14 @@ const items = [
 <Section tone="surface">
   <SectionTitle title="لماذا تختار أفق؟" subtitle="نعمل كشريك تقني لك، لا كمنفّذ يسلّم الملفات ويغيب." />
 
-  <div class="mt-14 grid gap-px bg-line sm:grid-cols-2">
+  <div class="mt-14 grid gap-6 sm:grid-cols-2" data-stagger>
     {
       items.map((item) => (
-        <div class="bg-surface p-8 md:p-10">
-          <Icon name={item.icon} class="h-9 w-9 text-primary" />
-          <h3 class="mt-5 text-xl font-bold">{item.title}</h3>
+        <div class="spotlight group rounded-3xl p-8 md:p-10">
+          <span class="grid h-14 w-14 place-items-center rounded-2xl bg-primary/10 text-primary transition-all duration-500 group-hover:rotate-6 group-hover:bg-primary group-hover:text-white">
+            <Icon name={item.icon} class="h-7 w-7" />
+          </span>
+          <h3 class="mt-6 text-xl font-bold">{item.title}</h3>
           <p class="mt-2 max-w-md leading-8 text-muted">{item.text}</p>
         </div>
       ))

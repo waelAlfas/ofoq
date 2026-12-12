@@ -4,7 +4,7 @@ const centered = align === "center";
 ---
 
 <div class:list={["max-w-2xl", centered && "mx-auto text-center", className]}>
-  <span class:list={["mb-5 block h-1 w-14 -skew-x-12 bg-primary", centered && "mx-auto"]}></span>
+  <span class:list={["mb-5 block h-1 w-12 rounded-full bg-primary", centered && "mx-auto"]}></span>
   <h2 class="text-3xl font-bold leading-snug md:text-4xl">{title}</h2>
   {subtitle && <p class="mt-4 text-lg leading-8 text-muted">{subtitle}</p>}
 </div>

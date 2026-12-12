@@ -1,7 +1,7 @@
 ---
 import Container from "./Container.astro";
 
-// tone: "default" (خلفية الصفحة) أو "surface" (خلفية أفتح قليلاً للفصل بين الأقسام)
+// tone: "default" أو "surface" (شريط زجاجي فاتح للفصل بين الأقسام)
 const { id, tone = "default", class: className = "" } = Astro.props;
 ---
 
@@ -9,7 +9,7 @@ const { id, tone = "default", class: className = "" } = Astro.props;
   id={id}
   class:list={[
     "py-20 md:py-28",
-    tone === "surface" && "border-y border-line bg-surface",
+    tone === "surface" && "border-y border-white/70 bg-white/50",
     className,
   ]}
 >

@@ -10,16 +10,16 @@ const { services } = Astro.props;
 <Section>
   <div class="grid gap-12 lg:grid-cols-12">
     <div class="lg:col-span-5">
-      <div class="lg:sticky lg:top-28">
+      <div class="lg:sticky lg:top-32">
         <SectionTitle
           title="خدمات تغطي رحلة منتجك كاملة"
           subtitle="من التصميم والتطوير إلى الاستضافة والدعم، تجد عندنا ما يحتاجه مشروعك في مكان واحد."
         />
-        <Button href="/services" variant="outline" class="mt-8">كل الخدمات</Button>
+        <Button href="/services" variant="outline" class="mt-8" arrow>كل الخدمات</Button>
       </div>
     </div>
 
-    <div class="border-t border-line lg:col-span-7">
+    <div class="space-y-1 lg:col-span-7" data-stagger>
       {services.map((service) => <ServiceCard service={service} variant="row" />)}
     </div>
   </div>

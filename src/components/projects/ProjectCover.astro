@@ -1,0 +1,71 @@
+---
+// غلاف المشروع: صورة حقيقية إن وُجدت، وإلا نافذة تجريدية بلون المشروع
+const { project, class: className = "" } = Astro.props;
+const accent = project.accent ?? "#ff7a00";
+---
+
+{
+  project.cover ? (
+    <img
+      src={project.cover}
+      alt={project.title}
+      class:list={["h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105", className]}
+      loading="lazy"
+    />
+  ) : (
+    <div class:list={["pcover", className]} style={`--accent:${accent}`} aria-hidden="true">
+      <span class="pcover__glow"></span>
+      <div class="pcover__win">
+        <div class="pcover__bar"><i></i><i></i><i></i></div>
+        <div class="pcover__body">
+          <b class="pcover__hero"></b>
+          <b class="pcover__line"></b>
+          <b class="pcover__line pcover__line--s"></b>
+          <div class="pcover__cols"><b></b><b></b><b></b></div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .pcover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(70% 90% at 85% 10%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
+      radial-gradient(60% 80% at 10% 100%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+      #eef0f9;
+  }
+  .pcover__glow {
+    position: absolute;
+    width: 55%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+    filter: blur(60px);
+  }
+  .pcover__win {
+    position: relative;
+    width: 62%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 30px 50px -26px rgb(20 20 27 / 0.45), 0 0 0 1px rgb(20 20 27 / 0.06);
+    transition: transform 0.9s var(--ease-out-expo);
+  }
+  :global(.group:hover) .pcover__win { transform: translateY(-8px) scale(1.04); }
+  .pcover__bar { display: flex; gap: 4px; padding: 8px 10px; background: #f4f4f9; }
+  .pcover__bar i { width: 6px; height: 6px; border-radius: 50%; background: #d8d8e2; }
+  .pcover__bar i:first-child { background: var(--accent); }
+  .pcover__body { display: grid; gap: 7px; padding: 10px; }
+  .pcover__body b { display: block; border-radius: 5px; background: #e9e9f1; }
+  .pcover__hero { height: 34px; background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 25%, #fff), color-mix(in srgb, var(--accent) 55%, #fff)) !important; }
+  .pcover__line { height: 7px; width: 88%; }
+  .pcover__line--s { width: 55%; }
+  .pcover__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .pcover__cols b { height: 26px; background: #f0f0f6; }
+</style>

@@ -4,12 +4,14 @@ import PageHeader from "../components/ui/PageHeader.astro";
 import Section from "../components/ui/Section.astro";
 import Button from "../components/ui/Button.astro";
 import Icon from "../components/ui/Icon.astro";
-import { site } from "../config/site.js";
+import FAQ from "../components/common/FAQ.astro";
+import { site, waLink } from "../config/site.js";
 import { getAllServices } from "../services/serviceService.js";
 
 const services = await getAllServices();
+const waNumber = site.contact.phone.replace(/\D/g, "");
 const field =
-  "w-full border border-line bg-surface px-4 py-3 text-ink placeholder:text-muted/70 focus:border-primary focus:outline-none";
+  "w-full rounded-2xl border border-line bg-white/90 px-4 py-3.5 text-ink transition-all duration-300 placeholder:text-muted/70 focus:border-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/15";
 
 const info = [
   { icon: "mail", label: "البريد الإلكتروني", value: site.contact.email, href: `mailto:${site.contact.email}`, ltr: true },
@@ -28,27 +30,40 @@ const info = [
 
   <Section>
     <div class="grid gap-12 lg:grid-cols-5">
-      <ul class="space-y-8 lg:col-span-2">
-        {
-          info.map((item) => (
-            <li class="flex items-start gap-4">
-              <span class="grid h-12 w-12 shrink-0 place-items-center bg-surface-2 text-primary">
-                <Icon name={item.icon} />
-              </span>
-              <div>
-                <p class="text-sm text-muted">{item.label}</p>
-                {item.href ? (
-                  <a href={item.href} class="font-bold hover:text-primary" dir={item.ltr ? "ltr" : undefined}>{item.value}</a>
-                ) : (
-                  <p class="font-bold">{item.value}</p>
-                )}
-              </div>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="space-y-8 lg:col-span-2">
+        <a href={waLink("مرحباً، أرغب بالاستفسار عن مشروع.")} target="_blank" rel="noopener" class="group flex items-center gap-4 rounded-3xl bg-gradient-to-br from-[#2ee27a] to-[#1fb855] p-6 text-white shadow-[0_24px_44px_-22px_rgba(31,184,85,0.7)] transition-transform duration-500 hover:-translate-y-1">
+          <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/20">
+            <Icon name="chat" class="h-7 w-7" />
+          </span>
+          <span class="flex-1">
+            <span class="block text-lg font-bold">أسرع طريقة للتواصل</span>
+            <span class="block text-white/85">تحدث معنا مباشرة على واتساب</span>
+          </span>
+          <Icon name="arrow" class="h-5 w-5 transition-transform duration-500 group-hover:-translate-x-1.5" />
+        </a>
 
-      <form id="contact-form" class="cut space-y-5 bg-surface p-8 md:p-10 lg:col-span-3" novalidate>
+        <ul class="space-y-7" data-stagger>
+          {
+            info.map((item) => (
+              <li class="flex items-start gap-4">
+                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
+                  <Icon name={item.icon} />
+                </span>
+                <div>
+                  <p class="text-sm text-muted">{item.label}</p>
+                  {item.href ? (
+                    <a href={item.href} class="font-bold transition-colors hover:text-primary-dark" dir={item.ltr ? "ltr" : undefined}>{item.value}</a>
+                  ) : (
+                    <p class="font-bold">{item.value}</p>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <form id="contact-form" class="glass space-y-5 rounded-[2rem] p-8 md:p-10 lg:col-span-3" novalidate>
         <div class="grid gap-5 sm:grid-cols-2">
           <div>
             <label for="name" class="mb-2 block font-medium">الاسم</label>
@@ -76,35 +91,55 @@ const info = [
 
         <p id="form-status" class="min-h-6 text-sm" role="status" aria-live="polite"></p>
 
-        <Button type="submit" size="lg">أرسل الطلب</Button>
+        <div class="flex flex-wrap gap-3">
+          <Button type="submit" size="lg" arrow>أرسل الطلب</Button>
+          <Button type="button" id="wa-send" variant="whatsapp" size="lg">أرسل عبر واتساب</Button>
+        </div>
       </form>
     </div>
   </Section>
+
+  <FAQ tone="surface" />
 </MainLayout>
 
-<script define:vars={{ email: site.contact.email }}>
-  // مؤقتاً: يفتح تطبيق البريد برسالة جاهزة. عند ربط الباك اند نستبدله بـ client.post("/contact", data)
+<script define:vars={{ email: site.contact.email, waNumber }}>
+  // مؤقتاً: البريد يفتح تطبيق البريد، وواتساب يفتح محادثة برسالة جاهزة.
+  // عند ربط الباك اند نستبدل البريد بـ client.post("/contact", data)
   const form = document.getElementById("contact-form");
   const status = document.getElementById("form-status");
   const select = document.getElementById("service");
+  const waBtn = document.getElementById("wa-send");
 
   const preset = new URLSearchParams(location.search).get("service");
   if (preset && select && [...select.options].some((o) => o.value === preset)) select.value = preset;
 
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
+  function collect() {
     const data = Object.fromEntries(new FormData(form));
-
     if (!data.name?.trim() || !data.contact?.trim() || !data.message?.trim()) {
       status.textContent = "يرجى تعبئة الاسم ووسيلة التواصل وتفاصيل المشروع.";
-      status.className = "min-h-6 text-sm text-primary";
-      return;
+      status.className = "min-h-6 text-sm font-medium text-primary-dark";
+      return null;
     }
+    const serviceLabel = select.value ? select.options[select.selectedIndex].text : "غير محددة";
+    return {
+      text: `الاسم: ${data.name}\nوسيلة التواصل: ${data.contact}\nالخدمة: ${serviceLabel}\n\n${data.message}`,
+    };
+  }
 
-    const serviceLabel = select.options[select.selectedIndex]?.text ?? "";
-    const body = `الاسم: ${data.name}\nوسيلة التواصل: ${data.contact}\nالخدمة: ${serviceLabel}\n\n${data.message}`;
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent("طلب جديد من الموقع")}&body=${encodeURIComponent(body)}`;
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const r = collect();
+    if (!r) return;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent("طلب جديد من الموقع")}&body=${encodeURIComponent(r.text)}`;
     status.textContent = "تم تجهيز رسالتك في تطبيق البريد. اضغط إرسال هناك لإتمام الطلب.";
+    status.className = "min-h-6 text-sm text-muted";
+  });
+
+  waBtn?.addEventListener("click", () => {
+    const r = collect();
+    if (!r) return;
+    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(r.text)}`, "_blank", "noopener");
+    status.textContent = "تم فتح واتساب برسالتك جاهزة. اضغط إرسال هناك.";
     status.className = "min-h-6 text-sm text-muted";
   });
 </script>

@@ -7,13 +7,13 @@ import ProjectCard from "../projects/ProjectCard.astro";
 const { projects } = Astro.props;
 ---
 
-<Section tone="surface">
+<Section>
   <div class="flex flex-wrap items-end justify-between gap-6">
     <SectionTitle title="نماذج توضيحية" subtitle="أمثلة لمشاريع رقمية في مجالات مختلفة." />
-    <Button href="/projects" variant="outline">كل المشاريع</Button>
+    <Button href="/projects" variant="outline" arrow>كل المشاريع</Button>
   </div>
 
-  <div class="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+  <div class="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3" data-stagger>
     {projects.map((project) => <ProjectCard project={project} />)}
   </div>
 </Section>

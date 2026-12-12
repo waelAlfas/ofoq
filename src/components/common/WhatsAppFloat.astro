@@ -1,0 +1,68 @@
+---
+import Icon from "../ui/Icon.astro";
+import { waLink } from "../../config/site.js";
+---
+
+<a
+  href={waLink("مرحباً، أرغب بالاستفسار عن مشروع.")}
+  target="_blank"
+  rel="noopener"
+  class="wa-float"
+  aria-label="تحدث معنا على واتساب"
+>
+  <span class="wa-float__label">تحدث معنا</span>
+  <span class="wa-float__icon"><Icon name="chat" class="h-6 w-6" /></span>
+</a>
+
+<style>
+  .wa-float {
+    position: fixed;
+    inset-inline-end: 1.1rem;
+    inset-block-end: 1.1rem;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    animation: wa-in 0.9s var(--ease-out-expo) 2.2s both;
+  }
+  .wa-float__icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(135deg, #2ee27a, #1fb855);
+    box-shadow: 0 14px 28px -10px rgb(31 184 85 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.4);
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .wa-float__icon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid #2ee27a;
+    animation: wa-ring 2.6s ease-out infinite;
+  }
+  .wa-float__label {
+    padding: 0.45rem 0.95rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    background: rgb(255 255 255 / 0.92);
+    box-shadow: 0 10px 24px -14px rgb(20 20 27 / 0.4);
+    opacity: 0;
+    transform: translateX(10px);
+    pointer-events: none;
+    transition: opacity 0.4s, transform 0.5s var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .wa-float:hover .wa-float__icon { transform: scale(1.08) rotate(-6deg); }
+    .wa-float:hover .wa-float__label { opacity: 1; transform: none; }
+  }
+  @keyframes wa-in { from { opacity: 0; transform: scale(0.4) translateY(20px); } to { opacity: 1; transform: none; } }
+  @keyframes wa-ring { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
+  @media (prefers-reduced-motion: reduce) { .wa-float__icon::before { display: none; } }
+</style>

@@ -1,105 +1,22 @@
 ---
-import Icon from "./Icon.astro";
-
-// variant: primary | outline | dark      size: sm | md | lg
-// arrow:   false لإخفاء السهم (مثلاً في أزرار الإرسال إن أردت)
-const { href, variant = "primary", size = "md", arrow = true, class: className = "", ...rest } = Astro.props;
-
+// variant: primary | outline | dark | glass | whatsapp   —   size: sm | md | lg
+// arrow: يضيف سهماً يتحرك عند التمرير
+const { href, variant = "primary", size = "md", arrow = false, class: className = "", type, ...rest } = Astro.props;
 const Tag = href ? "a" : "button";
 ---
 
-<Tag href={href} class:list={["btn", `btn-${variant}`, `btn-${size}`, className]} {...rest}>
-  <span class="btn-label"><slot /></span>
+<Tag
+  href={href}
+  type={href ? undefined : (type ?? "button")}
+  class:list={["btn", `btn--${variant}`, `btn--${size}`, className]}
+  {...rest}
+>
+  <slot />
   {
     arrow && (
-      <span class="btn-arrow" aria-hidden="true">
-        <Icon name="arrow" class="btn-arrow-icon" />
-        <Icon name="arrow" class="btn-arrow-icon" />
-      </span>
+      <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M12 5l-7 7 7 7" />
+      </svg>
     )
   }
 </Tag>
-
-<style is:global>
-  .btn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    border-radius: 9999px;
-    font-weight: 700;
-    line-height: 1;
-    white-space: nowrap;
-    cursor: pointer;
-    overflow: hidden;
-    transition:
-      background-color 0.4s var(--ease-out-expo),
-      border-color 0.4s var(--ease-out-expo),
-      color 0.4s var(--ease-out-expo),
-      box-shadow 0.5s var(--ease-out-expo),
-      transform 0.4s var(--ease-out-expo);
-  }
-  .btn:active {
-    transform: scale(0.97);
-  }
-
-  /* الأحجام */
-  .btn-sm { padding: 0.65rem 1.3rem; font-size: 0.875rem; gap: 0.5rem; }
-  .btn-md { padding: 0.9rem 1.8rem; font-size: 1rem; }
-  .btn-lg { padding: 1.1rem 2.2rem; font-size: 1.1rem; }
-
-  /* الأنواع */
-  .btn-primary {
-    background: var(--color-primary);
-    color: #0a0a0b;
-  }
-  .btn-primary:hover {
-    background: var(--color-primary-light);
-    box-shadow: 0 12px 32px -12px rgb(255 122 0 / 0.75);
-  }
-  .btn-outline {
-    border: 1px solid rgb(20 20 27 / 0.22);
-    background: rgb(255 255 255 / 0.55);
-    color: var(--color-ink);
-  }
-  .btn-outline:hover {
-    border-color: var(--color-primary);
-    background: #fff;
-    color: var(--color-primary-dark);
-  }
-  .btn-dark {
-    background: #000;
-    color: #fff;
-  }
-  .btn-dark:hover {
-    background: #26262c;
-  }
-
-  /* السهم: الأول يخرج لليسار والثاني يدخل من اليمين (اتجاه "التقدّم" في العربية) */
-  .btn-arrow {
-    display: inline-grid;
-    flex-shrink: 0;
-    width: 1.15em;
-    height: 1.15em;
-    overflow: hidden;
-  }
-  .btn-arrow-icon {
-    grid-area: 1 / 1;
-    width: 100%;
-    height: 100%;
-    stroke-width: 2.25;
-    transition: transform 0.55s var(--ease-out-expo);
-  }
-  .btn-arrow-icon:nth-child(2) {
-    transform: translateX(170%);
-  }
-  .btn:hover .btn-arrow-icon:nth-child(1),
-  .btn:focus-visible .btn-arrow-icon:nth-child(1) {
-    transform: translateX(-170%);
-  }
-  .btn:hover .btn-arrow-icon:nth-child(2),
-  .btn:focus-visible .btn-arrow-icon:nth-child(2) {
-    transform: translateX(0);
-  }
-</style>

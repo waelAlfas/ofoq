@@ -1,0 +1,82 @@
+---
+import Section from "../ui/Section.astro";
+import SectionTitle from "../ui/SectionTitle.astro";
+import Icon from "../ui/Icon.astro";
+import { faqs } from "../../data/content.js";
+
+const {
+  title = "أسئلة شائعة",
+  subtitle = "إجابات سريعة على ما يسأله أغلب عملائنا قبل البدء.",
+  items = faqs,
+  tone = "default",
+} = Astro.props;
+---
+
+<Section tone={tone}>
+  <div class="grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-32">
+        <SectionTitle title={title} subtitle={subtitle} />
+      </div>
+    </div>
+
+    <div class="faq space-y-3 lg:col-span-8" data-stagger>
+      {
+        items.map((item, i) => (
+          <details class="faq__item" open={i === 0}>
+            <summary>
+              <span>{item.q}</span>
+              <span class="faq__icon"><Icon name="chevron" class="h-5 w-5" /></span>
+            </summary>
+            <p class="faq__body">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</Section>
+
+<style>
+  .faq__item {
+    border-radius: 1.5rem;
+    background: rgb(255 255 255 / 0.78);
+    box-shadow: 0 16px 34px -26px rgb(20 20 27 / 0.3), inset 0 0 0 1px rgb(20 20 27 / 0.05);
+    transition: box-shadow 0.5s var(--ease-out-expo), background-color 0.3s;
+  }
+  .faq__item[open] {
+    background: #fff;
+    box-shadow: 0 26px 50px -28px rgb(255 122 0 / 0.35), inset 0 0 0 1px rgb(255 122 0 / 0.3);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .faq__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    color: var(--color-primary-dark);
+    background: rgb(255 122 0 / 0.1);
+    transition: transform 0.6s var(--ease-out-expo), background-color 0.3s, color 0.3s;
+  }
+  .faq__item[open] .faq__icon { transform: rotate(180deg); background: var(--color-primary); color: #fff; }
+  .faq__body {
+    padding: 0 1.5rem 1.5rem;
+    max-width: 44rem;
+    line-height: 2;
+    color: var(--color-muted);
+  }
+  .faq__item[open] .faq__body { animation: faq-in 0.7s var(--ease-out-expo) both; }
+  @keyframes faq-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+</style>

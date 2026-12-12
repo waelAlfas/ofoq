@@ -6,9 +6,10 @@ import "@fontsource/ibm-plex-sans-arabic/700.css";
 import SEO from "../components/common/SEO.astro";
 import Header from "../components/common/Header.astro";
 import Footer from "../components/common/Footer.astro";
+import WhatsAppFloat from "../components/common/WhatsAppFloat.astro";
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
   image?: string;
 }
@@ -28,19 +29,18 @@ const { title, description, image } = Astro.props;
 
     <SEO title={title} description={description} image={image} />
 
-    <!-- يُنفَّذ قبل رسم الصفحة: يفعّل أنماط الحركة فقط عند توفر JavaScript، فلا يختفي المحتوى أبداً إن تعطّل -->
+    <!-- يفعّل أنماط الحركة فقط عند توفر JavaScript، فلا يختفي المحتوى إن تعطّل -->
     <script is:inline>
       document.documentElement.classList.add("js");
     </script>
   </head>
 
   <body class="flex min-h-screen flex-col">
-    <!-- شريط تقدم القراءة -->
     <div class="scroll-progress" aria-hidden="true"></div>
 
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-60 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:font-bold focus:text-black"
+      class="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-60 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:font-bold focus:text-white"
     >
       تخطَّ إلى المحتوى
     </a>
@@ -50,6 +50,7 @@ const { title, description, image } = Astro.props;
       <slot />
     </main>
     <Footer />
+    <WhatsAppFloat />
   </body>
 </html>
 
@@ -68,7 +69,7 @@ const { title, description, image } = Astro.props;
     );
     box-shadow: 0 0 12px rgb(255 122 0 / 0.6);
     transform: scaleX(var(--progress, 0));
-    transform-origin: right; /* يمتلئ من اليمين لأن الاتجاه عربي */
+    transform-origin: right;
     pointer-events: none;
   }
 </style>
@@ -79,9 +80,7 @@ const { title, description, image } = Astro.props;
     [...group.children].forEach((child, i) => {
       child.classList.add("reveal");
       if (child instanceof HTMLElement || child instanceof SVGElement) {
-        if (!child.style.getPropertyValue("--i")) {
-          child.style.setProperty("--i", String(i));
-        }
+        if (!child.style.getPropertyValue("--i")) child.style.setProperty("--i", String(i));
       }
     });
   });
@@ -93,10 +92,9 @@ const { title, description, image } = Astro.props;
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-visible");
-          io.unobserve(entry.target); // مرة واحدة فقط
+          io.unobserve(entry.target);
         });
       },
-      // بلا هامش سفلي: وإلا لا تظهر عناصر آخر الصفحة (الفوتر) أبداً
       { threshold: 0.1, rootMargin: "0px" },
     );
     revealItems.forEach((el) => io.observe(el));
@@ -104,7 +102,7 @@ const { title, description, image } = Astro.props;
     revealItems.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // ---------- 2) شريط التقدم + حالة الهيدر عند التمرير ----------
+  // ---------- 2) شريط التقدم + حالة الهيدر ----------
   const root = document.documentElement;
   let ticking = false;
 
@@ -112,16 +110,14 @@ const { title, description, image } = Astro.props;
     const max = root.scrollHeight - window.innerHeight;
     const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
     root.style.setProperty("--progress", progress.toFixed(4));
-    root.toggleAttribute("data-scrolled", window.scrollY > 24); // يستخدمه الهيدر
+    root.toggleAttribute("data-scrolled", window.scrollY > 24);
     ticking = false;
   }
-
   function schedule() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(update);
   }
-
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule, { passive: true });
   update();

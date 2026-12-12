@@ -6,15 +6,19 @@ import SectionTitle from "../../components/ui/SectionTitle.astro";
 import Button from "../../components/ui/Button.astro";
 import Icon from "../../components/ui/Icon.astro";
 import ServiceCard from "../../components/services/ServiceCard.astro";
+import FAQ from "../../components/common/FAQ.astro";
+import CtaBanner from "../../components/common/CtaBanner.astro";
 import { getAllServices } from "../../services/serviceService.js";
 
 export async function getStaticPaths() {
   const services = await getAllServices();
-  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service, others: services.filter((s) => s.slug !== service.slug).slice(0, 3) },
+  }));
 }
 
-const { service } = Astro.props;
-const others = (await getAllServices()).filter((s) => s.slug !== service.slug).slice(0, 3);
+const { service, others } = Astro.props;
 ---
 
 <MainLayout title={service.title} description={service.summary}>
@@ -30,11 +34,13 @@ const others = (await getAllServices()).filter((s) => s.slug !== service.slug).s
         <p class="max-w-2xl text-xl leading-10 text-muted">{service.description}</p>
 
         <h2 class="mt-12 text-2xl font-bold">ماذا تشمل الخدمة؟</h2>
-        <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <ul class="mt-6 grid gap-4 sm:grid-cols-2" data-stagger>
           {
             service.features.map((feature) => (
-              <li class="flex items-start gap-3 border border-line bg-surface p-5">
-                <Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-primary" />
+              <li class="flex items-start gap-3 rounded-2xl bg-white/80 p-5 shadow-[0_16px_34px_-26px_rgba(20,20,27,0.3),inset_0_0_0_1px_rgba(20,20,27,0.05)]">
+                <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/12 text-primary-dark">
+                  <Icon name="check" class="h-3.5 w-3.5" />
+                </span>
                 <span class="leading-7">{feature}</span>
               </li>
             ))
@@ -42,21 +48,24 @@ const others = (await getAllServices()).filter((s) => s.slug !== service.slug).s
         </ul>
       </div>
 
-      <aside class="cut h-fit bg-surface p-8 lg:sticky lg:top-28">
-        <span class="grid h-14 w-14 place-items-center bg-primary text-black">
+      <aside class="glass h-fit rounded-3xl p-8 lg:sticky lg:top-32">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-primary text-white shadow-[0_14px_28px_-12px_rgba(255,122,0,0.7)]">
           <Icon name={service.icon} class="h-7 w-7" />
         </span>
         <h2 class="mt-6 text-xl font-bold">تحتاج هذه الخدمة؟</h2>
         <p class="mt-2 leading-8 text-muted">أخبرنا عن مشروعك وسنرد عليك بخطوات واضحة وتقدير للوقت والتكلفة.</p>
-        <Button href={`/contact?service=${service.slug}`} class="mt-6 w-full">اطلب الخدمة</Button>
+        <Button href={`/contact?service=${service.slug}`} class="mt-6 w-full" arrow>اطلب الخدمة</Button>
       </aside>
     </div>
   </Section>
 
   <Section tone="surface">
     <SectionTitle title="خدمات أخرى" />
-    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-stagger>
       {others.map((s) => <ServiceCard service={s} />)}
     </div>
   </Section>
+
+  <FAQ />
+  <CtaBanner />
 </MainLayout>

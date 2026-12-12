@@ -1,55 +1,60 @@
 ---
 import Container from "../ui/Container.astro";
 import Icon from "../ui/Icon.astro";
-import { site } from "../../config/site.js";
+import { site, waLink } from "../../config/site.js";
 import { getAllServices } from "../../services/serviceService.js";
 
 const year = new Date().getFullYear();
 const services = await getAllServices();
 ---
 
-<footer class="mt-auto border-t border-line bg-surface">
+<footer class="mt-auto rounded-t-[2.5rem] border-t border-white/80 bg-white/70 backdrop-blur-md">
   <Container class="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
-    <div class="lg:col-span-1">
+    <div>
       <a href="/" class="flex items-center gap-3">
         <img src="/images/general/logo-mark.png" alt="" width="529" height="349" class="h-10 w-auto" loading="lazy" />
         <span class="text-2xl font-bold">{site.name}</span>
       </a>
       <p class="mt-5 max-w-xs leading-8 text-muted">{site.description}</p>
+      <a href={waLink()} target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25d366]/12 px-4 py-2 text-sm font-bold text-[#128c4a] transition-colors hover:bg-[#25d366]/20">
+        <Icon name="chat" class="h-4 w-4" />
+        تحدث معنا على واتساب
+      </a>
     </div>
 
     <div>
       <p class="mb-5 font-bold">روابط سريعة</p>
       <ul class="space-y-3 text-muted">
-        {site.nav.map((item) => <li><a href={item.href} class="hover:text-primary">{item.label}</a></li>)}
+        {site.nav.map((item) => <li><a href={item.href} class="transition-colors hover:text-primary-dark">{item.label}</a></li>)}
       </ul>
     </div>
 
     <div>
       <p class="mb-5 font-bold">خدماتنا</p>
       <ul class="space-y-3 text-muted">
-        {services.map((s) => <li><a href={`/services/${s.slug}`} class="hover:text-primary">{s.title}</a></li>)}
+        {services.map((s) => <li><a href={`/services/${s.slug}`} class="transition-colors hover:text-primary-dark">{s.title}</a></li>)}
       </ul>
     </div>
 
     <div>
       <p class="mb-5 font-bold">تواصل معنا</p>
       <ul class="space-y-4 text-muted">
-        <li class="flex items-center gap-3"><Icon name="mail" class="h-5 w-5 text-primary" /><a href={`mailto:${site.contact.email}`} class="hover:text-primary" dir="ltr">{site.contact.email}</a></li>
-        <li class="flex items-center gap-3"><Icon name="phone" class="h-5 w-5 text-primary" /><a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} class="hover:text-primary" dir="ltr">{site.contact.phone}</a></li>
+        <li class="flex items-center gap-3"><Icon name="mail" class="h-5 w-5 text-primary" /><a href={`mailto:${site.contact.email}`} class="hover:text-primary-dark" dir="ltr">{site.contact.email}</a></li>
+        <li class="flex items-center gap-3"><Icon name="phone" class="h-5 w-5 text-primary" /><a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} class="hover:text-primary-dark" dir="ltr">{site.contact.phone}</a></li>
         <li class="flex items-center gap-3"><Icon name="pin" class="h-5 w-5 text-primary" /><span>{site.contact.address}</span></li>
+        <li class="flex items-center gap-3"><Icon name="clock" class="h-5 w-5 text-primary" /><span>{site.contact.hours}</span></li>
       </ul>
       {
         site.social.length > 0 && (
           <ul class="mt-6 flex gap-4 text-muted">
-            {site.social.map((s) => <li><a href={s.href} class="hover:text-primary" rel="noopener" target="_blank">{s.label}</a></li>)}
+            {site.social.map((s) => <li><a href={s.href} class="hover:text-primary-dark" rel="noopener" target="_blank">{s.label}</a></li>)}
           </ul>
         )
       }
     </div>
   </Container>
 
-  <div class="border-t border-line py-5 text-center text-sm text-muted">
+  <div class="border-t border-line/70 py-5 text-center text-sm text-muted">
     © {year} {site.fullName}. جميع الحقوق محفوظة.
   </div>
 </footer>
