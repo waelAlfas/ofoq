@@ -5,7 +5,7 @@ import { site } from "../../config/site.js";
 import { getAllServices } from "../../services/serviceService.js";
 
 const year = new Date().getFullYear();
-const services = (await getAllServices()).slice(0, 5);
+const services = await getAllServices();
 ---
 
 <footer class="mt-auto border-t border-line bg-surface">
