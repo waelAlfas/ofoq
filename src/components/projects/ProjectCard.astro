@@ -1,0 +1,24 @@
+---
+import Icon from "../ui/Icon.astro";
+
+const { project } = Astro.props;
+---
+
+<a href={`/projects/${project.slug}`} class="group block">
+  <div class="cut relative aspect-[16/10] overflow-hidden bg-surface-2">
+    {
+      project.cover ? (
+        <img src={project.cover} alt={project.title} class="h-full w-full object-cover" loading="lazy" />
+      ) : (
+        <div class="cover-placeholder grid h-full w-full place-items-center">
+          <img src="/images/general/logo-mark.png" alt="" class="h-16 w-auto opacity-40" loading="lazy" />
+        </div>
+      )
+    }
+  </div>
+  <div class="mt-5">
+    <p class="text-sm text-primary">{project.category}</p>
+    <h3 class="mt-1 text-xl font-bold transition-colors group-hover:text-primary">{project.title}</h3>
+    <p class="mt-2 leading-7 text-muted">{project.summary}</p>
+  </div>
+</a>

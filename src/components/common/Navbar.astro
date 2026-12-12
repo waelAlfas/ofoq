@@ -1,0 +1,400 @@
+---
+import { site } from "../../config/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
+---
+
+<nav aria-label="التنقل الرئيسي">
+  <!-- سطح المكتب: خط برتقالي ينزلق تحت الرابط -->
+  <ul id="nav-list" class="relative hidden items-center lg:flex">
+    {
+      site.nav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? "page" : undefined}
+            class="nav-link"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+    <li id="nav-indicator" aria-hidden="true"></li>
+  </ul>
+
+  <!-- الجوال: زر القائمة -->
+  <button
+    id="menu-btn"
+    type="button"
+    class="burger lg:hidden"
+    aria-label="القائمة"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+  >
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
+
+  <!-- الجوال: بطاقة داكنة تنزل تحت الشريط -->
+<div id="mobile-menu" class="mobile-panel lg:hidden" inert>
+  <div class="mobile-inner">
+    <ul>
+      {
+        site.nav.map((item, i) => (
+          <li class="mobile-row mobile-link" style={`--i:${i}`}>
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              class="mobile-item"
+            >
+              <span class="mobile-label">{item.label}</span>
+              <svg class="mobile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 5l-7 7 7 7" />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mobile-foot mobile-link" style={`--i:${site.nav.length}`}>
+      <a href="/contact" class="mobile-cta">
+        <span>ابدأ مشروعك</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 5l-7 7 7 7" />
+        </svg>
+      </a>
+
+      <a
+        href={`mailto:${site.contact.email}`}
+        class="mobile-icon-btn"
+        aria-label={`البريد الإلكتروني: ${site.contact.email}`}
+        title={site.contact.email}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </svg>
+      </a>
+
+      <a
+        href={`tel:${site.contact.phone.replace(/\s/g, "")}`}
+        class="mobile-icon-btn"
+        aria-label={`اتصال: ${site.contact.phone}`}
+        title={site.contact.phone}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>
+</nav>
+
+<style is:global>
+  /* ============ مقاسات قائمة الجوال (عدّلها من هنا) ============ */
+  :root {
+    --m-link-size: 1.0625rem;
+    --m-link-pad: 0.8rem;
+    --m-btn-h: 2.75rem;
+
+    /* ألوان تلائم خلفية الموقع (رمادي فاتح مائل للأزرق) */
+    --m-bg: #f6f7fb;
+    --m-ink: #14141b;
+    --m-line: rgb(20 20 27 / 0.07);
+  }
+
+  /* ---------- روابط سطح المكتب ---------- */
+  .nav-link {
+    display: block;
+    padding: 0.75rem 1rem;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgb(20 20 27 / 0.8);
+    transition: color 0.3s;
+  }
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-link[aria-current="page"] {
+    color: var(--brand-deep, #d96400);
+  }
+  .nav-link:focus-visible {
+    outline: 2px solid var(--brand, #ff7a00);
+    outline-offset: -4px;
+    border-radius: 0.5rem;
+  }
+
+  /* الخط البرتقالي المنزلق */
+  #nav-indicator {
+    position: absolute;
+    left: 0;
+    bottom: 4px;
+    height: 2px;
+    width: 0;
+    border-radius: 2px;
+    background: var(--brand, #ff7a00);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 0.6s var(--ease-out-expo),
+      width 0.6s var(--ease-out-expo),
+      opacity 0.3s;
+  }
+
+  /* ---------- زر القائمة ---------- */
+  .burger {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    color: var(--bar-ink, #14141b);
+    border-radius: 0.75rem;
+    background: rgb(20 20 27 / 0.06);
+    box-shadow: inset 0 0 0 1px rgb(20 20 27 / 0.1);
+    transition: background-color 0.3s;
+  }
+  .burger:hover { background: rgb(20 20 27 / 0.1); }
+  .burger-line {
+    position: absolute;
+    inset-inline: 0;
+    margin-inline: auto;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.5s var(--ease-out-expo), opacity 0.3s;
+  }
+  .burger-line:nth-child(1) { top: 14px; }
+  .burger-line:nth-child(2) { top: 20px; }
+  .burger-line:nth-child(3) { top: 26px; }
+  .burger[aria-expanded="true"] .burger-line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .burger[aria-expanded="true"] .burger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .burger[aria-expanded="true"] .burger-line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* عند فتح القائمة: وإلا ينحصر position:fixed داخل الهيدر */
+  html.menu-open .site-header { view-transition-name: none; }
+  html.menu-open .site-header .header-bar { transform: none; }
+
+  /* ---------- بطاقة الجوال (بحجم المحتوى) ---------- */
+  .mobile-panel {
+    position: fixed;
+    inset-inline: 0.75rem;
+    top: var(--header-h);
+    max-height: calc(100dvh - var(--header-h) - 0.75rem);
+    z-index: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 1.25rem;
+    color: var(--m-ink);
+    color-scheme: light;
+    background:
+      radial-gradient(80% 60% at 100% 0%, rgb(255 122 0 / 0.08), transparent 70%),
+      var(--m-bg);
+    box-shadow:
+      inset 0 0 0 1px rgb(20 20 27 / 0.06),
+      0 22px 44px -22px rgb(20 20 27 / 0.3);
+    clip-path: inset(0 0 100% 0 round 1.25rem);
+    visibility: hidden;
+    transition:
+      clip-path 0.7s var(--ease-out-expo),
+      visibility 0s linear 0.7s;
+  }
+  .mobile-panel[data-open] {
+    clip-path: inset(0 0 0 0 round 1.25rem);
+    visibility: visible;
+    transition: clip-path 0.7s var(--ease-out-expo), visibility 0s;
+  }
+
+  .mobile-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 30rem;
+    margin-inline: auto;
+    padding: 0.5rem 1.1rem 1.1rem;
+  }
+
+  /* ظهور متتابع */
+  .mobile-link {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+  }
+  .mobile-panel[data-open] .mobile-link {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+    transition-delay: calc(0.16s + var(--i, 0) * 50ms);
+  }
+
+  /* ---------- الروابط ---------- */
+  .mobile-row { border-bottom: 1px solid var(--m-line); }
+  .mobile-row:last-child { border-bottom: 0; }
+
+  .mobile-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: var(--m-link-pad) 0.25rem;
+    font-size: var(--m-link-size);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--m-ink);
+    transition: color 0.25s;
+  }
+  .mobile-label { flex: 1; }
+
+  .mobile-arrow {
+    width: 18px;
+    height: 18px;
+    color: var(--brand-deep, #d96400);
+    opacity: 0;
+    transform: translateX(8px);
+    transition: opacity 0.25s, transform 0.4s var(--ease-out-expo);
+  }
+  .mobile-item:active,
+  .mobile-item:focus-visible,
+  .mobile-item[aria-current="page"] { color: var(--brand-deep, #d96400); }
+  .mobile-item:active .mobile-arrow,
+  .mobile-item:focus-visible .mobile-arrow,
+  .mobile-item[aria-current="page"] .mobile-arrow { opacity: 1; transform: none; }
+  @media (hover: hover) {
+    .mobile-item:hover { color: var(--brand-deep, #d96400); }
+    .mobile-item:hover .mobile-arrow { opacity: 1; transform: none; }
+  }
+
+  /* ---------- التذييل: زر + أيقونات تواصل ---------- */
+  .mobile-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block-start: 0.9rem;
+    border-top: 1px solid var(--m-line);
+  }
+  .mobile-cta {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: var(--m-btn-h);
+    padding-inline: 1.25rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #ff9a2e, var(--brand, #ff7a00) 55%, var(--brand-deep, #d96400));
+    box-shadow: 0 8px 18px -10px rgb(255 122 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.3);
+    transition: transform 0.25s var(--ease-out-expo), filter 0.25s;
+  }
+  .mobile-cta svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .mobile-cta:active { transform: scale(0.97); }
+  @media (hover: hover) { .mobile-cta:hover { filter: brightness(1.06); } }
+
+  .mobile-icon-btn {
+    display: grid;
+    place-items: center;
+    width: var(--m-btn-h);
+    height: var(--m-btn-h);
+    flex-shrink: 0;
+    border-radius: 50%;
+    color: var(--m-ink);
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgb(20 20 27 / 0.08), 0 1px 2px rgb(20 20 27 / 0.05);
+    transition: color 0.25s, background-color 0.25s;
+  }
+  .mobile-icon-btn svg { width: 18px; height: 18px; }
+  .mobile-icon-btn:active,
+  .mobile-icon-btn:focus-visible { color: var(--brand-deep, #d96400); background: rgb(255 122 0 / 0.1); }
+  @media (hover: hover) {
+    .mobile-icon-btn:hover { color: var(--brand-deep, #d96400); background: rgb(255 122 0 / 0.1); }
+  }
+
+  /* منع تمرير الصفحة وتعتيم المحتوى خلف القائمة */
+  html.menu-open,
+  html.menu-open body { overflow: hidden; }
+  main,
+  footer { transition: opacity 0.5s var(--ease-out-expo); }
+  html.menu-open main,
+  html.menu-open footer { opacity: 0.3; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-panel,
+    .mobile-panel[data-open] { transition-duration: 0.01ms; }
+  }
+</style>
+
+<script>
+  // ---------- الخط البرتقالي في سطح المكتب ----------
+  const list = document.getElementById("nav-list");
+  const bar = document.getElementById("nav-indicator");
+  const links = list ? [...list.querySelectorAll("a")] : [];
+  const activeLink: HTMLAnchorElement | null =
+    links.find((a) => a.getAttribute("aria-current") === "page") ?? null;
+
+  function place(el: Element | null, animate = true) {
+    if (!list || !bar) return;
+    if (!el) {
+      bar.style.opacity = "0";
+      return;
+    }
+    const wasHidden = bar.style.opacity !== "1";
+    const l = list.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    if (!animate || wasHidden) bar.style.transition = "none"; // أول ظهور بلا انزلاق من مكان بعيد
+    bar.style.width = `${r.width - 32}px`;
+    bar.style.transform = `translateX(${r.left - l.left + 16}px)`;
+    bar.style.opacity = "1";
+    if (!animate || wasHidden) {
+      void bar.offsetWidth;
+      bar.style.transition = "";
+    }
+  }
+
+  if (list && bar) {
+    const rest = () => place(activeLink);
+    list.addEventListener("pointerover", (e) => {
+      const a = e.target instanceof Element ? e.target.closest("a") : null;
+      if (a) place(a);
+    });
+    list.addEventListener("pointerleave", rest);
+    list.addEventListener("focusin", (e) => e.target instanceof Element && place(e.target.closest("a")));
+    list.addEventListener("focusout", rest);
+    window.addEventListener("resize", rest);
+    place(activeLink, false);
+    document.fonts?.ready.then(() => place(activeLink, false));
+  }
+
+  // ---------- قائمة الجوال ----------
+  const btn = document.getElementById("menu-btn");
+  const panel = document.getElementById("mobile-menu");
+  const root = document.documentElement;
+  const behind = document.querySelectorAll("main, footer");
+
+  const isOpen = () => btn?.getAttribute("aria-expanded") === "true";
+
+  function setOpen(open: boolean) {
+    if (!btn || !panel) return;
+    btn.setAttribute("aria-expanded", String(open));
+    panel.toggleAttribute("data-open", open);
+    panel.inert = !open;
+    behind.forEach((el) => el.toggleAttribute("inert", open));
+    root.classList.toggle("menu-open", open);
+    if (open) root.removeAttribute("data-header-hidden");
+  }
+
+  btn?.addEventListener("click", () => setOpen(!isOpen()));
+  panel?.addEventListener("click", (e) => e.target instanceof Element && e.target.closest("a") && setOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isOpen()) {
+      setOpen(false);
+      btn?.focus();
+    }
+  });
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => e.matches && setOpen(false));
+  window.addEventListener("pageshow", (e) => e.persisted && setOpen(false));
+</script>

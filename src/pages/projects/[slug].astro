@@ -1,0 +1,62 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import Section from "../../components/ui/Section.astro";
+import CtaBanner from "../../components/common/CtaBanner.astro";
+import { getAllProjects } from "../../services/projectService.js";
+
+export async function getStaticPaths() {
+  const projects = await getAllProjects();
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+---
+
+<MainLayout title={project.title} description={project.summary}>
+  <PageHeader
+    title={project.title}
+    subtitle={project.summary}
+    crumbs={[{ label: "المشاريع", href: "/projects" }, { label: project.title }]}
+  />
+
+  <Section>
+    <div class="cut relative aspect-[16/7] overflow-hidden bg-surface-2">
+      {
+        project.cover ? (
+          <img src={project.cover} alt={project.title} class="h-full w-full object-cover" />
+        ) : (
+          <div class="cover-placeholder grid h-full w-full place-items-center">
+            <img src="/images/general/logo-mark.png" alt="" class="h-24 w-auto opacity-40" />
+          </div>
+        )
+      }
+    </div>
+
+    <div class="mt-12 grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2">
+        <h2 class="text-2xl font-bold">عن المشروع</h2>
+        <p class="mt-4 text-lg leading-9 text-muted">{project.description}</p>
+      </div>
+
+      <dl class="h-fit divide-y divide-line border border-line bg-surface">
+        <div class="p-5">
+          <dt class="text-sm text-muted">المجال</dt>
+          <dd class="mt-1 font-bold">{project.category}</dd>
+        </div>
+        <div class="p-5">
+          <dt class="text-sm text-muted">السنة</dt>
+          <dd class="mt-1 font-bold">{project.year}</dd>
+        </div>
+        <div class="p-5">
+          <dt class="text-sm text-muted">التقنيات والميزات</dt>
+          <dd class="mt-2 flex flex-wrap gap-2">
+            {project.tags.map((tag) => <span class="bg-surface-2 px-3 py-1 text-sm">{tag}</span>)}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </Section>
+
+  <CtaBanner title="هل لديك مشروع مشابه؟" />
+</MainLayout>

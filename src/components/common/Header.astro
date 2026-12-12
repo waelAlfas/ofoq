@@ -1,0 +1,288 @@
+---
+import Navbar from "./Navbar.astro";
+import { site } from "../../config/site";
+
+// نص الشعار (عدّلها من هنا فقط)
+const tagline = "TECHNOLOGY SOLUTIONS";
+---
+
+<!--
+  الترتيب (واجهة عربية، من اليمين): [نص الشعار + الأيقونة] | خط رأسي | القائمة | الزر في أقصى اليسار
+  data-scrolled على <html> يضبطه MainLayout بعد 24px تمرير.
+-->
+<header id="site-header" class="site-header">
+  <div class="header-bar">
+    <div class="header-surface" aria-hidden="true"></div>
+
+    <a href="/" class="header-logo" aria-label={`${site.fullName} - الصفحة الرئيسية`}>
+      <img
+        src="/images/general/logo-mark.png"
+        alt=""
+        width="540"
+        height="361"
+        decoding="async"
+        fetchpriority="high"
+        class="logo-mark"
+      />
+      <span class="logo-text" aria-hidden="true">
+        <span class="logo-name"><span>O</span><span class="wm-f">F</span><span>O</span><span class="wm-q">Q</span></span>
+        <span class="logo-sub">{tagline}</span>
+      </span>
+    </a>
+
+    <span class="header-divider" aria-hidden="true"></span>
+
+    <Navbar />
+
+    <div class="header-cta">
+      <a href="/contact" class="cta-pill">
+        <span>ابدأ مشروعك</span>
+        <span class="cta-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 5l-7 7 7 7" />
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<style is:global>
+  :root {
+    --header-h: 5.75rem;   /* المساحة المحجوزة */
+    --bar-h: 4.5rem;       /* ارتفاع الشريط أعلى الصفحة */
+    --bar-h-sm: 3.75rem;   /* بعد التمرير */
+    --bar-ink: #14141b;    /* لون النص على الشريط الفاتح */
+    --brand: var(--color-primary, #ff7a00);
+    --brand-deep: var(--color-primary-dark, #d96400);
+  }
+  @media (max-width: 1023px) {
+    :root {
+      --header-h: 4.75rem;
+      --bar-h: 3.75rem;
+      --bar-h-sm: 3.5rem;
+    }
+  }
+
+  /* حاوية ثابتة تحجز المساحة، ولا تلتقط النقرات خارج الشريط */
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 50;
+    height: var(--header-h);
+    pointer-events: none;
+    view-transition-name: site-header;
+  }
+
+  /* ---------- الشريط ---------- */
+  .header-bar {
+    position: relative;
+    isolation: isolate;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    height: var(--bar-h);
+    width: calc(100% - 1.5rem);
+    max-width: 80rem;
+    margin-inline: auto;
+    margin-block-start: 0.75rem;
+    padding-inline: 1.25rem;
+    border-radius: 1.25rem;
+    transition:
+      height 0.6s var(--ease-out-expo),
+      max-width 0.7s var(--ease-out-expo),
+      margin-block-start 0.6s var(--ease-out-expo),
+      transform 0.6s var(--ease-out-expo);
+  }
+  html[data-scrolled] .header-bar {
+    height: var(--bar-h-sm);
+    max-width: 72rem;
+    margin-block-start: 0.625rem;
+  }
+
+  /* الزر أقصى اليسار (سطح المكتب)، وزر القائمة أقصى اليسار (الجوال) */
+  .header-cta { display: none; margin-inline-start: auto; }
+  @media (min-width: 1024px) { .header-cta { display: block; } }
+  @media (max-width: 1023px) { .header-bar > nav { margin-inline-start: auto; } }
+
+  /* إخفاء عند النزول وإظهار عند الصعود (يضبطه السكربت أدناه) */
+  html[data-header-hidden] .header-bar {
+    transform: translateY(calc(-100% - 1.25rem));
+  }
+  .site-header:focus-within .header-bar {
+    transform: none; /* لا يختفي أثناء التنقل بلوحة المفاتيح */
+  }
+
+  /* ---------- السطح: أبيض غامق (رمادي فاتح مائل للبنفسجي) ---------- */
+  .header-surface {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgb(244 245 251 / 0.97), rgb(229 231 243 / 0.95));
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow:
+      0 18px 40px -18px rgb(0 0 0 / 0.55),
+      0 2px 6px rgb(0 0 0 / 0.12),
+      inset 0 1px 0 rgb(255 255 255 / 0.95),
+      inset 0 0 0 1px rgb(255 255 255 / 0.55);
+    transition: box-shadow 0.5s var(--ease-out-expo);
+  }
+  html[data-scrolled] .header-surface {
+    box-shadow:
+      0 24px 50px -16px rgb(0 0 0 / 0.7),
+      0 2px 8px rgb(0 0 0 / 0.16),
+      inset 0 1px 0 rgb(255 255 255 / 0.95),
+      inset 0 0 0 1px rgb(255 255 255 / 0.55);
+  }
+
+  /* ---------- الشعار: الأيقونة على اليسار ونصها على يمينها ---------- */
+  .header-logo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.7rem;
+    flex-shrink: 0;
+    direction: ltr;
+    border-radius: 0.5rem;
+  }
+  .logo-mark {
+    display: block;
+    height: 2.5rem;
+    width: auto;
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.25));
+    transition:
+      height 0.6s var(--ease-out-expo),
+      transform 0.6s var(--ease-out-expo),
+      filter 0.5s var(--ease-out-expo);
+  }
+  html[data-scrolled] .logo-mark { height: 2.125rem; }
+  .header-logo:hover .logo-mark,
+  .header-logo:focus-visible .logo-mark {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 10px rgb(255 122 0 / 0.5));
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1;
+    color: var(--bar-ink);
+  }
+  .logo-name {
+    display: flex;
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    transition: font-size 0.6s var(--ease-out-expo);
+  }
+  html[data-scrolled] .logo-name { font-size: 1.35rem; }
+  .logo-name > span { display: inline-block; }
+  /* أعلى حرف F وذيل حرف Q برتقاليان كما في الشعار */
+  .wm-f {
+    background: linear-gradient(180deg, var(--brand) 0 28%, currentColor 28% 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .wm-q {
+    background: linear-gradient(135deg, currentColor 0 74%, var(--brand) 74% 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .logo-sub {
+    margin-block-start: 0.3rem;
+    font-size: 7px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    white-space: nowrap;
+    color: rgb(20 20 27 / 0.55);
+  }
+
+  /* ---------- الخط الرأسي (على يسار الشعار) ---------- */
+  .header-divider {
+    display: none;
+    width: 1px;
+    height: 2rem;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, transparent, rgb(20 20 27 / 0.28), transparent);
+  }
+  @media (min-width: 1024px) { .header-divider { display: block; } }
+
+  /* ---------- الزر ---------- */
+  .cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 2.5rem;
+    padding-inline: 1.1rem 0.35rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #ff9a2e, var(--brand) 55%, var(--brand-deep));
+    box-shadow:
+      0 8px 20px -8px rgb(255 122 0 / 0.75),
+      inset 0 1px 0 rgb(255 255 255 / 0.35);
+    transition: transform 0.3s var(--ease-out-expo), filter 0.3s;
+  }
+  .cta-icon {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.22);
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+  .cta-icon svg { width: 14px; height: 14px; }
+  .cta-pill:active { transform: scale(0.97); }
+  @media (hover: hover) {
+    .cta-pill:hover { filter: brightness(1.06); }
+    .cta-pill:hover .cta-icon { transform: translateX(-3px); }
+  }
+
+  /* ---------- الجوال ---------- */
+  @media (max-width: 1023px) {
+    .logo-mark { height: 2.125rem; }
+    .logo-name { font-size: 1.3rem; }
+    html[data-scrolled] .logo-mark { height: 1.875rem; }
+    html[data-scrolled] .logo-name { font-size: 1.2rem; }
+  }
+  @media (max-width: 380px) {
+    .logo-sub { display: none; }
+  }
+</style>
+
+<script>
+  // يخفي الهيدر عند النزول ويُظهره عند الصعود
+  const root = document.documentElement;
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const goingDown = y > lastY + 4;
+        const goingUp = y < lastY - 4;
+        if (goingDown && y > 480 && !root.classList.contains("menu-open")) {
+          root.setAttribute("data-header-hidden", "");
+        } else if (goingUp || y <= 480) {
+          root.removeAttribute("data-header-hidden");
+        }
+        lastY = y;
+        ticking = false;
+      });
+    },
+    { passive: true },
+  );
+</script>

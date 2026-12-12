@@ -1,0 +1,62 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import Section from "../../components/ui/Section.astro";
+import SectionTitle from "../../components/ui/SectionTitle.astro";
+import Button from "../../components/ui/Button.astro";
+import Icon from "../../components/ui/Icon.astro";
+import ServiceCard from "../../components/services/ServiceCard.astro";
+import { getAllServices } from "../../services/serviceService.js";
+
+export async function getStaticPaths() {
+  const services = await getAllServices();
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const others = (await getAllServices()).filter((s) => s.slug !== service.slug).slice(0, 3);
+---
+
+<MainLayout title={service.title} description={service.summary}>
+  <PageHeader
+    title={service.title}
+    subtitle={service.summary}
+    crumbs={[{ label: "الخدمات", href: "/services" }, { label: service.title }]}
+  />
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2">
+        <p class="max-w-2xl text-xl leading-10 text-muted">{service.description}</p>
+
+        <h2 class="mt-12 text-2xl font-bold">ماذا تشمل الخدمة؟</h2>
+        <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+          {
+            service.features.map((feature) => (
+              <li class="flex items-start gap-3 border border-line bg-surface p-5">
+                <Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-primary" />
+                <span class="leading-7">{feature}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <aside class="cut h-fit bg-surface p-8 lg:sticky lg:top-28">
+        <span class="grid h-14 w-14 place-items-center bg-primary text-black">
+          <Icon name={service.icon} class="h-7 w-7" />
+        </span>
+        <h2 class="mt-6 text-xl font-bold">تحتاج هذه الخدمة؟</h2>
+        <p class="mt-2 leading-8 text-muted">أخبرنا عن مشروعك وسنرد عليك بخطوات واضحة وتقدير للوقت والتكلفة.</p>
+        <Button href={`/contact?service=${service.slug}`} class="mt-6 w-full">اطلب الخدمة</Button>
+      </aside>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <SectionTitle title="خدمات أخرى" />
+    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {others.map((s) => <ServiceCard service={s} />)}
+    </div>
+  </Section>
+</MainLayout>

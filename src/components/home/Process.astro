@@ -1,0 +1,35 @@
+---
+import Section from "../ui/Section.astro";
+import SectionTitle from "../ui/SectionTitle.astro";
+
+// الترقيم هنا مقصود لأن المحتوى خطوات متسلسلة فعلاً
+const steps = [
+  { title: "نفهم احتياجك", text: "جلسة تعارف نحدد فيها الهدف والجمهور والنطاق." },
+  { title: "نخطط ونصمّم", text: "نرسم المسارات ونعرض لك التصميم قبل البدء بالبرمجة." },
+  { title: "نبني ونختبر", text: "نطوّر على مراحل قصيرة ونختبر كل مرحلة معك." },
+  { title: "نُطلق وندعم", text: "ننشر المشروع ونتابعه بعد الإطلاق بالتحديث والصيانة." },
+];
+---
+
+<Section>
+  <SectionTitle title="كيف نعمل معك" subtitle="أربع خطوات واضحة من أول لقاء حتى الإطلاق." />
+
+  <ol class="mt-14 grid gap-10 lg:grid-cols-4 lg:gap-6">
+    {
+      steps.map((step, i) => (
+        <li class="relative border-t border-line pt-6">
+          <span class="absolute -top-px end-0 h-0.5 w-16 bg-primary" />
+          <span
+            class="block text-6xl font-bold leading-none text-transparent [-webkit-text-stroke:1px_#ff7a00]"
+            dir="ltr"
+            aria-hidden="true"
+          >
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <h3 class="mt-5 text-xl font-bold">{step.title}</h3>
+          <p class="mt-2 leading-8 text-muted">{step.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

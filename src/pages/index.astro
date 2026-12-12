@@ -1,7 +1,25 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "../components/home/Hero.astro";
+import ServicesPreview from "../components/home/ServicesPreview.astro";
+import WhyUs from "../components/home/WhyUs.astro";
+import Process from "../components/home/Process.astro";
+import ProjectsPreview from "../components/home/ProjectsPreview.astro";
+import CtaBanner from "../components/common/CtaBanner.astro";
+import { getAllServices } from "../services/serviceService.js";
+import { getFeaturedProjects } from "../services/projectService.js";
+
+const services = await getAllServices();
+const projects = await getFeaturedProjects(3);
 ---
 
-<MainLayout title="أفق | الرئيسية">
-  <h1 class="p-8 text-3xl font-bold text-[--color-primary]">مرحباً بك في أفق</h1>
+<MainLayout>
+  <Hero />
+  <ServicesPreview services={services} />
+  <WhyUs />
+  <Process />
+  <ProjectsPreview projects={projects} />
+  <div class="pt-20 md:pt-28">
+    <CtaBanner />
+  </div>
 </MainLayout>

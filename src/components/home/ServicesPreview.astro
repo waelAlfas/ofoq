@@ -1,0 +1,26 @@
+---
+import Section from "../ui/Section.astro";
+import SectionTitle from "../ui/SectionTitle.astro";
+import Button from "../ui/Button.astro";
+import ServiceCard from "../services/ServiceCard.astro";
+
+const { services } = Astro.props;
+---
+
+<Section>
+  <div class="grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-28">
+        <SectionTitle
+          title="خدمات تغطي رحلة منتجك كاملة"
+          subtitle="من التصميم والتطوير إلى الاستضافة والدعم، تجد عندنا ما يحتاجه مشروعك في مكان واحد."
+        />
+        <Button href="/services" variant="outline" class="mt-8">كل الخدمات</Button>
+      </div>
+    </div>
+
+    <div class="border-t border-line lg:col-span-7">
+      {services.map((service) => <ServiceCard service={service} variant="row" />)}
+    </div>
+  </div>
+</Section>

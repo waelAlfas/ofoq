@@ -1,0 +1,68 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import PageHeader from "../components/ui/PageHeader.astro";
+import Section from "../components/ui/Section.astro";
+import SectionTitle from "../components/ui/SectionTitle.astro";
+import CtaBanner from "../components/common/CtaBanner.astro";
+import { site } from "../config/site.js";
+
+// نصوص تعريفية مبدئية: عدّلها لتعكس قصة الشركة الحقيقية
+const values = [
+  { title: "رؤيتنا", text: "أن نكون الشريك التقني الذي يعتمد عليه أصحاب الأعمال لتحويل أفكارهم إلى منتجات رقمية ناجحة." },
+  { title: "رسالتنا", text: "تقديم حلول برمجية عملية وموثوقة، ببساطة في التعامل ووضوح في التنفيذ والتكلفة." },
+  { title: "قيمنا", text: "الوضوح مع العميل، والجودة قبل السرعة، والالتزام بالمواعيد، والتعلّم المستمر." },
+];
+---
+
+<MainLayout title="من نحن" description={`تعرّف على ${site.fullName}: من نحن، ورؤيتنا ورسالتنا وقيمنا.`}>
+  <PageHeader
+    title="نبني التقنية التي يحتاجها عملك"
+    subtitle={`${site.fullName} شركة متخصصة في تطوير المواقع والتطبيقات والأنظمة المخصصة.`}
+    crumbs={[{ label: "من نحن" }]}
+  />
+
+  <Section>
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <SectionTitle title="من نحن" />
+        <div class="mt-6 max-w-xl space-y-5 text-lg leading-9 text-muted">
+          <p>
+            بدأت أفق من قناعة بسيطة: كثير من الأعمال تحتاج حلولاً تقنية مناسبة لحجمها، تُبنى بوضوح وتُسلَّم في وقتها وتبقى
+            خلفها جهة تدعمها.
+          </p>
+          <p>
+            نعمل مع الشركات الناشئة والمؤسسات على بناء مواقع وتطبيقات وأنظمة تنظّم العمل وتفتح قنوات جديدة للنمو، ونتابع
+            المشروع بعد الإطلاق ليبقى حديثاً وآمناً.
+          </p>
+        </div>
+      </div>
+      <div class="flex justify-center">
+        <img
+          src="/images/general/logo-mark.png"
+          alt=""
+          width="529"
+          height="349"
+          class="w-72 opacity-90 drop-shadow-[0_0_50px_rgba(255,122,0,0.2)] md:w-96"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="grid gap-px bg-line md:grid-cols-3">
+      {
+        values.map((v) => (
+          <div class="bg-surface p-8 md:p-10">
+            <h3 class="text-2xl font-bold text-primary">{v.title}</h3>
+            <p class="mt-4 leading-8 text-muted">{v.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <div class="pt-20 md:pt-28">
+    <CtaBanner />
+  </div>
+</MainLayout>

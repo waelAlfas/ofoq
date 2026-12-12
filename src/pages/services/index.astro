@@ -1,0 +1,26 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import Section from "../../components/ui/Section.astro";
+import ServiceCard from "../../components/services/ServiceCard.astro";
+import CtaBanner from "../../components/common/CtaBanner.astro";
+import { getAllServices } from "../../services/serviceService.js";
+
+const services = await getAllServices();
+---
+
+<MainLayout title="خدماتنا" description="خدمات أفق: تطوير المواقع والتطبيقات والأنظمة المخصصة وتصميم الواجهات والاستضافة والدعم الفني.">
+  <PageHeader
+    title="خدماتنا"
+    subtitle="كل ما يحتاجه مشروعك الرقمي، من الفكرة إلى الإطلاق والدعم."
+    crumbs={[{ label: "الخدمات" }]}
+  />
+
+  <Section>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => <ServiceCard service={service} />)}
+    </div>
+  </Section>
+
+  <CtaBanner />
+</MainLayout>

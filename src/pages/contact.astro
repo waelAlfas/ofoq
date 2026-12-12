@@ -1,0 +1,110 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import PageHeader from "../components/ui/PageHeader.astro";
+import Section from "../components/ui/Section.astro";
+import Button from "../components/ui/Button.astro";
+import Icon from "../components/ui/Icon.astro";
+import { site } from "../config/site.js";
+import { getAllServices } from "../services/serviceService.js";
+
+const services = await getAllServices();
+const field =
+  "w-full border border-line bg-surface px-4 py-3 text-ink placeholder:text-muted/70 focus:border-primary focus:outline-none";
+
+const info = [
+  { icon: "mail", label: "البريد الإلكتروني", value: site.contact.email, href: `mailto:${site.contact.email}`, ltr: true },
+  { icon: "phone", label: "الهاتف", value: site.contact.phone, href: `tel:${site.contact.phone.replace(/\s/g, "")}`, ltr: true },
+  { icon: "pin", label: "العنوان", value: site.contact.address },
+  { icon: "clock", label: "ساعات العمل", value: site.contact.hours },
+];
+---
+
+<MainLayout title="تواصل معنا" description="تواصل مع أفق لمناقشة مشروعك واحصل على تقدير للوقت والتكلفة.">
+  <PageHeader
+    title="لنتحدث عن مشروعك"
+    subtitle="أرسل لنا تفاصيل فكرتك وسنرد عليك خلال يوم عمل."
+    crumbs={[{ label: "تواصل معنا" }]}
+  />
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-5">
+      <ul class="space-y-8 lg:col-span-2">
+        {
+          info.map((item) => (
+            <li class="flex items-start gap-4">
+              <span class="grid h-12 w-12 shrink-0 place-items-center bg-surface-2 text-primary">
+                <Icon name={item.icon} />
+              </span>
+              <div>
+                <p class="text-sm text-muted">{item.label}</p>
+                {item.href ? (
+                  <a href={item.href} class="font-bold hover:text-primary" dir={item.ltr ? "ltr" : undefined}>{item.value}</a>
+                ) : (
+                  <p class="font-bold">{item.value}</p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <form id="contact-form" class="cut space-y-5 bg-surface p-8 md:p-10 lg:col-span-3" novalidate>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="name" class="mb-2 block font-medium">الاسم</label>
+            <input id="name" name="name" type="text" required autocomplete="name" class={field} placeholder="اسمك الكامل" />
+          </div>
+          <div>
+            <label for="contact" class="mb-2 block font-medium">البريد أو رقم الهاتف</label>
+            <input id="contact" name="contact" type="text" required autocomplete="email" class={field} placeholder="للرد عليك" />
+          </div>
+        </div>
+
+        <div>
+          <label for="service" class="mb-2 block font-medium">الخدمة المطلوبة</label>
+          <select id="service" name="service" class={field}>
+            <option value="">اختر الخدمة</option>
+            {services.map((s) => <option value={s.slug}>{s.title}</option>)}
+            <option value="other">أخرى</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="message" class="mb-2 block font-medium">تفاصيل المشروع</label>
+          <textarea id="message" name="message" rows="6" required class={field} placeholder="ما الذي تريد بناءه؟ وما الهدف منه؟"></textarea>
+        </div>
+
+        <p id="form-status" class="min-h-6 text-sm" role="status" aria-live="polite"></p>
+
+        <Button type="submit" size="lg">أرسل الطلب</Button>
+      </form>
+    </div>
+  </Section>
+</MainLayout>
+
+<script define:vars={{ email: site.contact.email }}>
+  // مؤقتاً: يفتح تطبيق البريد برسالة جاهزة. عند ربط الباك اند نستبدله بـ client.post("/contact", data)
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("form-status");
+  const select = document.getElementById("service");
+
+  const preset = new URLSearchParams(location.search).get("service");
+  if (preset && select && [...select.options].some((o) => o.value === preset)) select.value = preset;
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+
+    if (!data.name?.trim() || !data.contact?.trim() || !data.message?.trim()) {
+      status.textContent = "يرجى تعبئة الاسم ووسيلة التواصل وتفاصيل المشروع.";
+      status.className = "min-h-6 text-sm text-primary";
+      return;
+    }
+
+    const serviceLabel = select.options[select.selectedIndex]?.text ?? "";
+    const body = `الاسم: ${data.name}\nوسيلة التواصل: ${data.contact}\nالخدمة: ${serviceLabel}\n\n${data.message}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent("طلب جديد من الموقع")}&body=${encodeURIComponent(body)}`;
+    status.textContent = "تم تجهيز رسالتك في تطبيق البريد. اضغط إرسال هناك لإتمام الطلب.";
+    status.className = "min-h-6 text-sm text-muted";
+  });
+</script>

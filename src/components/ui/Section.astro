@@ -1,0 +1,19 @@
+---
+import Container from "./Container.astro";
+
+// tone: "default" (خلفية الصفحة) أو "surface" (خلفية أفتح قليلاً للفصل بين الأقسام)
+const { id, tone = "default", class: className = "" } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    "py-20 md:py-28",
+    tone === "surface" && "border-y border-line bg-surface",
+    className,
+  ]}
+>
+  <Container>
+    <slot />
+  </Container>
+</section>

@@ -12,6 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/tajawal": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.0",
     "tailwindcss": "^4.3.5"

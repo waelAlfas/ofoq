@@ -1,0 +1,28 @@
+---
+import Section from "../ui/Section.astro";
+import SectionTitle from "../ui/SectionTitle.astro";
+import Icon from "../ui/Icon.astro";
+
+const items = [
+  { icon: "users", title: "فريق يفهم عملك", text: "نبدأ بفهم نشاطك وجمهورك قبل كتابة أي سطر برمجي، لنبني ما تحتاجه فعلاً." },
+  { icon: "zap", title: "تنفيذ على مراحل قصيرة", text: "نقسّم العمل إلى مراحل ونعرض لك التقدم أولاً بأول، فلا مفاجآت عند التسليم." },
+  { icon: "shield", title: "أمان وموثوقية", text: "نطبّق معايير أمان واضحة ونختبر كل مرحلة قبل تسليمها." },
+  { icon: "headphones", title: "دعم بعد الإطلاق", text: "نبقى معك بعد التسليم للصيانة والتحديث وتطوير ميزات جديدة." },
+];
+---
+
+<Section tone="surface">
+  <SectionTitle title="لماذا تختار أفق؟" subtitle="نعمل كشريك تقني لك، لا كمنفّذ يسلّم الملفات ويغيب." />
+
+  <div class="mt-14 grid gap-px bg-line sm:grid-cols-2">
+    {
+      items.map((item) => (
+        <div class="bg-surface p-8 md:p-10">
+          <Icon name={item.icon} class="h-9 w-9 text-primary" />
+          <h3 class="mt-5 text-xl font-bold">{item.title}</h3>
+          <p class="mt-2 max-w-md leading-8 text-muted">{item.text}</p>
+        </div>
+      ))
+    }
+  </div>
+</Section>

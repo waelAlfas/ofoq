@@ -1,0 +1,19 @@
+---
+import Section from "../ui/Section.astro";
+import SectionTitle from "../ui/SectionTitle.astro";
+import Button from "../ui/Button.astro";
+import ProjectCard from "../projects/ProjectCard.astro";
+
+const { projects } = Astro.props;
+---
+
+<Section tone="surface">
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <SectionTitle title="من أعمالنا" subtitle="نماذج من مشاريع نفّذناها لعملاء في مجالات مختلفة." />
+    <Button href="/projects" variant="outline">كل المشاريع</Button>
+  </div>
+
+  <div class="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </div>
+</Section>

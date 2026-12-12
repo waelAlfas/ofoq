@@ -1,0 +1,26 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import Section from "../../components/ui/Section.astro";
+import ProjectCard from "../../components/projects/ProjectCard.astro";
+import CtaBanner from "../../components/common/CtaBanner.astro";
+import { getAllProjects } from "../../services/projectService.js";
+
+const projects = await getAllProjects();
+---
+
+<MainLayout title="مشاريعنا" description="نماذج من المشاريع التي نفذتها أفق من مواقع وتطبيقات وأنظمة مخصصة.">
+  <PageHeader
+    title="مشاريعنا"
+    subtitle="نماذج من أعمال نفّذناها لعملاء في مجالات مختلفة."
+    crumbs={[{ label: "المشاريع" }]}
+  />
+
+  <Section>
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </Section>
+
+  <CtaBanner title="مشروعك القادم يبدأ من هنا" />
+</MainLayout>
