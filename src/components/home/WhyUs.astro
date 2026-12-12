@@ -3,28 +3,161 @@ import Section from "../ui/Section.astro";
 import SectionTitle from "../ui/SectionTitle.astro";
 import Icon from "../ui/Icon.astro";
 
+// viz: رسم صغير يوضّح معنى كل بطاقة. wide: تمتد على عمودين في الشاشات الكبيرة
 const items = [
-  { icon: "users", title: "فريق يفهم عملك", text: "نبدأ بفهم نشاطك وجمهورك قبل كتابة أي سطر برمجي، لنبني ما تحتاجه فعلاً." },
-  { icon: "zap", title: "تنفيذ على مراحل قصيرة", text: "نقسّم العمل إلى مراحل ونعرض لك التقدم أولاً بأول، فلا مفاجآت عند التسليم." },
-  { icon: "shield", title: "أمان وموثوقية", text: "نطبّق معايير أمان واضحة ونختبر كل مرحلة قبل تسليمها." },
-  { icon: "headphones", title: "دعم بعد الإطلاق", text: "نبقى معك بعد التسليم للصيانة والتحديث وتطوير ميزات جديدة." },
+  { icon: "users", viz: "talk", wide: true, title: "فريق يفهم عملك", text: "نبدأ بفهم نشاطك وجمهورك قبل كتابة أي سطر برمجي، لنبني ما تحتاجه فعلاً." },
+  { icon: "zap", viz: "steps", title: "تنفيذ على مراحل قصيرة", text: "نقسّم العمل إلى مراحل ونعرض لك التقدم أولاً بأول، فلا مفاجآت عند التسليم." },
+  { icon: "shield", viz: "shield", title: "أمان وموثوقية", text: "نطبّق معايير أمان واضحة ونختبر كل مرحلة قبل تسليمها." },
+  { icon: "headphones", viz: "support", wide: true, title: "دعم بعد الإطلاق", text: "نبقى معك بعد التسليم للصيانة والتحديث وتطوير ميزات جديدة." },
 ];
 ---
 
 <Section tone="surface">
   <SectionTitle title="لماذا تختار أفق؟" subtitle="نعمل كشريك تقني لك، لا كمنفّذ يسلّم الملفات ويغيب." />
 
-  <div class="mt-14 grid gap-6 sm:grid-cols-2" data-stagger>
+  <div class="bento mt-10 sm:mt-14" data-stagger>
     {
       items.map((item) => (
-        <div class="spotlight group rounded-3xl p-8 md:p-10">
-          <span class="grid h-14 w-14 place-items-center rounded-2xl bg-primary/10 text-primary transition-all duration-500 group-hover:rotate-6 group-hover:bg-primary group-hover:text-white">
-            <Icon name={item.icon} class="h-7 w-7" />
-          </span>
-          <h3 class="mt-6 text-xl font-bold">{item.title}</h3>
-          <p class="mt-2 max-w-md leading-8 text-muted">{item.text}</p>
-        </div>
+        <article class:list={["spotlight group bento__card", item.wide && "bento__card--wide"]}>
+          <div class="bento__text">
+            <span class="tile tile--lg"><Icon name={item.icon} class="h-7 w-7" /></span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+
+          <div class="viz" aria-hidden="true">
+            {
+              item.viz === "talk" && (
+                <div class="talk">
+                  <div class="avs"><i></i><i></i><i></i><i></i></div>
+                  <div class="bub bub--a"><b></b><b></b></div>
+                  <div class="bub bub--b"><b></b></div>
+                </div>
+              )
+            }
+            {
+              item.viz === "steps" && (
+                <div class="stp"><i></i><i></i><i></i><i></i></div>
+              )
+            }
+            {
+              item.viz === "shield" && (
+                <div class="shd">
+                  <i></i><i></i><i></i>
+                  <span class="shd__core"><Icon name="shield" class="h-7 w-7" /></span>
+                </div>
+              )
+            }
+            {
+              item.viz === "support" && (
+                <div class="sup">
+                  <span class="sup__st"><i></i>الدعم متاح</span>
+                  <div class="bub bub--a"><b></b><b></b></div>
+                  <div class="bub bub--b"><b></b></div>
+                </div>
+              )
+            }
+          </div>
+        </article>
       ))
     }
   </div>
 </Section>
+
+<style>
+  .bento { display: grid; gap: 1.1rem; }
+  @media (min-width: 1024px) { .bento { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+
+  .bento__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    overflow: hidden;
+    padding: 1.5rem;
+    border-radius: 1.75rem;
+  }
+  @media (min-width: 640px) { .bento__card { padding: 2rem; } }
+  @media (min-width: 1024px) {
+    .bento__card--wide { grid-column: span 2; flex-direction: row; align-items: center; justify-content: space-between; gap: 2rem; }
+  }
+
+  .bento__text { max-width: 24rem; }
+  .bento__text h3 { margin-top: 1.4rem; font-size: 1.25rem; font-weight: 700; }
+  .bento__text p { margin-top: 0.5rem; line-height: 1.9; color: var(--color-muted); }
+
+  .viz { display: grid; place-items: center; min-height: 7rem; }
+  @media (min-width: 1024px) { .bento__card--wide .viz { flex: 1; } }
+
+  /* ---------- محادثة ---------- */
+  .talk, .sup { display: grid; gap: 0.7rem; width: min(100%, 17rem); }
+  .avs { display: flex; padding-inline-start: 0.7rem; }
+  .avs i {
+    width: 2.6rem; height: 2.6rem; margin-inline-start: -0.7rem;
+    border-radius: 50%; border: 3px solid #fff;
+    background: linear-gradient(135deg, var(--c1, #ffb25e), var(--c2, #ff7a00));
+  }
+  .avs i:nth-child(2) { --c1: #a3aaff; --c2: #7882ff; }
+  .avs i:nth-child(3) { --c1: #7ee0c3; --c2: #14b8a6; }
+  .avs i:nth-child(4) { --c1: #ffd1dc; --c2: #f43f5e; }
+  .bub {
+    display: grid; gap: 0.4rem; width: 12rem; padding: 0.7rem 0.9rem;
+    border-radius: 1rem 1rem 0.25rem 1rem; background: #fff;
+    box-shadow: 0 10px 24px -14px rgb(20 20 27 / 0.35), inset 0 0 0 1px rgb(20 20 27 / 0.05);
+    animation: nudge 5s ease-in-out infinite;
+  }
+  .bub b { display: block; height: 0.45rem; border-radius: 99px; background: #e3e5ef; }
+  .bub b:first-child { width: 90%; }
+  .bub b:last-child { width: 60%; }
+  .bub--b {
+    margin-inline-start: 2.5rem; border-radius: 1rem 1rem 1rem 0.25rem;
+    background: linear-gradient(135deg, #ff9a2e, var(--color-primary));
+    animation-delay: -2.2s;
+  }
+  .bub--b b { background: rgb(255 255 255 / 0.75); width: 70%; }
+  @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+  /* ---------- مراحل ---------- */
+  .stp { display: flex; gap: 0.5rem; width: min(100%, 15rem); }
+  .stp i { position: relative; flex: 1; height: 0.55rem; overflow: hidden; border-radius: 99px; background: rgb(20 20 27 / 0.08); }
+  .stp i::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background: linear-gradient(90deg, #ff9a2e, var(--color-primary));
+    transform-origin: right; transform: scaleX(0);
+    animation: fill 6s var(--ease-out-expo) infinite;
+  }
+  .stp i:nth-child(2)::after { animation-delay: 0.8s; }
+  .stp i:nth-child(3)::after { animation-delay: 1.6s; }
+  .stp i:nth-child(4)::after { animation-delay: 2.4s; }
+  @keyframes fill { 0% { transform: scaleX(0); } 25%, 88% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+
+  /* ---------- أمان ---------- */
+  .shd { position: relative; display: grid; place-items: center; width: 7.5rem; height: 7.5rem; }
+  .shd i {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 1px solid rgb(255 122 0 / 0.4);
+    animation: ring 3.2s ease-out infinite;
+  }
+  .shd i:nth-child(2) { animation-delay: 1.07s; }
+  .shd i:nth-child(3) { animation-delay: 2.14s; }
+  .shd__core {
+    position: relative; display: grid; place-items: center; width: 3.6rem; height: 3.6rem;
+    border-radius: 1.15rem; color: #fff;
+    background: linear-gradient(135deg, #ff9a2e, var(--color-primary));
+    box-shadow: 0 16px 30px -12px rgb(255 122 0 / 0.7);
+  }
+  @keyframes ring { from { transform: scale(0.45); opacity: 0.9; } to { transform: scale(1); opacity: 0; } }
+
+  /* ---------- دعم ---------- */
+  .sup__st {
+    display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content;
+    padding: 0.4rem 0.9rem; border-radius: 99px; font-size: 0.8125rem; font-weight: 700;
+    background: #fff; box-shadow: 0 8px 20px -12px rgb(20 20 27 / 0.3), inset 0 0 0 1px rgb(20 20 27 / 0.05);
+  }
+  .sup__st i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #1fb855; animation: live 2s ease-out infinite; }
+  @keyframes live { 0% { box-shadow: 0 0 0 0 rgb(31 184 85 / 0.55); } 100% { box-shadow: 0 0 0 8px rgb(31 184 85 / 0); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bub, .stp i::after, .shd i, .sup__st i { animation: none; }
+    .stp i::after { transform: scaleX(1); }
+  }
+</style>

@@ -8,53 +8,154 @@ const year = new Date().getFullYear();
 const services = await getAllServices();
 ---
 
-<footer class="mt-auto rounded-t-[2.5rem] border-t border-white/80 bg-white/70 backdrop-blur-md">
-  <Container class="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
-    <div>
-      <a href="/" class="flex items-center gap-3">
-        <img src="/images/general/logo-mark.png" alt="" width="529" height="349" class="h-10 w-auto" loading="lazy" />
-        <span class="text-2xl font-bold">{site.name}</span>
+<footer class="ft mt-auto">
+  <span class="ft__glow" aria-hidden="true"></span>
+
+  <Container class="ft__grid">
+    <div class="ft__brand">
+      <a href="/" class="ft__logo" aria-label={`${site.fullName} - الصفحة الرئيسية`}>
+        <img src="/images/general/logo-mark.png" alt="" width="540" height="361" loading="lazy" />
+        <span>{site.name}</span>
       </a>
-      <p class="mt-5 max-w-xs leading-8 text-muted">{site.description}</p>
-      <a href={waLink()} target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25d366]/12 px-4 py-2 text-sm font-bold text-[#128c4a] transition-colors hover:bg-[#25d366]/20">
+      <p class="ft__desc">{site.description}</p>
+      <a href={waLink()} target="_blank" rel="noopener" class="ft__wa">
         <Icon name="chat" class="h-4 w-4" />
         تحدث معنا على واتساب
       </a>
     </div>
 
-    <div>
-      <p class="mb-5 font-bold">روابط سريعة</p>
-      <ul class="space-y-3 text-muted">
-        {site.nav.map((item) => <li><a href={item.href} class="transition-colors hover:text-primary-dark">{item.label}</a></li>)}
+    <nav aria-label="روابط سريعة">
+      <p class="ft__head">روابط سريعة</p>
+      <ul class="ft__list">
+        {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
-    </div>
+    </nav>
 
-    <div>
-      <p class="mb-5 font-bold">خدماتنا</p>
-      <ul class="space-y-3 text-muted">
-        {services.map((s) => <li><a href={`/services/${s.slug}`} class="transition-colors hover:text-primary-dark">{s.title}</a></li>)}
+    <nav aria-label="خدماتنا">
+      <p class="ft__head">خدماتنا</p>
+      <ul class="ft__list">
+        {services.map((s) => <li><a href={`/services/${s.slug}`}>{s.title}</a></li>)}
       </ul>
-    </div>
+    </nav>
 
-    <div>
-      <p class="mb-5 font-bold">تواصل معنا</p>
-      <ul class="space-y-4 text-muted">
-        <li class="flex items-center gap-3"><Icon name="mail" class="h-5 w-5 text-primary" /><a href={`mailto:${site.contact.email}`} class="hover:text-primary-dark" dir="ltr">{site.contact.email}</a></li>
-        <li class="flex items-center gap-3"><Icon name="phone" class="h-5 w-5 text-primary" /><a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} class="hover:text-primary-dark" dir="ltr">{site.contact.phone}</a></li>
-        <li class="flex items-center gap-3"><Icon name="pin" class="h-5 w-5 text-primary" /><span>{site.contact.address}</span></li>
-        <li class="flex items-center gap-3"><Icon name="clock" class="h-5 w-5 text-primary" /><span>{site.contact.hours}</span></li>
+    <div class="ft__contact">
+      <p class="ft__head">تواصل معنا</p>
+      <ul class="ft__info">
+        <li><Icon name="mail" class="h-5 w-5" /><a href={`mailto:${site.contact.email}`} dir="ltr">{site.contact.email}</a></li>
+        <li><Icon name="phone" class="h-5 w-5" /><a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} dir="ltr">{site.contact.phone}</a></li>
+        <li><Icon name="pin" class="h-5 w-5" /><span>{site.contact.address}</span></li>
+        <li><Icon name="clock" class="h-5 w-5" /><span>{site.contact.hours}</span></li>
       </ul>
       {
         site.social.length > 0 && (
-          <ul class="mt-6 flex gap-4 text-muted">
-            {site.social.map((s) => <li><a href={s.href} class="hover:text-primary-dark" rel="noopener" target="_blank">{s.label}</a></li>)}
+          <ul class="ft__social">
+            {site.social.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>)}
           </ul>
         )
       }
     </div>
   </Container>
 
-  <div class="border-t border-line/70 py-5 text-center text-sm text-muted">
-    © {year} {site.fullName}. جميع الحقوق محفوظة.
+  <div class="ft__word" aria-hidden="true">OFOQ</div>
+
+  <div class="ft__bar">
+    <Container class="ft__barin">
+      <span>© {year} {site.fullName}. جميع الحقوق محفوظة.</span>
+      <a href="#main" class="ft__top" aria-label="العودة إلى أعلى الصفحة">
+        <span>أعلى الصفحة</span>
+        <Icon name="arrow" class="h-4 w-4" />
+      </a>
+    </Container>
   </div>
 </footer>
+
+<style>
+  .ft {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: 2rem;
+    border-radius: 2rem 2rem 0 0;
+    color: rgb(255 255 255 / 0.7);
+    background: #0d0d13;
+  }
+  @media (min-width: 768px) { .ft { border-radius: 2.5rem 2.5rem 0 0; } }
+  .ft__glow {
+    position: absolute;
+    z-index: -1;
+    top: -12rem;
+    inset-inline-end: -8rem;
+    width: 30rem;
+    height: 30rem;
+    border-radius: 50%;
+    background: rgb(255 122 0 / 0.16);
+    filter: blur(100px);
+    pointer-events: none;
+  }
+
+  /* الجوال: الشعار والتواصل بعرض كامل، والقائمتان في عمودين */
+  :global(.ft__grid) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 1.5rem;
+    padding-block: 3.5rem 2rem;
+  }
+  .ft__brand, .ft__contact { grid-column: 1 / -1; }
+  @media (min-width: 1024px) {
+    :global(.ft__grid) { grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 3rem; padding-block: 4.5rem 2.5rem; }
+    .ft__brand, .ft__contact { grid-column: auto; }
+  }
+
+  .ft__logo { display: inline-flex; align-items: center; gap: 0.8rem; color: #fff; }
+  .ft__logo img { height: 2.5rem; width: auto; }
+  .ft__logo span { font-size: 1.5rem; font-weight: 700; }
+  .ft__desc { max-width: 22rem; margin-top: 1.1rem; line-height: 1.95; }
+  .ft__wa {
+    display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.4rem; padding: 0.6rem 1.1rem;
+    border-radius: 9999px; font-size: 0.875rem; font-weight: 700; color: #3fe07f;
+    background: rgb(37 211 102 / 0.12); box-shadow: inset 0 0 0 1px rgb(37 211 102 / 0.25);
+    transition: background-color 0.3s;
+  }
+  .ft__wa:hover { background: rgb(37 211 102 / 0.2); }
+
+  .ft__head { margin-bottom: 1.1rem; font-weight: 700; color: #fff; }
+  .ft__list { display: grid; gap: 0.7rem; }
+  .ft__list a, .ft__info a, .ft__social a { transition: color 0.3s; }
+  .ft__list a:hover, .ft__info a:hover, .ft__social a:hover { color: var(--color-primary-light); }
+
+  .ft__info { display: grid; gap: 1rem; }
+  .ft__info li { display: flex; align-items: flex-start; gap: 0.8rem; }
+  .ft__info :global(svg) { flex-shrink: 0; margin-top: 0.15rem; color: var(--color-primary); }
+  .ft__social { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.4rem; }
+
+  /* الكلمة الكبيرة في أسفل التذييل */
+  .ft__word {
+    margin-top: 0.5rem;
+    overflow: hidden;
+    direction: ltr;
+    text-align: center;
+    font-size: clamp(4.5rem, 24vw, 17rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 0.82;
+    user-select: none;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0) 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ft__bar { border-top: 1px solid rgb(255 255 255 / 0.08); font-size: 0.875rem; }
+  :global(.ft__barin) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+  .ft__top { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #fff; transition: color 0.3s; }
+  .ft__top :global(svg) { transform: rotate(90deg); transition: transform 0.5s var(--ease-out-expo); }
+  .ft__top:hover { color: var(--color-primary-light); }
+  .ft__top:hover :global(svg) { transform: rotate(90deg) translateX(-4px); }
+</style>

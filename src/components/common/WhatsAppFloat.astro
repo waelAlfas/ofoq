@@ -17,8 +17,8 @@ import { waLink } from "../../config/site.js";
 <style>
   .wa-float {
     position: fixed;
-    inset-inline-end: 1.1rem;
-    inset-block-end: 1.1rem;
+    inset-inline-end: max(1rem, env(safe-area-inset-right, 0px));
+    inset-block-end: max(1rem, env(safe-area-inset-bottom, 0px));
     z-index: 45;
     display: flex;
     align-items: center;
@@ -45,6 +45,7 @@ import { waLink } from "../../config/site.js";
     border: 2px solid #2ee27a;
     animation: wa-ring 2.6s ease-out infinite;
   }
+  .wa-float:active .wa-float__icon { transform: scale(0.94); }
   .wa-float__label {
     padding: 0.45rem 0.95rem;
     border-radius: 9999px;

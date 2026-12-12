@@ -1,36 +1,107 @@
 ---
 import Section from "../ui/Section.astro";
 import SectionTitle from "../ui/SectionTitle.astro";
+import Icon from "../ui/Icon.astro";
 
 // الترقيم هنا مقصود لأن المحتوى خطوات متسلسلة فعلاً
 const steps = [
-  { title: "نفهم احتياجك", text: "جلسة تعارف نحدد فيها الهدف والجمهور والنطاق." },
-  { title: "نخطط ونصمّم", text: "نرسم المسارات ونعرض لك التصميم قبل البدء بالتنفيذ." },
-  { title: "نبني ونختبر", text: "نطوّر على مراحل قصيرة ونختبر كل مرحلة معك." },
-  { title: "نُطلق وندعم", text: "ننشر المشروع ونتابعه بعد الإطلاق بالتحديث والصيانة." },
+  { icon: "users", title: "نفهم احتياجك", text: "جلسة تعارف نحدد فيها الهدف والجمهور والنطاق." },
+  { icon: "layout", title: "نخطط ونصمّم", text: "نرسم المسارات ونعرض لك التصميم قبل البدء بالتنفيذ." },
+  { icon: "code", title: "نبني ونختبر", text: "نطوّر على مراحل قصيرة ونختبر كل مرحلة معك." },
+  { icon: "rocket", title: "نُطلق وندعم", text: "ننشر المشروع ونتابعه بعد الإطلاق بالتحديث والصيانة." },
 ];
 ---
 
 <Section>
   <SectionTitle title="كيف نعمل معك" subtitle="أربع خطوات واضحة من أول لقاء حتى الإطلاق." />
 
-  <ol class="mt-14 grid gap-12 lg:grid-cols-4 lg:gap-8">
+  <ol class="steps mt-10 sm:mt-14" data-stagger>
     {
       steps.map((step, i) => (
-        <li class="relative pt-8">
-          <span class="draw absolute inset-x-0 top-0 h-px bg-gradient-to-l from-primary via-primary/40 to-transparent" aria-hidden="true" />
-          <span class="absolute -top-[5px] end-0 h-[11px] w-[11px] rounded-full bg-primary shadow-[0_0_0_5px_rgb(255_122_0/0.16)]" aria-hidden="true" />
-          <span
-            class="block text-6xl font-bold leading-none text-transparent [-webkit-text-stroke:1px_#ff7a00]"
-            dir="ltr"
-            aria-hidden="true"
-          >
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <h3 class="mt-5 text-xl font-bold">{step.title}</h3>
-          <p class="mt-2 leading-8 text-muted">{step.text}</p>
+        <li class="step group">
+          <span class="step__dot"><Icon name={step.icon} class="h-6 w-6" /></span>
+          <span class="step__no" dir="ltr" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="step__title">{step.title}</h3>
+          <p class="step__text">{step.text}</p>
         </li>
       ))
     }
   </ol>
 </Section>
+
+<style>
+  /* الجوال: خط عمودي يربط الخطوات */
+  .steps { display: grid; }
+  .step { position: relative; min-height: 3rem; padding-inline-start: 4.5rem; padding-block-end: 2.25rem; }
+  .step:last-child { padding-block-end: 0; }
+
+  .step__dot {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    color: var(--color-primary-dark);
+    background: #fff;
+    box-shadow: 0 14px 28px -14px rgb(255 122 0 / 0.5), inset 0 0 0 1px rgb(255 122 0 / 0.25);
+    transition: transform 0.6s var(--ease-out-expo), background 0.4s, color 0.4s;
+  }
+  .step::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 1.5rem;
+    top: 3.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    margin-inline-start: -1px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--color-primary), rgb(255 122 0 / 0.1));
+    transform-origin: top;
+    transition: transform 1.2s var(--ease-out-expo) 0.3s;
+  }
+  .step:last-child::before { display: none; }
+  .js .step:not(.is-visible)::before { transform: scaleY(0); }
+
+  .step__no {
+    position: absolute;
+    inset-inline-end: 0;
+    top: -0.15rem;
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255 122 0 / 0.3);
+  }
+  .step__title { padding-top: 0.45rem; font-size: 1.2rem; font-weight: 700; }
+  .step__text { max-width: 26rem; margin-top: 0.5rem; line-height: 1.9; color: var(--color-muted); }
+
+  @media (hover: hover) {
+    .step:hover .step__dot {
+      color: #fff;
+      background: linear-gradient(135deg, #ff9a2e, var(--color-primary));
+      transform: translateY(-4px) rotate(-6deg);
+    }
+  }
+
+  /* الشاشات الكبيرة: أربعة أعمدة يربطها خط أفقي يُرسم عند الظهور */
+  @media (min-width: 1024px) {
+    .steps { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .step { padding-inline-start: 0; padding-block-start: 4.5rem; padding-block-end: 0; }
+    .step::before {
+      inset-inline-start: 3.6rem;
+      inset-inline-end: -2rem;
+      top: 1.5rem;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+      margin: 0;
+      background: linear-gradient(to left, var(--color-primary), rgb(255 122 0 / 0.1));
+      transform-origin: right;
+    }
+    .js .step:not(.is-visible)::before { transform: scaleX(0); }
+    .step__no { top: 0.1rem; font-size: 3rem; }
+  }
+</style>

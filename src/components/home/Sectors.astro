@@ -8,19 +8,28 @@ import { sectors } from "../../data/content.js";
 <Section tone="surface">
   <SectionTitle title="نخدم قطاعات متنوعة" subtitle="خبرة في تحويل احتياجات كل قطاع إلى منتج رقمي مناسب له." />
 
-  <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+  <div class="sec mt-10 sm:mt-14" data-stagger>
     {
       sectors.map((s) => (
-        <div class="spotlight group flex items-start gap-5 rounded-3xl p-7">
-          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary transition-all duration-500 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
-            <Icon name={s.icon} class="h-6 w-6" />
-          </span>
+        <div class="spotlight group sec__card">
+          <span class="tile"><Icon name={s.icon} class="h-6 w-6" /></span>
           <div>
-            <h3 class="text-lg font-bold">{s.title}</h3>
-            <p class="mt-2 leading-7 text-muted">{s.text}</p>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
           </div>
         </div>
       ))
     }
   </div>
 </Section>
+
+<style>
+  .sec { display: grid; gap: 0.9rem; }
+  @media (min-width: 640px) { .sec { grid-template-columns: repeat(2, 1fr); gap: 1.1rem; } }
+  @media (min-width: 1024px) { .sec { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+
+  .sec__card { display: flex; align-items: flex-start; gap: 1.1rem; padding: 1.35rem; border-radius: 1.5rem; }
+  @media (min-width: 640px) { .sec__card { padding: 1.6rem; gap: 1.25rem; } }
+  .sec__card h3 { font-size: 1.1rem; font-weight: 700; }
+  .sec__card p { margin-top: 0.4rem; font-size: 0.95rem; line-height: 1.85; color: var(--color-muted); }
+</style>
