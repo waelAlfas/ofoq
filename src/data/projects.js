@@ -4,6 +4,7 @@ export const projects = [
   {
     slug: "sales-management-platform",
     title: "منصة إدارة المبيعات",
+    example: true,
     category: "أنظمة مخصصة",
     year: 2026,
     featured: true,
@@ -15,6 +16,7 @@ export const projects = [
   {
     slug: "appointments-app",
     title: "تطبيق حجز المواعيد",
+    example: true,
     category: "تطبيقات الجوال",
     year: 2026,
     featured: true,
@@ -26,6 +28,7 @@ export const projects = [
   {
     slug: "logistics-company-website",
     title: "موقع شركة خدمات لوجستية",
+    example: true,
     category: "مواقع إلكترونية",
     year: 2025,
     featured: true,

@@ -6,7 +6,7 @@ export const site = {
   tagline: "حلول تقنية تفتح لعملك آفاقاً أوسع",
   description:
     "أفق للحلول التقنية: تصميم وتطوير المواقع والتطبيقات والأنظمة المخصصة، مع دعم فني مستمر بعد الإطلاق.",
-  url: import.meta.env.PUBLIC_SITE_URL ?? "http://localhost:4321",
+  url: import.meta.env.PUBLIC_SITE_URL,
   ogImage: "/images/general/og-image.jpg",
 
   // بيانات تجريبية: استبدلها ببيانات الشركة الفعلية
