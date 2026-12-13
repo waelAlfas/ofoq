@@ -5,6 +5,7 @@ import SectionTitle from '../components/SectionTitle.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import WorkCard from '../components/WorkCard.astro';
 import BlogCard from '../components/BlogCard.astro';
+import { works } from '../data/works';
 import { CodeXml, ShieldCheck, Headphones, BrainCircuit, Cog, CloudUpload, ArrowLeft } from 'lucide-astro';
 
 const services = [
@@ -16,12 +17,7 @@ const services = [
   { title: 'الحوسبة السحابية', description: 'بنية تقنية آمنة وموثوقة', icon: CloudUpload },
 ];
 
-const works = [
-  { title: 'لوحة تحليلات الأعمال', description: 'تقارير ذكية لاتخاذ قرارات أفضل', image: '/images/work-4.jpg' },
-  { title: 'متجر إلكتروني متكامل', description: 'تجربة تسوق مميزة', image: '/images/work-1.jpg' },
-  { title: 'منصة التعليم الذكي', description: 'تعليم أفضل لمستقبل أذكى', image: '/images/work-2.jpg' },
-  { title: 'نظام إدارة المستشفيات', description: 'حلول طبية متكاملة', image: '/images/work-1.jpg' },
-];
+
 
 const posts = [
   { title: 'كيف تستفيد من الذكاء الاصطناعي في أعمالك؟', date: '20 نوفمبر 2024', image: '/images/blog-3.jpg' },
@@ -84,7 +80,7 @@ const posts = [
       <div class="marquee-track flex w-max">
         {[...works, ...works, ...works, ...works].map((work, i) => (
           <div dir="rtl" class="w-72 shrink-0 pr-4 sm:w-80" aria-hidden={i >= works.length ? 'true' : undefined}>
-            <WorkCard {...work} />
+           <WorkCard {...work} href={`/works/${work.slug}`} />
           </div>
         ))}
       </div>

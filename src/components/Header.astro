@@ -25,7 +25,7 @@ const links = [
     <nav class="hidden items-center gap-10 lg:flex">
       {
         links.map(({ href, label }) => {
-          const active = current === href;
+         const active = href === '/' ? current === '/' : current.startsWith(href);
           return (
             <a
               href={href}

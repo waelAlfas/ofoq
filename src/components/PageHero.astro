@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+}
+const { title, subtitle } = Astro.props;
+---
+
+<section class="relative bg-ink px-4 pb-24 pt-40 text-center text-white">
+  <h1 class="text-4xl font-extrabold sm:text-5xl">{title}</h1>
+  <span class="mx-auto mt-4 block h-0.5 w-20 bg-brand"></span>
+  {subtitle && <p class="mt-4 text-lg text-white/80">{subtitle}</p>}
+
+  <svg class="absolute inset-x-0 bottom-0 h-14 w-full" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,70 C300,20 700,10 1440,45 L1440,60 C800,30 300,45 0,80 Z" fill="#f26a1b"></path>
+    <path d="M0,80 C300,45 800,30 1440,60 L1440,80 Z" class="fill-surface"></path>
+  </svg>
+</section>
