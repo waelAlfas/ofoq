@@ -5,6 +5,7 @@ import Button from "../ui/Button.astro";
 import ProjectCard from "../projects/ProjectCard.astro";
 
 const { projects } = Astro.props;
+const [lead, ...rest] = projects;
 ---
 
 <Section>
@@ -13,7 +14,23 @@ const { projects } = Astro.props;
     <Button href="/projects" variant="outline" arrow>كل المشاريع</Button>
   </div>
 
-  <div class="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3" data-stagger>
-    {projects.map((project) => <ProjectCard project={project} />)}
+  <div class="pv mt-10 sm:mt-14" data-stagger>
+    {lead && <div class="pv__lead"><ProjectCard project={lead} variant="feature" /></div>}
+    {
+      rest.length > 0 && (
+        <div class="pv__rest">
+          {rest.map((p) => <ProjectCard project={p} variant="compact" />)}
+        </div>
+      )
+    }
   </div>
 </Section>
+
+<style>
+  .pv { display: grid; gap: 1.75rem; }
+  .pv__rest { display: grid; gap: 1rem; }
+  @media (min-width: 1024px) {
+    .pv { grid-template-columns: 7fr 5fr; gap: 2rem; align-items: stretch; }
+    .pv__rest { grid-auto-rows: 1fr; gap: 1.25rem; }
+  }
+</style>

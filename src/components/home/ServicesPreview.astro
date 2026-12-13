@@ -2,25 +2,286 @@
 import Section from "../ui/Section.astro";
 import SectionTitle from "../ui/SectionTitle.astro";
 import Button from "../ui/Button.astro";
-import ServiceCard from "../services/ServiceCard.astro";
+import Icon from "../ui/Icon.astro";
 
 const { services } = Astro.props;
 ---
 
 <Section>
-  <div class="grid gap-12 lg:grid-cols-12">
-    <div class="lg:col-span-5">
-      <div class="lg:sticky lg:top-32">
-        <SectionTitle
-          title="خدمات تغطي رحلة منتجك كاملة"
-          subtitle="من التصميم والتطوير إلى الاستضافة والدعم، تجد عندنا ما يحتاجه مشروعك في مكان واحد."
-        />
-        <Button href="/services" variant="outline" class="mt-8" arrow>كل الخدمات</Button>
-      </div>
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <SectionTitle
+      title="خدمات تغطي رحلة منتجك كاملة"
+      subtitle="من التصميم والتطوير إلى الاستضافة والدعم، تجد عندنا ما يحتاجه مشروعك في مكان واحد."
+    />
+    <Button href="/services" variant="outline" arrow>كل الخدمات</Button>
+  </div>
+
+  <div class="showcase reveal mt-10 sm:mt-14" id="showcase">
+    <div class="tabs" role="tablist" aria-label="خدماتنا">
+      {
+        services.map((s, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`svc-tab-${i}`}
+            aria-controls={`svc-panel-${i}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+            class="tab"
+          >
+            <span class="tab__icon"><Icon name={s.icon} class="h-5 w-5" /></span>
+            <span class="tab__text">
+              <span class="tab__title">{s.title}</span>
+              <span class="tab__sum">{s.summary}</span>
+            </span>
+          </button>
+        ))
+      }
     </div>
 
-    <div class="space-y-1 lg:col-span-7" data-stagger>
-      {services.map((service) => <ServiceCard service={service} variant="row" />)}
+    <div class="panels">
+      {
+        services.map((s, i) => (
+          <article
+            role="tabpanel"
+            id={`svc-panel-${i}`}
+            aria-labelledby={`svc-tab-${i}`}
+            class="panel"
+            data-active={i === 0 ? "" : undefined}
+          >
+            <span class="tile tile--lg"><Icon name={s.icon} class="h-7 w-7" /></span>
+            <h3 class="panel__title">{s.title}</h3>
+            <p class="panel__desc">{s.description}</p>
+            <ul class="panel__list">
+              {
+                s.features.map((f) => (
+                  <li>
+                    <span class="panel__tick"><Icon name="check" class="h-3 w-3" /></span>
+                    {f}
+                  </li>
+                ))
+              }
+            </ul>
+            <div class="btn-row panel__actions">
+              <Button href={`/services/${s.slug}`} arrow>تفاصيل الخدمة</Button>
+              <Button href={`/contact?service=${s.slug}`} variant="outline">اطلب الخدمة</Button>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </div>
 </Section>
+
+<style>
+  .showcase { display: grid; gap: 1rem; }
+  @media (min-width: 1024px) { .showcase { grid-template-columns: 22rem 1fr; gap: 1.5rem; align-items: start; } }
+
+  /* ---------- التبويبات ---------- */
+  .tabs {
+    position: relative;
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-block: 0.25rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    position: relative;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 1rem 0.55rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: start;
+    color: var(--color-ink);
+    background: rgb(255 255 255 / 0.8);
+    box-shadow: inset 0 0 0 1px rgb(20 20 27 / 0.09);
+    scroll-snap-align: center;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo);
+  }
+  .tab__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 0.6rem;
+    color: var(--color-primary-dark);
+    background: rgb(255 122 0 / 0.13);
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .tab__sum { display: none; }
+  .tab[aria-selected="true"] { color: #fff; background: var(--color-ink); box-shadow: 0 12px 24px -12px rgb(20 20 27 / 0.6); }
+  .tab[aria-selected="true"] .tab__icon { color: #fff; background: var(--color-primary); }
+  @media (hover: hover) { .tab:hover:not([aria-selected="true"]) { box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.5); } }
+
+  /* الشاشات الكبيرة: قائمة عمودية، كل بند فيه وصف مختصر */
+  @media (min-width: 1024px) {
+    .tabs { flex-direction: column; gap: 0.35rem; overflow: visible; padding: 0; }
+    .tab {
+      align-items: flex-start;
+      gap: 0.9rem;
+      padding: 1rem 1.1rem;
+      border-radius: 1.25rem;
+      font-size: 1rem;
+      white-space: normal;
+      background: transparent;
+      box-shadow: none;
+    }
+    .tab__icon { width: 2.6rem; height: 2.6rem; border-radius: 0.85rem; }
+    .tab__title { display: block; font-weight: 700; }
+    .tab__sum {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.85rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--color-muted);
+    }
+    .tab::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 22%;
+      bottom: 22%;
+      width: 3px;
+      border-radius: 3px;
+      background: var(--color-primary);
+      transform: scaleY(0);
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+    .tab[aria-selected="true"] {
+      color: var(--color-ink);
+      background: #fff;
+      box-shadow: var(--shadow-card), inset 0 0 0 1px rgb(20 20 27 / 0.05);
+    }
+    .tab[aria-selected="true"]::before { transform: scaleY(1); }
+    .tab[aria-selected="true"] .tab__icon { color: #fff; background: linear-gradient(135deg, #ff9a2e, var(--color-primary)); }
+    .tab:hover:not([aria-selected="true"]) { background: rgb(255 255 255 / 0.6); box-shadow: none; }
+  }
+
+  /* ---------- اللوحات: كلها في نفس الخلية فلا يتغير الارتفاع عند التبديل ---------- */
+  .panels { display: grid; }
+  .panel {
+    grid-area: 1 / 1;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1.5rem;
+    border-radius: 1.75rem;
+    background: linear-gradient(160deg, #fff, rgb(255 255 255 / 0.72));
+    box-shadow: var(--shadow-card), inset 0 0 0 1px rgb(20 20 27 / 0.05);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity 0.35s, transform 0.5s var(--ease-out-expo), visibility 0s linear 0.35s;
+  }
+  @media (min-width: 640px) { .panel { padding: 2rem; } }
+  @media (min-width: 1024px) { .panel { padding: 2.5rem; border-radius: 2rem; } }
+  .panel[data-active] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.5s 0.08s, transform 0.8s var(--ease-out-expo) 0.08s, visibility 0s;
+  }
+  .panel::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -8rem;
+    inset-inline-end: -6rem;
+    width: 22rem;
+    height: 22rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 122 0 / 0.18), transparent 70%);
+  }
+  .panel::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(20 20 27 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(20 20 27 / 0.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 60% at 90% 0%, #000, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 60% at 90% 0%, #000, transparent 75%);
+  }
+
+  /* عناصر اللوحة تظهر بتتابع عند اختيارها */
+  .panel[data-active] > * { animation: fade-up 0.7s var(--ease-out-expo) calc(0.1s + var(--n, 0) * 0.07s) both; }
+  .panel > :nth-child(2) { --n: 1; }
+  .panel > :nth-child(3) { --n: 2; }
+  .panel > :nth-child(4) { --n: 3; }
+  .panel > :nth-child(5) { --n: 4; }
+
+  .panel__title {
+    margin-top: 1.4rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  .panel__desc { max-width: 40rem; margin-top: 0.8rem; line-height: 2; color: var(--color-muted); }
+  .panel__list { display: grid; gap: 0.7rem 1.5rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgb(20 20 27 / 0.07); }
+  @media (min-width: 640px) { .panel__list { grid-template-columns: repeat(2, 1fr); } }
+  .panel__list li { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.95rem; line-height: 1.75; }
+  .panel__tick {
+    display: grid; place-items: center; flex-shrink: 0; width: 1.2rem; height: 1.2rem; margin-top: 0.3rem;
+    border-radius: 50%; color: var(--color-primary-dark); background: rgb(255 122 0 / 0.14);
+  }
+  .panel__actions { margin-top: auto; padding-top: 2rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel[data-active] > * { animation: none; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById("showcase");
+  if (root) {
+    const strip = root.querySelector<HTMLElement>(".tabs");
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, k) => {
+        const on = k === i;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((p, k) => p.toggleAttribute("data-active", k === i));
+      if (focus) tabs[i].focus();
+      // في الشريط الأفقي (الجوال) نحرّك التبويب المختار إلى المنتصف
+      if (strip && strip.scrollWidth > strip.clientWidth) {
+        tabs[i].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      }
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(i));
+      tab.addEventListener("keydown", (e) => {
+        const n = tabs.length;
+        // الاتجاه عربي (RTL): السهم الأيسر يعني التالي
+        const next = ["ArrowDown", "ArrowLeft"].includes(e.key);
+        const prev = ["ArrowUp", "ArrowRight"].includes(e.key);
+        if (next) select((i + 1) % n, true);
+        else if (prev) select((i - 1 + n) % n, true);
+        else if (e.key === "Home") select(0, true);
+        else if (e.key === "End") select(n - 1, true);
+        else return;
+        e.preventDefault();
+      });
+    });
+  }
+</script>

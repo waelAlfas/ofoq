@@ -6,8 +6,10 @@ import SectionTitle from "../../components/ui/SectionTitle.astro";
 import Button from "../../components/ui/Button.astro";
 import Icon from "../../components/ui/Icon.astro";
 import ServiceCard from "../../components/services/ServiceCard.astro";
+import Process from "../../components/home/Process.astro";
 import FAQ from "../../components/common/FAQ.astro";
 import CtaBanner from "../../components/common/CtaBanner.astro";
+import { waLink } from "../../config/site.js";
 import { getAllServices } from "../../services/serviceService.js";
 
 export async function getStaticPaths() {
@@ -29,39 +31,48 @@ const { service, others } = Astro.props;
   />
 
   <Section>
-    <div class="grid gap-12 lg:grid-cols-3">
+    <div class="grid gap-10 lg:grid-cols-3 lg:gap-12">
       <div class="lg:col-span-2">
-        <p class="max-w-2xl text-xl leading-10 text-muted">{service.description}</p>
+        <p class="lead">{service.description}</p>
 
-        <h2 class="mt-12 text-2xl font-bold">ماذا تشمل الخدمة؟</h2>
-        <ul class="mt-6 grid gap-4 sm:grid-cols-2" data-stagger>
+        <h2 class="mt-12 text-2xl font-bold sm:text-3xl">ماذا تشمل الخدمة؟</h2>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4" data-stagger>
           {
             service.features.map((feature) => (
-              <li class="flex items-start gap-3 rounded-2xl bg-white/80 p-5 shadow-[0_16px_34px_-26px_rgba(20,20,27,0.3),inset_0_0_0_1px_rgba(20,20,27,0.05)]">
-                <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/12 text-primary-dark">
-                  <Icon name="check" class="h-3.5 w-3.5" />
-                </span>
-                <span class="leading-7">{feature}</span>
+              <li class="feat">
+                <span class="feat__tick"><Icon name="check" class="h-3.5 w-3.5" /></span>
+                <span>{feature}</span>
               </li>
             ))
           }
         </ul>
       </div>
 
-      <aside class="glass h-fit rounded-3xl p-8 lg:sticky lg:top-32">
-        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-primary text-white shadow-[0_14px_28px_-12px_rgba(255,122,0,0.7)]">
-          <Icon name={service.icon} class="h-7 w-7" />
-        </span>
+      <aside class="side glass reveal" data-reveal="scale">
+        <span class="tile tile--lg side__tile"><Icon name={service.icon} class="h-7 w-7" /></span>
         <h2 class="mt-6 text-xl font-bold">تحتاج هذه الخدمة؟</h2>
         <p class="mt-2 leading-8 text-muted">أخبرنا عن مشروعك وسنرد عليك بخطوات واضحة وتقدير للوقت والتكلفة.</p>
-        <Button href={`/contact?service=${service.slug}`} class="mt-6 w-full" arrow>اطلب الخدمة</Button>
+        <div class="mt-6 grid gap-3">
+          <Button href={`/contact?service=${service.slug}`} class="w-full" arrow>اطلب الخدمة</Button>
+          <Button
+            href={waLink(`مرحباً، أرغب بالاستفسار عن خدمة: ${service.title}`)}
+            variant="whatsapp"
+            class="w-full"
+            target="_blank"
+            rel="noopener"
+          >
+            تحدث معنا على واتساب
+          </Button>
+        </div>
       </aside>
     </div>
   </Section>
 
+  <Process />
+
   <Section tone="surface">
     <SectionTitle title="خدمات أخرى" />
-    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-stagger>
+    <div class="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-stagger>
       {others.map((s) => <ServiceCard service={s} />)}
     </div>
   </Section>
@@ -69,3 +80,25 @@ const { service, others } = Astro.props;
   <FAQ />
   <CtaBanner />
 </MainLayout>
+
+<style>
+  .feat {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1.1rem 1.2rem;
+    border-radius: 1.25rem;
+    line-height: 1.75;
+    background: rgb(255 255 255 / 0.82);
+    box-shadow: var(--shadow-card), inset 0 0 0 1px rgb(20 20 27 / 0.05);
+    transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+  }
+  .feat__tick {
+    display: grid; place-items: center; flex-shrink: 0; width: 1.5rem; height: 1.5rem; margin-top: 0.15rem;
+    border-radius: 50%; color: var(--color-primary-dark); background: rgb(255 122 0 / 0.14);
+  }
+  @media (hover: hover) { .feat:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift), inset 0 0 0 1px rgb(255 122 0 / 0.14); } }
+
+  .side { height: fit-content; padding: 1.75rem; border-radius: 1.75rem; }
+  @media (min-width: 1024px) { .side { position: sticky; top: 8rem; padding: 2rem; } }
+</style>

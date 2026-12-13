@@ -2,11 +2,13 @@
 import Icon from "../ui/Icon.astro";
 import ProjectCover from "./ProjectCover.astro";
 
-const { project } = Astro.props;
-const tags = (project.tags ?? []).slice(0, 3);
+// variant: "card" (افتراضي) | "feature" (كبيرة مميزة) | "compact" (أفقية مصغّرة)
+const { project, variant = "card" } = Astro.props;
+const tags = (project.tags ?? []).slice(0, variant === "feature" ? 4 : 3);
+const compact = variant === "compact";
 ---
 
-<a href={`/projects/${project.slug}`} class="group pc">
+<a href={`/projects/${project.slug}`} class:list={["group pc", `pc--${variant}`, compact && "spotlight"]}>
   <div class="pc__cover">
     {project.example && <span class="pc__badge">نموذج توضيحي</span>}
     <ProjectCover project={project} />
@@ -18,7 +20,7 @@ const tags = (project.tags ?? []).slice(0, 3);
     <h3 class="pc__title">{project.title}</h3>
     <p class="pc__sum">{project.summary}</p>
     {
-      tags.length > 0 && (
+      tags.length > 0 && !compact && (
         <ul class="pc__tags">
           {tags.map((t) => <li>{t}</li>)}
         </ul>
@@ -36,13 +38,13 @@ const tags = (project.tags ?? []).slice(0, 3);
     overflow: hidden;
     border-radius: 1.5rem;
     background: var(--color-surface-2);
-    box-shadow: 0 24px 46px -28px rgb(20 20 27 / 0.45);
+    box-shadow: var(--shadow-card);
     transition: transform 0.7s var(--ease-out-expo), box-shadow 0.7s var(--ease-out-expo);
   }
   @media (hover: hover) {
-    .pc:hover .pc__cover { transform: translateY(-6px); box-shadow: 0 38px 60px -28px rgb(20 20 27 / 0.5); }
+    .pc:not(.pc--compact):hover .pc__cover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
   }
-  .pc:active .pc__cover { transform: scale(0.985); }
+  .pc:not(.pc--compact):active .pc__cover { transform: scale(0.985); }
 
   .pc__badge {
     position: absolute;
@@ -59,7 +61,7 @@ const tags = (project.tags ?? []).slice(0, 3);
     backdrop-filter: blur(8px);
   }
 
-  /* زر دائري يظهر عند التمرير ويدل على أن البطاقة رابط */
+  /* زر دائري يدل على أن البطاقة رابط: يظهر عند التمرير، ودائماً على أجهزة اللمس */
   .pc__go {
     position: absolute;
     z-index: 10;
@@ -77,13 +79,8 @@ const tags = (project.tags ?? []).slice(0, 3);
     transform: translateY(10px) scale(0.85);
     transition: opacity 0.4s, transform 0.6s var(--ease-out-expo);
   }
-  @media (hover: hover) {
-    .pc:hover .pc__go { opacity: 1; transform: none; }
-  }
-  /* على اللمس لا يوجد hover، فيظهر الزر دائماً */
-  @media (hover: none) {
-    .pc__go { opacity: 1; transform: none; }
-  }
+  @media (hover: hover) { .pc:hover .pc__go { opacity: 1; transform: none; } }
+  @media (hover: none) { .pc__go { opacity: 1; transform: none; } }
 
   .pc__body { padding: 1.25rem 0.25rem 0; }
   .pc__cat { font-size: 0.875rem; font-weight: 700; color: var(--color-primary-dark); }
@@ -99,5 +96,31 @@ const tags = (project.tags ?? []).slice(0, 3);
     color: var(--color-muted);
     background: rgb(255 255 255 / 0.75);
     box-shadow: inset 0 0 0 1px rgb(20 20 27 / 0.07);
+  }
+
+  /* ---------- مميزة ---------- */
+  .pc--feature .pc__cover { aspect-ratio: 16 / 10.5; border-radius: 1.75rem; }
+  @media (min-width: 1024px) { .pc--feature .pc__cover { border-radius: 2rem; } }
+  .pc--feature .pc__body { padding-top: 1.5rem; }
+  .pc--feature .pc__title { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 800; line-height: 1.4; }
+  .pc--feature .pc__sum { max-width: 36rem; font-size: 1.05rem; }
+
+  /* ---------- مصغّرة أفقية ---------- */
+  .pc--compact {
+    display: grid;
+    gap: 1rem;
+    height: 100%;
+    padding: 0.75rem;
+    border-radius: 1.6rem;
+  }
+  .pc--compact .pc__cover { aspect-ratio: 16 / 9; border-radius: 1.1rem; box-shadow: none; }
+  .pc--compact .pc__body { display: flex; flex-direction: column; justify-content: center; padding: 0.25rem 0.5rem 0.5rem; }
+  .pc--compact .pc__title { font-size: 1.1rem; }
+  .pc--compact .pc__sum { font-size: 0.9rem; line-height: 1.75; }
+  .pc--compact .pc__go { width: 2.25rem; height: 2.25rem; bottom: 0.6rem; inset-inline-start: 0.6rem; }
+  @media (min-width: 640px) {
+    .pc--compact { grid-template-columns: 11rem 1fr; align-items: stretch; }
+    .pc--compact .pc__cover { aspect-ratio: auto; min-height: 8.5rem; }
+    .pc--compact .pc__body { padding: 0.5rem 0.5rem 0.5rem 0.25rem; }
   }
 </style>

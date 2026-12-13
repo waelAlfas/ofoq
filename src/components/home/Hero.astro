@@ -18,6 +18,8 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     <span class="aurora__grid"></span>
   </div>
 
+  <span class="hero-glow" id="hero-glow" aria-hidden="true"></span>
+
   <Container class="grid items-center gap-12 pb-16 pt-6 sm:pt-10 lg:min-h-[calc(100svh-5.75rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-16">
     <div>
       <span class="hero-pill"><i></i>{site.englishName}</span>
@@ -100,6 +102,15 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
             </div>
           </div>
 
+          <!-- إشعار يظهر ويختفي: يوضح وعد الرد خلال يوم عمل -->
+          <div class="toast">
+            <span class="toast__ok"><Icon name="check" /></span>
+            <span>
+              <b>تم استلام طلبك</b>
+              <small>سنرد خلال يوم عمل</small>
+            </span>
+          </div>
+
           <div class="chip chip--a"><Icon name="layout" /><span>تصميم</span></div>
           <div class="chip chip--b"><Icon name="code" /><span>تطوير</span></div>
           <div class="chip chip--c"><Icon name="headphones" /><span>دعم</span></div>
@@ -110,6 +121,15 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
 </section>
 
 <style>
+  /* ضوء ناعم يتبع المؤشر خلف الهيرو (أجهزة المؤشر فقط) */
+  .hero-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(560px circle at var(--gx, 72%) var(--gy, 30%), rgb(255 122 0 / 0.13), transparent 60%);
+  }
+
   /* ---------- النص ---------- */
   .hero-pill {
     display: inline-flex;
@@ -140,9 +160,9 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
 
   .hero-title {
     margin-top: 1.5rem;
-    font-size: clamp(2.05rem, 1.3rem + 3.7vw, 4rem);
-    font-weight: 700;
-    line-height: 1.45;
+    font-size: clamp(2.2rem, 1.4rem + 4vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.38;
   }
   .word { display: inline-block; overflow: hidden; vertical-align: top; padding-block: 0.12em; margin-inline-end: 0.26em; }
   .word > span {
@@ -210,6 +230,7 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     font-size: 3.1cqw;
     transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
     transition: transform 0.35s ease-out;
+    transform-style: preserve-3d; /* عمق: الهاتف والشارات تتحرك أكثر من النافذة عند الميلان */
   }
 
   /* نافذة الموقع */
@@ -292,6 +313,7 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
 
   /* الهاتف */
   .phone {
+    translate: 0 0 3em;
     position: absolute;
     inset-inline-start: 1%;
     bottom: 0;
@@ -333,6 +355,7 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
 
   /* الشارات */
   .chip {
+    translate: 0 0 5em;
     position: absolute;
     z-index: 3;
     display: inline-flex;
@@ -354,6 +377,33 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
   .chip--b { top: 46%; inset-inline-end: 0; animation-delay: 1.75s, 3.2s; }
   .chip--c { bottom: 9%; inset-inline-end: 8%; animation-delay: 2s, 3.9s; }
 
+  /* إشعار الطلب */
+  .toast {
+    translate: 0 0 4em;
+    position: absolute;
+    z-index: 3;
+    top: 26%;
+    inset-inline-start: -1%;
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    padding: 0.8em 1.3em 0.8em 1.1em;
+    border-radius: 1.2em;
+    font-size: max(10px, 0.95em);
+    background: rgb(255 255 255 / 0.95);
+    box-shadow: 0 1.6em 2.6em -1.4em rgb(20 20 27 / 0.45), inset 0 0 0 1px rgb(20 20 27 / 0.06);
+    animation: toast 9s var(--ease-out-expo) 3.2s infinite both;
+  }
+  .toast__ok { display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 50%; color: #1fb855; background: #e5f8ec; }
+  .toast__ok :global(svg) { width: 1.1em; height: 1.1em; }
+  .toast b { display: block; font-size: 0.9em; line-height: 1.5; }
+  .toast small { display: block; font-size: 0.75em; line-height: 1.5; color: var(--color-muted); }
+  @keyframes toast {
+    0%, 5% { opacity: 0; transform: translateY(1em) scale(0.95); }
+    11%, 72% { opacity: 1; transform: none; }
+    80%, 100% { opacity: 0; transform: translateY(-0.6em) scale(0.97); }
+  }
+
   @keyframes scene-in {
     from { opacity: 0; transform: translateY(40px) scale(0.94); }
     to { opacity: 1; transform: none; }
@@ -368,7 +418,7 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .dev, .phone, .chip, .stage__ring, .hero-pill i { animation: none !important; }
+    .dev, .phone, .chip, .toast, .stage__ring, .hero-pill i { animation: none !important; }
     .dev__chart i { animation: none; }
     .word > span { transform: none; animation: none; }
     .scene { transition: none; }
@@ -381,6 +431,25 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
   const scene = document.getElementById("scene");
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ضوء يتبع المؤشر
+  const hero = document.querySelector<HTMLElement>(".hero");
+  const glow = document.getElementById("hero-glow");
+  if (hero && glow && fine && !reduce) {
+    let raf = 0;
+    hero.addEventListener(
+      "pointermove",
+      (e) => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = hero.getBoundingClientRect();
+          glow.style.setProperty("--gx", `${e.clientX - r.left}px`);
+          glow.style.setProperty("--gy", `${e.clientY - r.top}px`);
+        });
+      },
+      { passive: true },
+    );
+  }
 
   if (stage && scene && fine && !reduce) {
     const max = 7;

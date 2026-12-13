@@ -7,6 +7,10 @@ import CtaBanner from "../../components/common/CtaBanner.astro";
 import { getAllProjects } from "../../services/projectService.js";
 
 const projects = await getAllProjects();
+const categories = [...new Set(projects.map((p) => p.category))].map((name) => ({
+  name,
+  count: projects.filter((p) => p.category === name).length,
+}));
 ---
 
 <MainLayout title="مشاريعنا" description="أمثلة توضيحية لمواقع وتطبيقات وأنظمة رقمية.">
@@ -17,10 +21,98 @@ const projects = await getAllProjects();
   />
 
   <Section>
-    <div class="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3" data-stagger>
-      {projects.map((project) => <ProjectCard project={project} />)}
+    <div class="filters" role="group" aria-label="تصفية المشاريع حسب المجال">
+      <button type="button" class="fchip" data-filter="all" aria-pressed="true">
+        الكل <span>{projects.length}</span>
+      </button>
+      {
+        categories.map((c) => (
+          <button type="button" class="fchip" data-filter={c.name} aria-pressed="false">
+            {c.name} <span>{c.count}</span>
+          </button>
+        ))
+      }
+    </div>
+    <p class="sr-only" id="filter-status" aria-live="polite"></p>
+
+    <div class="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3" data-stagger>
+      {
+        projects.map((project) => (
+          <div class="pj" data-category={project.category}>
+            <ProjectCard project={project} />
+          </div>
+        ))
+      }
     </div>
   </Section>
 
   <CtaBanner title="مشروعك القادم يبدأ من هنا" />
 </MainLayout>
+
+<style>
+  /* شريط التصفية: يتمرر أفقياً على الجوال بدل أن يلتف على أسطر */
+  .filters {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2.25rem;
+    padding-block: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  @media (min-width: 768px) { .filters { flex-wrap: wrap; overflow: visible; } }
+
+  .fchip {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-muted);
+    background: rgb(255 255 255 / 0.78);
+    box-shadow: inset 0 0 0 1px rgb(20 20 27 / 0.1);
+    transition: color 0.3s, background-color 0.3s, box-shadow 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo);
+  }
+  .fchip span {
+    padding: 0.05rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    background: rgb(20 20 27 / 0.07);
+    transition: background-color 0.3s;
+  }
+  .fchip[aria-pressed="true"] { color: #fff; background: var(--color-ink); box-shadow: 0 12px 24px -12px rgb(20 20 27 / 0.6); }
+  .fchip[aria-pressed="true"] span { background: rgb(255 255 255 / 0.2); }
+  @media (hover: hover) { .fchip[aria-pressed="false"]:hover { color: var(--color-primary-dark); box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.55); } }
+  .fchip:active { transform: scale(0.96); }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const items = document.querySelectorAll<HTMLElement>(".pj");
+  const status = document.getElementById("filter-status");
+
+  const label = (n: number) => (n === 1 ? "مشروع واحد" : n === 2 ? "مشروعان" : `${n} مشاريع`);
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+
+      let shown = 0;
+      items.forEach((el) => {
+        const show = f === "all" || el.dataset.category === f;
+        el.hidden = !show;
+        if (!show) return;
+        el.classList.remove("pop");
+        void el.offsetWidth; // لإعادة تشغيل الحركة
+        el.style.setProperty("--pi", String(shown));
+        el.classList.add("pop");
+        shown++;
+      });
+      if (status) status.textContent = `يتم عرض ${label(shown)}`;
+    });
+  });
+</script>
