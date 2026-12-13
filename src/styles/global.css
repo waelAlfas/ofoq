@@ -9,6 +9,9 @@
   --color-muted: #6b7280;
   --color-surface: #f8f9fc;
   --font-sans: "Tajawal", system-ui, sans-serif;
+  --color-hero-from: #fdfaf6;
+--color-hero-via: #f3f1ee;
+--color-hero-to: #e6eaf0;
 }
 
 html {
@@ -20,4 +23,8 @@ body {
   background-color: #ffffff;
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+}
+html,
+body {
+  overflow-x: clip;
 }

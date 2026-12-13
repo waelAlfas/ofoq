@@ -35,19 +35,34 @@ const posts = [
   <Hero />
 
   <!-- خدماتنا -->
-  <section class="bg-white py-14">
-    <div class="mx-auto max-w-7xl px-4 lg:px-8">
+  <section class="relative overflow-hidden bg-linear-to-b from-white via-white to-slate-50 py-16">
+    <div class="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-brand/5 blur-3xl"></div>
+    <div class="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-slate-200/60 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 lg:px-8">
       <SectionTitle title="خدماتنا" subtitle="نطور ونقدم أفضل الحلول التقنية في مختلف المجالات" />
 
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service) => <ServiceCard {...service} />)}
       </div>
     </div>
   </section>
 
-  <!-- أخر أعمالنا -->
-  <section class="bg-ink py-14">
-    <div class="mx-auto max-w-7xl px-4 lg:px-8">
+ <!-- أخر أعمالنا -->
+  <section class="relative bg-ink pb-28 pt-24">
+    <!-- حافة علوية منحنية مع خط برتقالي -->
+    <svg class="absolute inset-x-0 top-0 h-14 w-full" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,15 C500,60 1100,70 1440,30 V42 C1100,82 500,72 0,27 Z" fill="#f26a1b"></path>
+      <path d="M0,0 H1440 V30 C1100,70 500,60 0,15 Z" class="fill-slate-50"></path>
+    </svg>
+
+    <!-- حافة سفلية منحنية مع خط برتقالي -->
+    <svg class="absolute inset-x-0 bottom-0 h-14 w-full" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,70 C300,20 700,10 1440,45 L1440,60 C800,30 300,45 0,80 Z" fill="#f26a1b"></path>
+      <path d="M0,80 C300,45 800,30 1440,60 L1440,80 Z" class="fill-surface"></path>
+    </svg>
+
+    <div class="relative mx-auto max-w-7xl px-4 lg:px-8">
       <div class="relative">
         <SectionTitle dark title="أخر أعمالنا" subtitle="مشاريع نعتز بها ونشاركم نجاحنا" />
 
@@ -59,9 +74,19 @@ const posts = [
           <ArrowLeft class="h-4 w-4" />
         </a>
       </div>
+    </div>
 
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {works.map((work) => <WorkCard {...work} />)}
+    <!-- الشريط المتحرك نحو اليسار بشكل دائم -->
+    <div
+      dir="ltr"
+      class="marquee relative mt-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+    >
+      <div class="marquee-track flex w-max">
+        {[...works, ...works, ...works, ...works].map((work, i) => (
+          <div dir="rtl" class="w-72 shrink-0 pr-4 sm:w-80" aria-hidden={i >= works.length ? 'true' : undefined}>
+            <WorkCard {...work} />
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -79,10 +104,52 @@ const posts = [
           <span>عرض جميع المقالات</span>
         </a>
       </div>
+    </div>
 
-      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {posts.map((post) => <BlogCard {...post} />)}
+    <!-- الشريط المتحرك نحو اليمين (عكس الأعمال) -->
+    <div
+      dir="ltr"
+      class="marquee relative mt-10 overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+    >
+      <div class="marquee-track-reverse flex w-max">
+        {[...posts, ...posts, ...posts, ...posts].map((post, i) => (
+          <div dir="rtl" class="w-80 shrink-0 pr-6 sm:w-96" aria-hidden={i >= posts.length ? 'true' : undefined}>
+            <BlogCard {...post} />
+          </div>
+        ))}
       </div>
     </div>
   </section>
 </MainLayout>
+
+<style>
+  .marquee-track {
+    animation: marquee-left 45s linear infinite;
+  }
+  .marquee-track-reverse {
+    animation: marquee-right 55s linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:hover .marquee-track-reverse {
+    animation-play-state: paused;
+  }
+  @keyframes marquee-left {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marquee-right {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track,
+    .marquee-track-reverse {
+      animation: none;
+    }
+  }
+</style>
