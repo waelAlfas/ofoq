@@ -1,0 +1,54 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { Check, Send, ArrowRight } from 'lucide-astro';
+import { services } from '../../data/services';
+import { whatsappLink } from '../../data/contact';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const Icon = service.icon;
+---
+
+<MainLayout title={`${service.title} | OFOQ`} description={service.description}>
+  <PageHero title={service.title} subtitle={service.description} />
+
+  <section class="bg-surface py-16">
+    <div class="mx-auto max-w-3xl rounded-2xl border border-brand/25 bg-white p-8 shadow-sm">
+      <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-brand">
+        <Icon class="h-7 w-7" />
+      </span>
+      <p class="mt-5 text-lg leading-loose text-ink/80">{service.details}</p>
+
+      <ul class="mt-6 space-y-3">
+        {service.features.map((feature) => (
+          <li class="flex items-center gap-3">
+            <Check class="h-5 w-5 text-brand" />
+            <span>{feature}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+
+        <a
+  href={whatsappLink(`السلام عليكم، أرغب في طلب خدمة "${service.title}" من شركة OFOQ، وأرجو التواصل معي.`)}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-bold text-white hover:bg-brand-dark"
+>
+  <span>اطلب الخدمة عبر واتساب</span>
+  <Send class="h-4 w-4" />
+</a>
+
+        <a href="/services" class="inline-flex items-center gap-2 rounded-full border border-brand px-6 py-3 font-bold text-brand hover:bg-brand-light">
+          <ArrowRight class="h-4 w-4" />
+          <span>كل الخدمات</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</MainLayout>

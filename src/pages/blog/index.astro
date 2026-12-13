@@ -1,0 +1,16 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { posts } from '../../data/posts';
+---
+
+<MainLayout title="المدونة | OFOQ">
+  <PageHero title="المدونة" subtitle="مقالات وأفكار تقنية تهمك" />
+
+  <section class="bg-surface py-16">
+    <div class="mx-auto grid max-w-7xl gap-6 px-4 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
+      {posts.map((post) => <BlogCard {...post} href={`/blog/${post.slug}`} />)}
+    </div>
+  </section>
+</MainLayout>

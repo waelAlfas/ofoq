@@ -1,0 +1,75 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import { Eye, Target, Lightbulb, ShieldCheck, Users, Send } from 'lucide-astro';
+import { whatsappLink } from '../data/contact';
+
+
+const goals = [
+  { title: 'رؤيتنا', text: 'أن نكون شريكاً تقنياً موثوقاً يقود التحول الرقمي.', icon: Eye },
+  { title: 'رسالتنا', text: 'تقديم حلول برمجية عملية تساعد الشركات والمؤسسات على تطوير أعمالها.', icon: Target },
+];
+
+const values = [
+  { title: 'الابتكار', text: 'نبحث عن أفضل طريقة لحل كل مشكلة.', icon: Lightbulb },
+  { title: 'الجودة والأمان', text: 'نبني أنظمة موثوقة تحمي بيانات عملائنا.', icon: ShieldCheck },
+  { title: 'الشراكة', text: 'نعمل مع العميل من الفكرة حتى ما بعد التسليم.', icon: Users },
+];
+---
+
+<MainLayout title="من نحن | OFOQ">
+  <PageHero title="من نحن" subtitle="معاً نحو مستقبل رقمي أفضل" />
+
+  <section class="bg-surface py-16">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 lg:grid-cols-2 lg:px-8">
+      <div>
+        <h2 class="text-3xl font-extrabold">OFOQ Technology Solutions</h2>
+        <p class="mt-4 text-lg leading-loose text-ink/80">
+          شركة تقنية من صنعاء، تقدم تطوير تطبيقات الويب والأنظمة الإدارية والحلول السحابية
+          وحلول الذكاء الاصطناعي، مع دعم فني مستمر يضمن نجاح مشروعك.
+        </p>
+      </div>
+      <img src="/images/hero-bg.jpg" alt="حلول OFOQ التقنية" class="aspect-[16/10] w-full rounded-2xl object-cover shadow-xl" />
+    </div>
+
+    <div class="mx-auto mt-14 grid max-w-7xl gap-6 px-4 md:grid-cols-2 lg:px-8">
+      {goals.map(({ title, text, icon: Icon }) => (
+        <div class="rounded-2xl bg-ink p-8 text-white">
+          <Icon class="h-9 w-9 text-brand" />
+          <h3 class="mt-4 text-2xl font-bold">{title}</h3>
+          <p class="mt-2 leading-loose text-white/80">{text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-white py-16">
+    <SectionTitle title="قيمنا" subtitle="المبادئ التي نعمل بها" />
+
+    <div class="mx-auto mt-10 grid max-w-7xl gap-6 px-4 md:grid-cols-3 lg:px-8">
+      {values.map(({ title, text, icon: Icon }) => (
+        <div class="rounded-2xl border-2 border-brand/25 p-8 text-center">
+          <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-brand">
+            <Icon class="h-7 w-7" />
+          </span>
+          <h3 class="mt-4 text-lg font-bold">{title}</h3>
+          <p class="mt-2 text-sm text-ink/70">{text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-surface py-16 text-center">
+    <h2 class="text-2xl font-extrabold">لديك فكرة مشروع؟</h2>
+    <a
+      href={whatsappLink('السلام عليكم، لدي فكرة مشروع وأرغب في مناقشتها مع شركة OFOQ.')}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-8 py-3 font-bold text-white hover:bg-brand-dark"
+    >
+      <span>تواصل معنا عبر واتساب</span>
+      <Send class="h-4 w-4" />
+    </a>
+  </section>
+</MainLayout>

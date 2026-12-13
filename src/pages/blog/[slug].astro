@@ -1,0 +1,40 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { ArrowRight } from 'lucide-astro';
+import { posts } from '../../data/posts';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const others = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+---
+
+<MainLayout title={`${post.title} | OFOQ`}>
+  <PageHero title={post.title} subtitle={post.date} />
+
+  <section class="bg-surface py-12">
+    <article class="mx-auto max-w-3xl px-4">
+      <div class="overflow-hidden rounded-2xl bg-white shadow-md">
+        <img src={post.image} alt={post.title} class="aspect-[16/7] w-full object-cover" />
+        <div class="p-6 sm:p-10">
+          {post.content.map((p) => <p class="mb-5 text-lg leading-loose text-ink/80">{p}</p>)}
+          <a href="/blog" class="inline-flex items-center gap-2 font-bold text-brand hover:text-brand-dark">
+            <ArrowRight class="h-4 w-4" />
+            <span>كل المقالات</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <div class="mx-auto mt-14 max-w-3xl px-4">
+      <h2 class="mb-6 text-2xl font-extrabold">مقالات أخرى</h2>
+      <div class="grid gap-6 sm:grid-cols-2">
+        {others.map((p) => <BlogCard {...p} href={`/blog/${p.slug}`} />)}
+      </div>
+    </div>
+  </section>
+</MainLayout>
