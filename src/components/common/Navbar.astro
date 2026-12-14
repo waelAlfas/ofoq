@@ -1,5 +1,5 @@
 ---
-import { site } from "../../config/site";
+import { site } from "../../config/site.js";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isActive = (href: string) =>
@@ -39,65 +39,65 @@ const isActive = (href: string) =>
     <span class="burger-line"></span>
   </button>
 
-  <!-- الجوال: بطاقة داكنة تنزل تحت الشريط -->
-<div id="mobile-menu" class="mobile-panel lg:hidden" inert>
-  <div class="mobile-inner">
-    <ul>
-      {
-        site.nav.map((item, i) => (
-          <li class="mobile-row mobile-link" style={`--i:${i}`}>
-            <a
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              class="mobile-item"
-            >
-              <span class="mobile-label">{item.label}</span>
-              <svg class="mobile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 12H5M12 5l-7 7 7 7" />
-              </svg>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+  <!-- الجوال: بطاقة تنزل تحت الشريط -->
+  <div id="mobile-menu" class="mobile-panel lg:hidden" inert>
+    <div class="mobile-inner">
+      <ul>
+        {
+          site.nav.map((item, i) => (
+            <li class="mobile-row mobile-link" style={`--i:${i}`}>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                class="mobile-item"
+              >
+                <span class="mobile-label">{item.label}</span>
+                <svg class="mobile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5M12 5l-7 7 7 7" />
+                </svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
 
-    <div class="mobile-foot mobile-link" style={`--i:${site.nav.length}`}>
-      <a href="/contact" class="mobile-cta">
-        <span>ابدأ مشروعك</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19 12H5M12 5l-7 7 7 7" />
-        </svg>
-      </a>
+      <div class="mobile-foot mobile-link" style={`--i:${site.nav.length}`}>
+        <a href="/contact" class="mobile-cta">
+          <span>ابدأ مشروعك</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 5l-7 7 7 7" />
+          </svg>
+        </a>
 
-      <a
-        href={`mailto:${site.contact.email}`}
-        class="mobile-icon-btn"
-        aria-label={`البريد الإلكتروني: ${site.contact.email}`}
-        title={site.contact.email}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="m3 7 9 6 9-6" />
-        </svg>
-      </a>
+        <a
+          href={`mailto:${site.contact.email}`}
+          class="mobile-icon-btn"
+          aria-label={`البريد الإلكتروني: ${site.contact.email}`}
+          title={site.contact.email}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+        </a>
 
-      <a
-        href={`tel:${site.contact.phone.replace(/\s/g, "")}`}
-        class="mobile-icon-btn"
-        aria-label={`اتصال: ${site.contact.phone}`}
-        title={site.contact.phone}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
-        </svg>
-      </a>
+        <a
+          href={`tel:${site.contact.phone.replace(/\s/g, "")}`}
+          class="mobile-icon-btn"
+          aria-label={`اتصال: ${site.contact.phone}`}
+          title={site.contact.phone}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+          </svg>
+        </a>
+      </div>
     </div>
   </div>
-</div>
 </nav>
 
 <style is:global>
-  /* ============ مقاسات قائمة الجوال (عدّلها من هنا) ============ */
+  /* ============ مقاسات قائمة الجوال ============ */
   :root {
     --m-link-size: 1.0625rem;
     --m-link-pad: 0.8rem;
@@ -149,12 +149,15 @@ const isActive = (href: string) =>
   /* ---------- زر القائمة ---------- */
   .burger {
     position: relative;
+    z-index: 120;
     width: 44px;
     height: 44px;
     color: var(--bar-ink, #14141b);
     border-radius: 0.75rem;
     background: rgb(20 20 27 / 0.06);
     box-shadow: inset 0 0 0 1px rgb(20 20 27 / 0.1);
+    cursor: pointer;
+    touch-action: manipulation;
     transition: background-color 0.3s;
   }
   .burger:hover { background: rgb(20 20 27 / 0.1); }
@@ -166,6 +169,7 @@ const isActive = (href: string) =>
     height: 2px;
     border-radius: 2px;
     background: currentColor;
+    pointer-events: none;
     transition: transform 0.5s var(--ease-out-expo), opacity 0.3s;
   }
   .burger-line:nth-child(1) { top: 14px; }
@@ -175,17 +179,13 @@ const isActive = (href: string) =>
   .burger[aria-expanded="true"] .burger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
   .burger[aria-expanded="true"] .burger-line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-  /* عند فتح القائمة: وإلا ينحصر position:fixed داخل الهيدر */
-  html.menu-open .site-header { view-transition-name: none; }
-  html.menu-open .site-header .header-bar { transform: none; }
-
   /* ---------- بطاقة الجوال (بحجم المحتوى) ---------- */
   .mobile-panel {
     position: fixed;
     inset-inline: 0.75rem;
-    top: var(--header-h);
-    max-height: calc(100dvh - var(--header-h) - 0.75rem);
-    z-index: 1;
+    top: calc(var(--header-h) + 0.5rem);
+    max-height: calc(100dvh - var(--header-h) - 1.25rem);
+    z-index: 110;
     overflow-y: auto;
     overscroll-behavior: contain;
     border-radius: 1.25rem;
@@ -199,6 +199,7 @@ const isActive = (href: string) =>
       0 22px 44px -22px rgb(20 20 27 / 0.3);
     clip-path: inset(0 0 100% 0 round 1.25rem);
     visibility: hidden;
+    pointer-events: none;
     transition:
       clip-path 0.7s var(--ease-out-expo),
       visibility 0s linear 0.7s;
@@ -206,6 +207,7 @@ const isActive = (href: string) =>
   .mobile-panel[data-open] {
     clip-path: inset(0 0 0 0 round 1.25rem);
     visibility: visible;
+    pointer-events: auto;
     transition: clip-path 0.7s var(--ease-out-expo), visibility 0s;
   }
 
@@ -314,9 +316,7 @@ const isActive = (href: string) =>
     .mobile-icon-btn:hover { color: var(--brand-deep, #d96400); background: rgb(255 122 0 / 0.1); }
   }
 
-  /* منع تمرير الصفحة وتعتيم المحتوى خلف القائمة */
-  html.menu-open,
-  html.menu-open body { overflow: hidden; }
+  /* تعتيم المحتوى خلف القائمة */
   main,
   footer { transition: opacity 0.5s var(--ease-out-expo); }
   html.menu-open main,
@@ -387,7 +387,10 @@ const isActive = (href: string) =>
     if (open) root.removeAttribute("data-header-hidden");
   }
 
-  btn?.addEventListener("click", () => setOpen(!isOpen()));
+  btn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setOpen(!isOpen());
+  });
   panel?.addEventListener("click", (e) => e.target instanceof Element && e.target.closest("a") && setOpen(false));
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && isOpen()) {

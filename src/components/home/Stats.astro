@@ -1,6 +1,16 @@
 ---
 import Container from "../ui/Container.astro";
 
+export interface StatItem {
+  label: string;
+  value: number | string;
+  suffix?: string;
+}
+
+interface Props {
+  items: StatItem[];
+}
+
 const { items } = Astro.props;
 ---
 

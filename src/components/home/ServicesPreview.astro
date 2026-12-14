@@ -1,287 +1,300 @@
 ---
-import Section from "../ui/Section.astro";
-import SectionTitle from "../ui/SectionTitle.astro";
+import Container from "../ui/Container.astro";
 import Button from "../ui/Button.astro";
 import Icon from "../ui/Icon.astro";
+
+export interface ServiceItem {
+  slug: string;
+  title: string;
+  summary: string;
+}
+
+interface Props {
+  services: ServiceItem[];
+}
 
 const { services } = Astro.props;
 ---
 
-<Section>
-  <div class="flex flex-wrap items-end justify-between gap-6">
-    <SectionTitle
-      title="خدمات تغطي رحلة منتجك كاملة"
-      subtitle="من التصميم والتطوير إلى الاستضافة والدعم، تجد عندنا ما يحتاجه مشروعك في مكان واحد."
-    />
-    <Button href="/services" variant="outline" arrow>كل الخدمات</Button>
+<section class="svc" aria-labelledby="svc-title">
+  <!-- الفاصل العلوي: بحر هادئ من خمس طبقات، لكل طبقة شكل وطول موجة وسرعة واتجاه مختلف.
+       الطبقة الأخيرة بلون خلفية الموقع فتذوب في القسم -->
+  <div class="svc__waves" aria-hidden="true">
+    <svg class="sea sea--1" viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="M0 109.6C20 112.2 40 113.5 60 113.9C80 114.4 100 113.3 120 112.3C140 111.3 160 109.2 180 107.7C200 106.2 220 104.4 240 103.2C260 101.9 280 101.0 300 100.3C320 99.5 340 99.3 360 98.9C380 98.4 400 98.2 420 97.6C440 97.1 460 96.3 480 95.4C500 94.4 520 93.1 540 91.9C560 90.6 580 89.2 600 88.0C620 86.9 640 85.8 660 85.0C680 84.2 700 83.8 720 83.3C740 82.8 760 82.7 780 82.0C800 81.3 820 80.7 840 79.2C860 77.7 880 75.6 900 73.0C920 70.3 940 66.8 960 63.4C980 59.9 1000 55.7 1020 52.5C1040 49.3 1060 45.9 1080 44.2C1100 42.5 1120 41.6 1140 42.4C1160 43.2 1180 45.6 1200 49.1C1220 52.6 1240 58.0 1260 63.4C1280 68.8 1300 75.7 1320 81.5C1340 87.3 1360 93.6 1380 98.2C1400 102.9 1420 107.0 1440 109.6C1460 112.2 1480 113.5 1500 113.9C1520 114.4 1540 113.3 1560 112.3C1580 111.3 1600 109.2 1620 107.7C1640 106.2 1660 104.4 1680 103.2C1700 101.9 1720 101.0 1740 100.3C1760 99.5 1780 99.3 1800 98.9C1820 98.4 1840 98.2 1860 97.6C1880 97.1 1900 96.3 1920 95.4C1940 94.4 1960 93.1 1980 91.9C2000 90.6 2020 89.2 2040 88.0C2060 86.9 2080 85.8 2100 85.0C2120 84.2 2140 83.8 2160 83.3C2180 82.8 2200 82.7 2220 82.0C2240 81.3 2260 80.7 2280 79.2C2300 77.7 2320 75.6 2340 73.0C2360 70.3 2380 66.8 2400 63.4C2420 59.9 2440 55.7 2460 52.5C2480 49.3 2500 45.9 2520 44.2C2540 42.5 2560 41.6 2580 42.4C2600 43.2 2620 45.6 2640 49.1C2660 52.6 2680 58.0 2700 63.4C2720 68.8 2740 75.7 2760 81.5C2780 87.3 2800 93.6 2820 98.2C2840 102.9 2860 107.0 2880 109.6V200H0Z" /></svg>
+    <svg class="sea sea--2" viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="M0 125.7C20 126.3 40 126.9 60 125.8C80 124.7 100 122.4 120 119.3C140 116.2 160 111.4 180 107.0C200 102.6 220 97.1 240 93.1C260 89.2 280 85.2 300 83.2C320 81.1 340 80.4 360 80.8C380 81.2 400 83.5 420 85.5C440 87.6 460 91.1 480 93.2C500 95.4 520 97.7 540 98.3C560 99.0 580 98.5 600 97.1C620 95.6 640 92.5 660 89.8C680 87.0 700 83.1 720 80.8C740 78.4 760 76.1 780 75.9C800 75.7 820 76.8 840 79.3C860 81.9 880 86.5 900 91.1C920 95.8 940 102.1 960 107.1C980 112.1 1000 117.6 1020 121.2C1040 124.8 1060 127.5 1080 128.8C1100 130.0 1120 129.6 1140 128.8C1160 128.0 1180 125.6 1200 124.1C1220 122.6 1240 120.4 1260 119.5C1280 118.7 1300 118.3 1320 118.7C1340 119.1 1360 120.6 1380 121.8C1400 123.0 1420 125.0 1440 125.7C1460 126.3 1480 126.9 1500 125.8C1520 124.7 1540 122.4 1560 119.3C1580 116.2 1600 111.4 1620 107.0C1640 102.6 1660 97.1 1680 93.1C1700 89.2 1720 85.2 1740 83.2C1760 81.1 1780 80.4 1800 80.8C1820 81.2 1840 83.5 1860 85.5C1880 87.6 1900 91.1 1920 93.2C1940 95.4 1960 97.7 1980 98.3C2000 99.0 2020 98.5 2040 97.1C2060 95.6 2080 92.5 2100 89.8C2120 87.0 2140 83.1 2160 80.8C2180 78.4 2200 76.1 2220 75.9C2240 75.7 2260 76.8 2280 79.3C2300 81.9 2320 86.5 2340 91.1C2360 95.8 2380 102.1 2400 107.1C2420 112.1 2440 117.6 2460 121.2C2480 124.8 2500 127.5 2520 128.8C2540 130.0 2560 129.6 2580 128.8C2600 128.0 2620 125.6 2640 124.1C2660 122.6 2680 120.4 2700 119.5C2720 118.7 2740 118.3 2760 118.7C2780 119.1 2800 120.6 2820 121.8C2840 123.0 2860 125.0 2880 125.7V200H0Z" /></svg>
+    <svg class="sea sea--3" viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="M0 137.9C20 138.2 40 137.5 60 135.2C80 132.9 100 128.5 120 124.2C140 120.0 160 114.0 180 109.9C200 105.8 220 101.6 240 99.6C260 97.6 280 97.2 300 97.8C320 98.4 340 100.9 360 103.1C380 105.3 400 108.4 420 110.8C440 113.2 460 115.3 480 117.6C500 119.8 520 121.6 540 124.2C560 126.7 580 129.7 600 132.9C620 136.1 640 140.4 660 143.5C680 146.6 700 150.2 720 151.5C740 152.8 760 153.0 780 151.4C800 149.8 820 145.8 840 141.9C860 138.0 880 132.1 900 127.8C920 123.6 940 119.1 960 116.6C980 114.1 1000 113.0 1020 112.7C1040 112.4 1060 113.9 1080 114.9C1100 115.8 1120 117.6 1140 118.6C1160 119.6 1180 120.2 1200 120.9C1220 121.6 1240 121.8 1260 122.8C1280 123.8 1300 125.2 1320 127.0C1340 128.8 1360 131.6 1380 133.4C1400 135.2 1420 137.6 1440 137.9C1460 138.2 1480 137.5 1500 135.2C1520 132.9 1540 128.5 1560 124.2C1580 120.0 1600 114.0 1620 109.9C1640 105.8 1660 101.6 1680 99.6C1700 97.6 1720 97.2 1740 97.8C1760 98.4 1780 100.9 1800 103.1C1820 105.3 1840 108.4 1860 110.8C1880 113.2 1900 115.3 1920 117.6C1940 119.8 1960 121.6 1980 124.2C2000 126.7 2020 129.7 2040 132.9C2060 136.1 2080 140.4 2100 143.5C2120 146.6 2140 150.2 2160 151.5C2180 152.8 2200 153.0 2220 151.4C2240 149.8 2260 145.8 2280 141.9C2300 138.0 2320 132.1 2340 127.8C2360 123.6 2380 119.1 2400 116.6C2420 114.1 2440 113.0 2460 112.7C2480 112.4 2500 113.9 2520 114.9C2540 115.8 2560 117.6 2580 118.6C2600 119.6 2620 120.2 2640 120.9C2660 121.6 2680 121.8 2700 122.8C2720 123.8 2740 125.2 2760 127.0C2780 128.8 2800 131.6 2820 133.4C2840 135.2 2860 137.6 2880 137.9V200H0Z" /></svg>
+    <svg class="sea sea--4" viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="M0 163.5C20 163.3 40 160.3 60 157.6C80 154.9 100 149.8 120 147.2C140 144.7 160 142.8 180 142.4C200 142.1 220 144.2 240 145.0C260 145.9 280 147.7 300 147.5C320 147.4 340 145.7 360 144.1C380 142.6 400 139.6 420 138.3C440 137.0 460 136.3 480 136.4C500 136.5 520 138.1 540 138.9C560 139.7 580 140.6 600 141.1C620 141.7 640 141.3 660 142.3C680 143.3 700 144.7 720 147.3C740 150.0 760 154.8 780 158.1C800 161.4 820 166.0 840 167.1C860 168.1 880 167.3 900 164.5C920 161.7 940 155.3 960 150.5C980 145.7 1000 139.2 1020 135.7C1040 132.1 1060 130.0 1080 129.1C1100 128.1 1120 129.3 1140 130.0C1160 130.7 1180 131.9 1200 133.3C1220 134.6 1240 135.8 1260 138.2C1280 140.5 1300 143.9 1320 147.3C1340 150.7 1360 155.9 1380 158.5C1400 161.2 1420 163.6 1440 163.5C1460 163.3 1480 160.3 1500 157.6C1520 154.9 1540 149.8 1560 147.2C1580 144.7 1600 142.8 1620 142.4C1640 142.1 1660 144.2 1680 145.0C1700 145.9 1720 147.7 1740 147.5C1760 147.4 1780 145.7 1800 144.1C1820 142.6 1840 139.6 1860 138.3C1880 137.0 1900 136.3 1920 136.4C1940 136.5 1960 138.1 1980 138.9C2000 139.7 2020 140.6 2040 141.1C2060 141.7 2080 141.3 2100 142.3C2120 143.3 2140 144.7 2160 147.3C2180 150.0 2200 154.8 2220 158.1C2240 161.4 2260 166.0 2280 167.1C2300 168.1 2320 167.3 2340 164.5C2360 161.7 2380 155.3 2400 150.5C2420 145.7 2440 139.2 2460 135.7C2480 132.1 2500 130.0 2520 129.1C2540 128.1 2560 129.3 2580 130.0C2600 130.7 2620 131.9 2640 133.3C2660 134.6 2680 135.8 2700 138.2C2720 140.5 2740 143.9 2760 147.3C2780 150.7 2800 155.9 2820 158.5C2840 161.2 2860 163.6 2880 163.5V200H0Z" /></svg>
+    <svg class="sea sea--5" viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="M0 177.5C20 178.5 40 178.8 60 177.6C80 176.4 100 173.3 120 170.3C140 167.3 160 162.6 180 159.6C200 156.6 220 153.3 240 152.3C260 151.2 280 151.7 300 153.1C320 154.6 340 158.3 360 161.2C380 164.1 400 168.2 420 170.4C440 172.6 460 174.3 480 174.5C500 174.7 520 173.2 540 171.6C560 170.0 580 166.8 600 164.9C620 162.9 640 160.7 660 159.8C680 159.0 700 159.0 720 159.7C740 160.4 760 162.4 780 164.1C800 165.8 820 168.3 840 170.2C860 172.0 880 173.9 900 175.2C920 176.5 940 177.5 960 178.1C980 178.6 1000 178.7 1020 178.4C1040 178.0 1060 177.2 1080 176.0C1100 174.8 1120 173.0 1140 171.3C1160 169.6 1180 167.3 1200 166.0C1220 164.7 1240 163.3 1260 163.2C1280 163.2 1300 164.0 1320 165.4C1340 166.8 1360 169.7 1380 171.7C1400 173.7 1420 176.5 1440 177.5C1460 178.5 1480 178.8 1500 177.6C1520 176.4 1540 173.3 1560 170.3C1580 167.3 1600 162.6 1620 159.6C1640 156.6 1660 153.3 1680 152.3C1700 151.2 1720 151.7 1740 153.1C1760 154.6 1780 158.3 1800 161.2C1820 164.1 1840 168.2 1860 170.4C1880 172.6 1900 174.3 1920 174.5C1940 174.7 1960 173.2 1980 171.6C2000 170.0 2020 166.8 2040 164.9C2060 162.9 2080 160.7 2100 159.8C2120 159.0 2140 159.0 2160 159.7C2180 160.4 2200 162.4 2220 164.1C2240 165.8 2260 168.3 2280 170.2C2300 172.0 2320 173.9 2340 175.2C2360 176.5 2380 177.5 2400 178.1C2420 178.6 2440 178.7 2460 178.4C2480 178.0 2500 177.2 2520 176.0C2540 174.8 2560 173.0 2580 171.3C2600 169.6 2620 167.3 2640 166.0C2660 164.7 2680 163.3 2700 163.2C2720 163.2 2740 164.0 2760 165.4C2780 166.8 2800 169.7 2820 171.7C2840 173.7 2860 176.5 2880 177.5V200H0Z" /></svg>
   </div>
 
-  <div class="showcase reveal mt-10 sm:mt-14" id="showcase">
-    <div class="tabs" role="tablist" aria-label="خدماتنا">
-      {
-        services.map((s, i) => (
-          <button
-            type="button"
-            role="tab"
-            id={`svc-tab-${i}`}
-            aria-controls={`svc-panel-${i}`}
-            aria-selected={i === 0 ? "true" : "false"}
-            tabindex={i === 0 ? 0 : -1}
-            class="tab"
-          >
-            <span class="tab__icon"><Icon name={s.icon} class="h-5 w-5" /></span>
-            <span class="tab__text">
-              <span class="tab__title">{s.title}</span>
-              <span class="tab__sum">{s.summary}</span>
-            </span>
-          </button>
-        ))
-      }
-    </div>
+  <div class="svc__body">
+    <!-- ═══ خدماتنا ═══ -->
+    <header class="svc__head reveal">
+      <span class="svc__rules svc__rules--a" aria-hidden="true"><i></i><i></i></span>
+      <h2 id="svc-title">
+        <span class="svc__dot" aria-hidden="true"></span>
+        خدماتنا
+        <span class="svc__dot" aria-hidden="true"></span>
+      </h2>
+      <span class="svc__rules svc__rules--b" aria-hidden="true"><i></i><i></i></span>
+    </header>
 
-    <div class="panels">
-      {
-        services.map((s, i) => (
-          <article
-            role="tabpanel"
-            id={`svc-panel-${i}`}
-            aria-labelledby={`svc-tab-${i}`}
-            class="panel"
-            data-active={i === 0 ? "" : undefined}
-          >
-            <span class="tile tile--lg"><Icon name={s.icon} class="h-7 w-7" /></span>
-            <h3 class="panel__title">{s.title}</h3>
-            <p class="panel__desc">{s.description}</p>
-            <ul class="panel__list">
-              {
-                s.features.map((f) => (
-                  <li>
-                    <span class="panel__tick"><Icon name="check" class="h-3 w-3" /></span>
-                    {f}
-                  </li>
-                ))
-              }
-            </ul>
-            <div class="btn-row panel__actions">
-              <Button href={`/services/${s.slug}`} arrow>تفاصيل الخدمة</Button>
-              <Button href={`/contact?service=${s.slug}`} variant="outline">اطلب الخدمة</Button>
-            </div>
-          </article>
-        ))
-      }
-    </div>
+    <Container>
+      <div class="svc__cards" data-stagger>
+        {
+          services.map((s, i) => (
+            <a href={`/services/${s.slug}`} class="sc group">
+              <span class="sc__no" dir="ltr" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="sc__title">{s.title}</h3>
+              <p class="sc__sum">{s.summary}</p>
+              <span class="sc__more">
+                <span>تفاصيل الخدمة</span>
+                <span class="sc__go"><Icon name="arrow" class="h-4 w-4" /></span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="svc__cta reveal">
+        <Button href="/services" size="lg" arrow>كل الخدمات</Button>
+      </div>
+    </Container>
   </div>
-</Section>
+</section>
 
 <style>
-  .showcase { display: grid; gap: 1rem; }
-  @media (min-width: 1024px) { .showcase { grid-template-columns: 22rem 1fr; gap: 1.5rem; align-items: start; } }
-
-  /* ---------- التبويبات ---------- */
-  .tabs {
+  .svc {
+    --svc-bg: var(--color-bg, #f3f4fa); /* نفس لون خلفية الموقع */
+    /* ألوان الطبقات: درجات من لون الخلفية نفسه، الأغمق في الخلف والأفتح للأمام.
+       (قيم rgb احتياطية للمتصفحات القديمة، والمعتمدة color-mix من --color-bg) */
+    --wave-1: rgb(223 224 230);
+    --wave-2: rgb(230 231 237);
+    --wave-3: rgb(234 235 241);
+    --wave-4: rgb(239 240 246);
     position: relative;
-    display: flex;
-    gap: 0.5rem;
-    overflow-x: auto;
-    padding-block: 0.25rem;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
+    margin-top: 1rem;
   }
-  .tabs::-webkit-scrollbar { display: none; }
 
-  .tab {
+  @supports (color: color-mix(in srgb, red, blue)) {
+    .svc {
+      /* الرقم = نسبة لون الخلفية، والباقي من لون الحبر: كلما قلّ الرقم ازدادت الطبقة غمقاً */
+      --wave-1: color-mix(in srgb, var(--svc-bg) 91%, #14141b);
+      --wave-2: color-mix(in srgb, var(--svc-bg) 94%, #14141b);
+      --wave-3: color-mix(in srgb, var(--svc-bg) 96%, #14141b);
+      --wave-4: color-mix(in srgb, var(--svc-bg) 98%, #14141b);
+    }
+  }
+
+  /* ---------- الفاصل: بحر هادئ ---------- */
+  .svc__waves {
+    --k: 1; /* معامل السرعة: أصغر = أسرع */
     position: relative;
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.55rem 1rem 0.55rem 0.9rem;
-    border-radius: 9999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    white-space: nowrap;
-    text-align: start;
-    color: var(--color-ink);
-    background: rgb(255 255 255 / 0.8);
-    box-shadow: inset 0 0 0 1px rgb(20 20 27 / 0.09);
-    scroll-snap-align: center;
-    transition: background-color 0.3s, color 0.3s, box-shadow 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo);
-  }
-  .tab__icon {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 1.9rem;
-    height: 1.9rem;
-    border-radius: 0.6rem;
-    color: var(--color-primary-dark);
-    background: rgb(255 122 0 / 0.13);
-    transition: background-color 0.3s, color 0.3s;
-  }
-  .tab__sum { display: none; }
-  .tab[aria-selected="true"] { color: #fff; background: var(--color-ink); box-shadow: 0 12px 24px -12px rgb(20 20 27 / 0.6); }
-  .tab[aria-selected="true"] .tab__icon { color: #fff; background: var(--color-primary); }
-  @media (hover: hover) { .tab:hover:not([aria-selected="true"]) { box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.5); } }
-
-  /* الشاشات الكبيرة: قائمة عمودية، كل بند فيه وصف مختصر */
-  @media (min-width: 1024px) {
-    .tabs { flex-direction: column; gap: 0.35rem; overflow: visible; padding: 0; }
-    .tab {
-      align-items: flex-start;
-      gap: 0.9rem;
-      padding: 1rem 1.1rem;
-      border-radius: 1.25rem;
-      font-size: 1rem;
-      white-space: normal;
-      background: transparent;
-      box-shadow: none;
-    }
-    .tab__icon { width: 2.6rem; height: 2.6rem; border-radius: 0.85rem; }
-    .tab__title { display: block; font-weight: 700; }
-    .tab__sum {
-      display: block;
-      margin-top: 0.2rem;
-      font-size: 0.85rem;
-      font-weight: 400;
-      line-height: 1.7;
-      color: var(--color-muted);
-    }
-    .tab::before {
-      content: "";
-      position: absolute;
-      inset-inline-start: 0;
-      top: 22%;
-      bottom: 22%;
-      width: 3px;
-      border-radius: 3px;
-      background: var(--color-primary);
-      transform: scaleY(0);
-      transition: transform 0.5s var(--ease-out-expo);
-    }
-    .tab[aria-selected="true"] {
-      color: var(--color-ink);
-      background: #fff;
-      box-shadow: var(--shadow-card), inset 0 0 0 1px rgb(20 20 27 / 0.05);
-    }
-    .tab[aria-selected="true"]::before { transform: scaleY(1); }
-    .tab[aria-selected="true"] .tab__icon { color: #fff; background: linear-gradient(135deg, #ff9a2e, var(--color-primary)); }
-    .tab:hover:not([aria-selected="true"]) { background: rgb(255 255 255 / 0.6); box-shadow: none; }
-  }
-
-  /* ---------- اللوحات: كلها في نفس الخلية فلا يتغير الارتفاع عند التبديل ---------- */
-  .panels { display: grid; }
-  .panel {
-    grid-area: 1 / 1;
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
+    direction: ltr;
+    height: clamp(5rem, 11vw, 10rem);
+    margin-bottom: -1px;
     overflow: hidden;
-    padding: 1.5rem;
-    border-radius: 1.75rem;
-    background: linear-gradient(160deg, #fff, rgb(255 255 255 / 0.72));
-    box-shadow: var(--shadow-card), inset 0 0 0 1px rgb(20 20 27 / 0.05);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(14px);
-    transition: opacity 0.35s, transform 0.5s var(--ease-out-expo), visibility 0s linear 0.35s;
+    pointer-events: none;
   }
-  @media (min-width: 640px) { .panel { padding: 2rem; } }
-  @media (min-width: 1024px) { .panel { padding: 2.5rem; border-radius: 2rem; } }
-  .panel[data-active] {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition: opacity 0.5s 0.08s, transform 0.8s var(--ease-out-expo) 0.08s, visibility 0s;
-  }
-  .panel::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: -8rem;
-    inset-inline-end: -6rem;
-    width: 22rem;
-    height: 22rem;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgb(255 122 0 / 0.18), transparent 70%);
-  }
-  .panel::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background-image:
-      linear-gradient(rgb(20 20 27 / 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(20 20 27 / 0.045) 1px, transparent 1px);
-    background-size: 40px 40px;
-    -webkit-mask-image: radial-gradient(ellipse 60% 60% at 90% 0%, #000, transparent 75%);
-    mask-image: radial-gradient(ellipse 60% 60% at 90% 0%, #000, transparent 75%);
-  }
+  @media (max-width: 640px) { .svc__waves { --k: 0.55; } } /* الشاشة الضيقة تقطع مسافة أقل، فنسرّع قليلاً ليبقى الإحساس نفسه */
 
-  /* عناصر اللوحة تظهر بتتابع عند اختيارها */
-  .panel[data-active] > * { animation: fade-up 0.7s var(--ease-out-expo) calc(0.1s + var(--n, 0) * 0.07s) both; }
-  .panel > :nth-child(2) { --n: 1; }
-  .panel > :nth-child(3) { --n: 2; }
-  .panel > :nth-child(4) { --n: 3; }
-  .panel > :nth-child(5) { --n: 4; }
+  /* كل طبقة بعرض ضعف الشاشة وتنزاح نصف عرضها = دورة كاملة، فتتكرر بلا قفزة.
+     الانزياح الأفقي بطيء جداً، ومعه ارتفاع وانخفاض خفيف (bob) بإيقاع مختلف لكل طبقة */
+  .sea {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    display: block;
+    width: 200%;
+    height: 100%;
+    will-change: transform;
+    animation-name: sea-drift, sea-bob;
+    animation-duration: calc(var(--drift) * 1s * var(--k)), calc(var(--bob) * 1s);
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+    animation-direction: var(--dir, normal), alternate;
+    animation-delay: calc(var(--off) * 1s * var(--k)), calc(var(--bob-off, 0) * 1s);
+  }
+  @keyframes sea-drift { to { transform: translateX(-50%); } }
+  @keyframes sea-bob { from { translate: 0 -0.5rem; } to { translate: 0 0.5rem; } }
 
-  .panel__title {
-    margin-top: 1.4rem;
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem);
-    font-weight: 800;
+  .sea--1 { --drift: 31; --off: -9; --bob: 6.5; --bob-off: -3; }
+  .sea--2 { --drift: 24; --off: -14; --bob: 5.2; --bob-off: -4; --dir: reverse; }
+  .sea--3 { --drift: 39; --off: -23; --bob: 7.6; --bob-off: -2; }
+  .sea--4 { --drift: 18; --off: -6; --bob: 6; --bob-off: -5; --dir: reverse; }
+  .sea--5 { --drift: 34; --off: -20; animation-name: sea-drift; animation-duration: calc(var(--drift) * 1s * var(--k)); animation-iteration-count: infinite; animation-direction: normal; animation-timing-function: linear; animation-delay: calc(var(--off) * 1s * var(--k)); }
+
+  .sea--1 path { fill: var(--wave-1); }
+  .sea--2 path { fill: var(--wave-2); }
+  .sea--3 path { fill: var(--wave-3); }
+  .sea--4 path { fill: var(--wave-4); }
+  .sea--5 path { fill: var(--svc-bg); }
+
+  /* ---------- الجسم (نهايته مستقيمة بلا فاصل) ---------- */
+  .svc__body {
+    position: relative;
+    padding-block: 0.5rem 3rem;
+    /* يذوب في آخره فلا يظهر حد بين القسم وما بعده */
+    background: linear-gradient(180deg, var(--svc-bg) 0, var(--svc-bg) calc(100% - 3rem), transparent 100%);
+  }
+  @media (min-width: 768px) { .svc__body { padding-block: 1rem 4.5rem; } }
+
+  /* ---------- ═══ خدماتنا ═══ ---------- */
+  .svc__head {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 2.5vw, 1.75rem);
+    margin: 0 clamp(1rem, 4vw, 3rem) 2.25rem;
+  }
+  @media (min-width: 768px) { .svc__head { margin-bottom: 3rem; } }
+
+  .svc__head h2 {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem);
+    font-weight: 700;
     line-height: 1.4;
   }
-  .panel__desc { max-width: 40rem; margin-top: 0.8rem; line-height: 2; color: var(--color-muted); }
-  .panel__list { display: grid; gap: 0.7rem 1.5rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgb(20 20 27 / 0.07); }
-  @media (min-width: 640px) { .panel__list { grid-template-columns: repeat(2, 1fr); } }
-  .panel__list li { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.95rem; line-height: 1.75; }
-  .panel__tick {
-    display: grid; place-items: center; flex-shrink: 0; width: 1.2rem; height: 1.2rem; margin-top: 0.3rem;
-    border-radius: 50%; color: var(--color-primary-dark); background: rgb(255 122 0 / 0.14);
+  /* معينان برتقاليان صغيران على جانبي الكلمة */
+  .svc__dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    background: var(--color-primary);
+    transform: rotate(45deg);
   }
-  .panel__actions { margin-top: auto; padding-top: 2rem; }
+
+  /* كل جانب: خطان متوازيان، العلوي أسمك قليلًا من السفلي */
+  .svc__rules {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: transform 1.3s var(--ease-out-expo) 0.15s;
+  }
+  .svc__rules i {
+    display: block;
+    border-radius: 2px;
+    background: rgb(20 20 27 / 0.11);
+  }
+  .svc__rules i:first-child { height: 2px; }
+  .svc__rules i:last-child { height: 1px; }
+  .svc__rules--a { transform-origin: left; }
+  .svc__rules--b { transform-origin: right; }
+  .js .svc__head:not(.is-visible) .svc__rules { transform: scaleX(0); }
+
+  /* ---------- الشبكة: بطاقات متساوية ---------- */
+  .svc__cards { display: grid; grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 1rem; }
+  @media (min-width: 640px)  { .svc__cards { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } }
+  @media (min-width: 1024px) { .svc__cards { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+
+  .svc__cta { display: flex; justify-content: center; margin-top: 2.5rem; }
+
+  /* ---------- البطاقة ---------- */
+  @property --sc-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  .sc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 15.5rem;
+    padding: 3.6rem 1.6rem 1.6rem; /* مساحة أعلى البطاقة للسان المعلّق */
+    overflow: hidden;
+    border-radius: 1.5rem;
+    color: var(--color-ink);
+    background: #fff;
+    box-shadow:
+      0 18px 40px -28px rgb(20 20 27 / 0.3),
+      inset 0 0 0 1px rgb(20 20 27 / 0.07);
+    transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
+  }
+  @media (min-width: 640px) { .sc { padding: 3.8rem 1.85rem 1.85rem; min-height: 16.5rem; } }
+
+  /* الرقم: لسان معلّق من الحافة العلوية بخلفية ناعمة */
+  .sc__no {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 1.6rem;
+    min-width: 3.1rem;
+    padding: 0.5rem 0.95rem 0.6rem;
+    border-radius: 0 0 0.95rem 0.95rem;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-primary-dark);
+    background: rgb(255 122 0 / 0.11);
+    box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.16);
+    transition: background-color 0.4s, color 0.4s, box-shadow 0.4s;
+  }
+  @media (min-width: 640px) { .sc__no { inset-inline-start: 1.85rem; } }
+
+  /* حافة برتقالية تمشي حول البطاقة عند التمرير (بدل التوهج) */
+  .sc::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--sc-angle), transparent 0 55%, var(--color-primary) 95%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  @keyframes sc-run { to { --sc-angle: 360deg; } }
+
+  .sc__title { font-size: 1.2rem; font-weight: 700; line-height: 1.6; }
+  .sc__sum {
+    margin: 0.55rem 0 1.25rem;
+    line-height: 1.9;
+    color: var(--color-muted);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+  }
+
+  .sc__more {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: auto; padding-top: 1rem;
+    border-top: 1px solid rgb(20 20 27 / 0.08);
+    font-size: 0.95rem; font-weight: 700; color: var(--color-ink);
+    transition: color 0.3s;
+  }
+  .sc__go {
+    display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+    color: var(--color-primary-dark); background: rgb(255 122 0 / 0.1);
+    transition: transform 0.5s var(--ease-out-expo), background 0.3s, color 0.3s;
+  }
+
+  @media (hover: hover) {
+    .sc:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 22px 40px -28px rgb(20 20 27 / 0.38),
+        inset 0 0 0 1px rgb(20 20 27 / 0.07);
+    }
+    .sc:hover::before { opacity: 1; animation: sc-run 2.8s linear infinite; }
+    .sc:hover .sc__no { color: #fff; background: var(--color-primary); box-shadow: none; }
+    .sc:hover .sc__more { color: var(--color-primary-dark); }
+    .sc:hover .sc__go { transform: translateX(-4px); background: var(--color-primary); color: #fff; }
+  }
+  .sc:active { transform: scale(0.985); }
+  .sc:focus-visible { outline: 3px solid var(--color-primary-dark); outline-offset: 3px; }
 
   @media (prefers-reduced-motion: reduce) {
-    .panel[data-active] > * { animation: none; }
+    .svc__rules { transition: none; }
+    .sea { animation: none; }
+    .sc:hover::before { animation: none; }
   }
 </style>
-
-<script>
-  const root = document.getElementById("showcase");
-  if (root) {
-    const strip = root.querySelector<HTMLElement>(".tabs");
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
-
-    const select = (i: number, focus = false) => {
-      tabs.forEach((t, k) => {
-        const on = k === i;
-        t.setAttribute("aria-selected", String(on));
-        t.tabIndex = on ? 0 : -1;
-      });
-      panels.forEach((p, k) => p.toggleAttribute("data-active", k === i));
-      if (focus) tabs[i].focus();
-      // في الشريط الأفقي (الجوال) نحرّك التبويب المختار إلى المنتصف
-      if (strip && strip.scrollWidth > strip.clientWidth) {
-        tabs[i].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-      }
-    };
-
-    tabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => select(i));
-      tab.addEventListener("keydown", (e) => {
-        const n = tabs.length;
-        // الاتجاه عربي (RTL): السهم الأيسر يعني التالي
-        const next = ["ArrowDown", "ArrowLeft"].includes(e.key);
-        const prev = ["ArrowUp", "ArrowRight"].includes(e.key);
-        if (next) select((i + 1) % n, true);
-        else if (prev) select((i - 1 + n) % n, true);
-        else if (e.key === "Home") select(0, true);
-        else if (e.key === "End") select(n - 1, true);
-        else return;
-        e.preventDefault();
-      });
-    });
-  }
-</script>

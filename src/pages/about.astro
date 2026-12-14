@@ -8,11 +8,11 @@ import Stats from "../components/home/Stats.astro";
 import Process from "../components/home/Process.astro";
 import CtaBanner from "../components/common/CtaBanner.astro";
 import { site } from "../config/site.js";
-import { values, commitments, stats } from "../data/content.js";
+import { values, commitments} from "../data/content.js";
 import { getAllServices } from "../services/serviceService.js";
 
 const services = await getAllServices();
-const statItems = stats.map((s, i) => (i === 2 ? { ...s, value: services.length } : s));
+// const statItems = stats.map((s, i) => (i === 2 ? { ...s, value: services.length } : s));
 ---
 
 <MainLayout title="من نحن" description={`تعرّف على ${site.fullName}: من نحن، ورؤيتنا ورسالتنا وقيمنا.`}>
@@ -74,7 +74,7 @@ const statItems = stats.map((s, i) => (i === 2 ? { ...s, value: services.length 
     </div>
   </Section>
 
-  <Stats items={statItems} />
+  <!-- <Stats items={statItems} /> -->
 
   <Process />
 

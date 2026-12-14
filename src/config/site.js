@@ -12,7 +12,6 @@ const waNumber = contact.phone.replace(/\D/g, "");
 export const site = {
   name: "أفق",
   fullName: "أفق للحلول التقنية",
-  englishName: "OFOQ Technology Solutions",
   tagline: "حلول تقنية تفتح لعملك آفاقاً أوسع",
   description:
     "أفق للحلول التقنية: تصميم وتطوير المواقع والمتاجر والتطبيقات والأنظمة المخصصة، مع دعم فني مستمر بعد الإطلاق.",

@@ -6,7 +6,7 @@ import { site } from "../../config/site.js";
 
 // نقسم العنوان إلى كلمات (وليس حروفاً) حتى لا يتقطع اتصال الحروف العربية
 const words = site.tagline.split(" ");
-const trust = ["تقدير مكتوب قبل البدء", "رد خلال يوم عمل", "ملكية كاملة عند التسليم"];
+// const trust = ["تقدير مكتوب قبل البدء", "رد خلال يوم عمل", "ملكية كاملة عند التسليم"];
 const bars = [38, 62, 48, 78, 58, 92, 70];
 ---
 
@@ -22,8 +22,6 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
 
   <Container class="grid items-center gap-12 pb-16 pt-6 sm:pt-10 lg:min-h-[calc(100svh-5.75rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-16">
     <div>
-      <span class="hero-pill"><i></i>{site.englishName}</span>
-
       <h1 class="hero-title">
         {words.map((w, i) => <span class="word"><span style={`--i:${i}`}>{w}</span></span>)}
       </h1>
@@ -39,12 +37,12 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
 
       <ul class="hero-fade trust" style="--d:1.15s">
         {
-          trust.map((t) => (
-            <li>
-              <span class="trust__tick"><Icon name="check" class="h-3 w-3" /></span>
-              {t}
-            </li>
-          ))
+          // trust.map((t) => (
+          //   <li>
+          //     <span class="trust__tick"><Icon name="check" class="h-3 w-3" /></span>
+          //     {t}
+          //   </li>
+          // ))
         }
       </ul>
     </div>
@@ -107,7 +105,7 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
             <span class="toast__ok"><Icon name="check" /></span>
             <span>
               <b>تم استلام طلبك</b>
-              <small>سنرد خلال يوم عمل</small>
+              <small>سنرد عليك في اسرع وقت</small>
             </span>
           </div>
 
@@ -122,13 +120,13 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
 
 <style>
   /* ضوء ناعم يتبع المؤشر خلف الهيرو (أجهزة المؤشر فقط) */
-  .hero-glow {
+  /* .hero-glow {
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
     background: radial-gradient(560px circle at var(--gx, 72%) var(--gy, 30%), rgb(255 122 0 / 0.13), transparent 60%);
-  }
+  } */
 
   /* ---------- النص ---------- */
   .hero-pill {

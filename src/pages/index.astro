@@ -12,19 +12,16 @@ import FAQ from "../components/common/FAQ.astro";
 import CtaBanner from "../components/common/CtaBanner.astro";
 import { getAllServices } from "../services/serviceService.js";
 import { getFeaturedProjects } from "../services/projectService.js";
-import { stats } from "../data/content.js";
 
 const services = await getAllServices();
 const projects = await getFeaturedProjects(3);
 // عدد الخدمات يُحسب تلقائياً
-const statItems = stats.map((s, i) => (i === 2 ? { ...s, value: services.length } : s));
 ---
 
 <MainLayout>
   <Hero />
   <Marquee />
   <ServicesPreview services={services} />
-  <Stats items={statItems} />
   <WhyUs />
   <Process />
   <Sectors />

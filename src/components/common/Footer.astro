@@ -4,8 +4,25 @@ import Icon from "../ui/Icon.astro";
 import { site, waLink } from "../../config/site.js";
 import { getAllServices } from "../../services/serviceService.js";
 
+interface NavItem {
+  href: string;
+  label: string;
+}
+
+interface SocialItem {
+  href: string;
+  label: string;
+}
+
+interface FooterService {
+  slug: string;
+  title: string;
+}
+
 const year = new Date().getFullYear();
-const services = await getAllServices();
+const services: FooterService[] = await getAllServices();
+const navItems: NavItem[] = site.nav;
+const socialItems: SocialItem[] = site.social;
 ---
 
 <footer class="ft mt-auto">
@@ -27,7 +44,7 @@ const services = await getAllServices();
     <nav aria-label="روابط سريعة">
       <p class="ft__head">روابط سريعة</p>
       <ul class="ft__list">
-        {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        {navItems.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
     </nav>
 
@@ -47,9 +64,9 @@ const services = await getAllServices();
         <li><Icon name="clock" class="h-5 w-5" /><span>{site.contact.hours}</span></li>
       </ul>
       {
-        site.social.length > 0 && (
+        socialItems.length > 0 && (
           <ul class="ft__social">
-            {site.social.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>)}
+            {socialItems.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>)}
           </ul>
         )
       }

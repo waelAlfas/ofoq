@@ -1,107 +1,316 @@
 ---
-import Section from "../ui/Section.astro";
-import SectionTitle from "../ui/SectionTitle.astro";
-import Icon from "../ui/Icon.astro";
+import Container from "../ui/Container.astro";
 
 // الترقيم هنا مقصود لأن المحتوى خطوات متسلسلة فعلاً
 const steps = [
-  { icon: "users", title: "نفهم احتياجك", text: "جلسة تعارف نحدد فيها الهدف والجمهور والنطاق." },
-  { icon: "layout", title: "نخطط ونصمّم", text: "نرسم المسارات ونعرض لك التصميم قبل البدء بالتنفيذ." },
-  { icon: "code", title: "نبني ونختبر", text: "نطوّر على مراحل قصيرة ونختبر كل مرحلة معك." },
-  { icon: "rocket", title: "نُطلق وندعم", text: "ننشر المشروع ونتابعه بعد الإطلاق بالتحديث والصيانة." },
+  { title: "نفهم احتياجك", text: "جلسة تعارف نحدد فيها الهدف والجمهور والنطاق." },
+  { title: "نخطط ونصمّم", text: "نرسم المسارات ونعرض لك التصميم قبل البدء بالتنفيذ." },
+  { title: "نبني ونختبر", text: "نطوّر على مراحل قصيرة ونختبر كل مرحلة معك." },
+  { title: "نُطلق وندعم", text: "ننشر المشروع ونتابعه بعد الإطلاق بالتحديث والصيانة." },
 ];
 ---
 
-<Section>
-  <SectionTitle title="كيف نعمل معك" subtitle="أربع خطوات واضحة من أول لقاء حتى الإطلاق." />
+<section class="proc" aria-labelledby="proc-title">
+  <!-- انحدار علوي خفيف للأسفل -->
+  <div class="proc__slope" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0 0L1440 34V80H0Z" />
+    </svg>
+  </div>
 
-  <ol class="steps mt-10 sm:mt-14" data-stagger>
-    {
-      steps.map((step, i) => (
-        <li class="step group">
-          <span class="step__dot"><Icon name={step.icon} class="h-6 w-6" /></span>
-          <span class="step__no" dir="ltr" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-          <h3 class="step__title">{step.title}</h3>
-          <p class="step__text">{step.text}</p>
-        </li>
-      ))
-    }
-  </ol>
-</Section>
+  <div class="proc__body">
+    <header class="proc__head reveal">
+      <span class="proc__rules proc__rules--a" aria-hidden="true"><i></i><i></i></span>
+      <h2 id="proc-title">
+        <span class="proc__dot" aria-hidden="true"></span>
+        كيف نعمل معك
+        <span class="proc__dot" aria-hidden="true"></span>
+      </h2>
+      <span class="proc__rules proc__rules--b" aria-hidden="true"><i></i><i></i></span>
+    </header>
+
+    <Container>
+      <p class="proc__sub reveal">أربع خطوات واضحة من أول لقاء حتى الإطلاق.</p>
+
+      <ol class="steps" data-stagger>
+        {
+          steps.map((step, i) => (
+            <li class="step group">
+              <div class="step__top">
+                <span class="step__no" dir="ltr" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span class="step__track" aria-hidden="true"></span>
+              </div>
+
+              <div class="step__content">
+                <h3 class="step__title">{step.title}</h3>
+                <p class="step__text">{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </div>
+</section>
 
 <style>
-  /* الجوال: خط عمودي يربط الخطوات */
-  .steps { display: grid; }
-  .step { position: relative; min-height: 3rem; padding-inline-start: 4.5rem; padding-block-end: 2.25rem; }
-  .step:last-child { padding-block-end: 0; }
+  .proc {
+    --proc-bg: #fafbfe;
+    position: relative;
+  }
 
-  .step__dot {
+  /* ---------- الانحدار العلوي الخفيف للأسفل ---------- */
+  .proc__slope {
+    position: relative;
+    height: clamp(2rem, 4.2vw, 3.5rem);
+    margin-bottom: -1px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .proc__slope svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .proc__slope path {
+    fill: #ffffff;
+  }
+
+  .proc__body {
+    position: relative;
+    padding-block: 1.75rem 3.75rem;
+    background: linear-gradient(180deg, #ffffff 0%, var(--proc-bg) 70%, #ffffff 100%);
+  }
+  @media (min-width: 768px) {
+    .proc__body { padding-block: 2.5rem 5rem; }
+  }
+
+  /* ---------- العنوان الأوسط مع الخطوط الباهتة ---------- */
+  .proc__head {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 2.5vw, 1.75rem);
+    margin: 0 clamp(1rem, 4vw, 3rem) 0.85rem;
+  }
+
+  .proc__head h2 {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+
+  .proc__dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    background: var(--color-primary);
+    transform: rotate(45deg);
+  }
+
+  .proc__rules {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: transform 1.3s var(--ease-out-expo) 0.15s;
+  }
+  .proc__rules i {
+    display: block;
+    border-radius: 2px;
+    background: rgb(20 20 27 / 0.11);
+  }
+  .proc__rules i:first-child { height: 2px; }
+  .proc__rules i:last-child { height: 1px; }
+  .proc__rules--a { transform-origin: left; }
+  .proc__rules--b { transform-origin: right; }
+  .js .proc__head:not(.is-visible) .proc__rules { transform: scaleX(0); }
+
+  .proc__sub {
+    text-align: center;
+    color: var(--color-muted);
+    font-size: 0.98rem;
+    margin-bottom: 2.5rem;
+  }
+  @media (min-width: 768px) {
+    .proc__sub { margin-bottom: 3.25rem; }
+  }
+
+  /* ---------- الجوال: مسار عمودي مرتب ---------- */
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .step {
+    position: relative;
+    padding-inline-start: 4.5rem;
+    padding-block-end: 2.25rem;
+  }
+  .step:last-child {
+    padding-block-end: 0;
+  }
+
+  .step__top {
+    position: static;
+  }
+
+  .step__no {
     position: absolute;
     inset-inline-start: 0;
     top: 0;
     display: grid;
     place-items: center;
-    width: 3rem;
-    height: 3rem;
+    width: 3.15rem;
+    height: 3.15rem;
     border-radius: 1rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1;
     color: var(--color-primary-dark);
     background: #fff;
-    box-shadow: 0 14px 28px -14px rgb(255 122 0 / 0.5), inset 0 0 0 1px rgb(255 122 0 / 0.25);
-    transition: transform 0.6s var(--ease-out-expo), background 0.4s, color 0.4s;
+    border: 1px solid rgb(255 122 0 / 0.22);
+    box-shadow:
+      0 12px 24px -10px rgb(20 20 27 / 0.18),
+      0 4px 10px -4px rgb(255 122 0 / 0.2);
+    transform: translateY(-2px);
+    transition:
+      transform 0.5s var(--ease-out-expo),
+      background 0.35s ease,
+      color 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.5s var(--ease-out-expo);
   }
-  .step::before {
-    content: "";
+
+  .step__track {
     position: absolute;
-    inset-inline-start: 1.5rem;
+    inset-inline-start: 1.575rem;
     top: 3.5rem;
-    bottom: 0.5rem;
+    bottom: 0.35rem;
     width: 2px;
     margin-inline-start: -1px;
-    border-radius: 2px;
-    background: linear-gradient(180deg, var(--color-primary), rgb(255 122 0 / 0.1));
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--color-primary), rgb(255 122 0 / 0.14));
     transform-origin: top;
-    transition: transform 1.2s var(--ease-out-expo) 0.3s;
+    transition: transform 1.1s var(--ease-out-expo) 0.25s;
   }
-  .step:last-child::before { display: none; }
-  .js .step:not(.is-visible)::before { transform: scaleY(0); }
+  .step:last-child .step__track {
+    display: none;
+  }
+  .js .step:not(.is-visible) .step__track {
+    transform: scaleY(0);
+  }
 
-  .step__no {
-    position: absolute;
-    inset-inline-end: 0;
-    top: -0.15rem;
-    font-size: 2.75rem;
-    font-weight: 700;
-    line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 1px rgb(255 122 0 / 0.3);
+  .step__content {
+    padding-top: 0.2rem;
   }
-  .step__title { padding-top: 0.45rem; font-size: 1.2rem; font-weight: 700; }
-  .step__text { max-width: 26rem; margin-top: 0.5rem; line-height: 1.9; color: var(--color-muted); }
+
+  .step__title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+
+  .step__text {
+    max-width: 28rem;
+    margin-top: 0.45rem;
+    line-height: 1.85;
+    color: var(--color-muted);
+  }
 
   @media (hover: hover) {
-    .step:hover .step__dot {
+    .step:hover .step__no {
       color: #fff;
       background: linear-gradient(135deg, #ff9a2e, var(--color-primary));
-      transform: translateY(-4px) rotate(-6deg);
+      border-color: transparent;
+      transform: translateY(-6px);
+      box-shadow:
+        0 16px 28px -10px rgb(20 20 27 / 0.24),
+        0 6px 14px -4px rgb(255 122 0 / 0.32);
     }
   }
 
-  /* الشاشات الكبيرة: أربعة أعمدة يربطها خط أفقي يُرسم عند الظهور */
+  /* ---------- الشاشات الكبيرة: 4 خطوات بمسار أفقي متناسق ---------- */
   @media (min-width: 1024px) {
-    .steps { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
-    .step { padding-inline-start: 0; padding-block-start: 4.5rem; padding-block-end: 0; }
-    .step::before {
-      inset-inline-start: 3.6rem;
-      inset-inline-end: -2rem;
-      top: 1.5rem;
-      bottom: auto;
-      width: auto;
-      height: 2px;
-      margin: 0;
-      background: linear-gradient(to left, var(--color-primary), rgb(255 122 0 / 0.1));
-      transform-origin: right;
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.75rem;
     }
-    .js .step:not(.is-visible)::before { transform: scaleX(0); }
-    .step__no { top: 0.1rem; font-size: 3rem; }
+
+    .step {
+      padding-inline-start: 0;
+      padding-block-end: 0;
+    }
+
+    .step__top {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.35rem;
+    }
+
+    .step__no {
+      position: relative;
+      inset-inline-start: auto;
+      top: auto;
+      flex-shrink: 0;
+      width: 3.35rem;
+      height: 3.35rem;
+      border-radius: 1.05rem;
+      font-size: 1.25rem;
+    }
+
+    .step__track {
+      position: relative;
+      inset-inline-start: auto;
+      top: auto;
+      bottom: auto;
+      flex: 1;
+      height: 2px;
+      width: auto;
+      margin: 0;
+      margin-inline-start: 0.85rem;
+      margin-inline-end: -0.9rem;
+      background: linear-gradient(to left, rgb(255 122 0 / 0.55), rgb(255 122 0 / 0.14));
+      transform-origin: right center;
+      transition: transform 1.1s var(--ease-out-expo) 0.25s;
+    }
+
+    .step:last-child .step__track {
+      display: block;
+      background: linear-gradient(to left, rgb(255 122 0 / 0.35), transparent);
+    }
+
+    .js .step:not(.is-visible) .step__track {
+      transform: scaleX(0);
+    }
+
+    .step__content {
+      padding-top: 0;
+    }
+
+    .step__title {
+      font-size: 1.2rem;
+    }
+
+    .step__text {
+      max-width: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .proc__rules,
+    .step__no,
+    .step__track {
+      transition: none !important;
+      transform: none !important;
+    }
   }
 </style>

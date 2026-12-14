@@ -4,6 +4,18 @@ import SectionTitle from "../ui/SectionTitle.astro";
 import Icon from "../ui/Icon.astro";
 import { faqs } from "../../data/content.js";
 
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  items?: FaqItem[];
+  tone?: string;
+}
+
 const {
   title = "أسئلة شائعة",
   subtitle = "إجابات سريعة على ما يسأله أغلب عملائنا قبل البدء.",
