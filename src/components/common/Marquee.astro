@@ -4,7 +4,7 @@ import { capabilities } from "../../data/content.js";
 const loop = [...capabilities, ...capabilities];
 ---
 
-<div class="marquee border-y border-white/70 bg-white/45 py-5" dir="ltr" aria-hidden="true">
+<div class="marquee border-y border-white/10 bg-[#101320]/80 py-5" dir="ltr" aria-hidden="true">
   <div class="marquee__track">
     {
       loop.map((t) => (
@@ -33,10 +33,17 @@ const loop = [...capabilities, ...capabilities];
     font-size: 1.15rem;
     font-weight: 700;
     white-space: nowrap;
-    color: rgb(20 20 27 / 0.4);
+    color: rgb(248 250 252 / 0.52);
     transition: color 0.3s;
   }
-  .marquee__item i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-primary); opacity: 0.7; }
-  .marquee__item:hover { color: var(--color-primary-dark); }
+  .marquee__item i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-primary, #ff7a00);
+    box-shadow: 0 0 8px rgb(255 122 0 / 0.55);
+    opacity: 0.9;
+  }
+  .marquee__item:hover { color: var(--color-primary-light, #ff9d3b); }
   @keyframes slide { to { transform: translateX(-50%); } }
 </style>

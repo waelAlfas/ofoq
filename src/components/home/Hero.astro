@@ -125,7 +125,7 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(560px circle at var(--gx, 72%) var(--gy, 30%), rgb(255 122 0 / 0.13), transparent 60%);
+    background: radial-gradient(560px circle at var(--gx, 72%) var(--gy, 30%), rgb(255 122 0 / 0.14), transparent 62%);
   } */
 
   /* ---------- النص ---------- */
@@ -141,8 +141,8 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     letter-spacing: 0.03em;
     direction: ltr;
     color: var(--color-muted);
-    background: rgb(255 255 255 / 0.7);
-    box-shadow: inset 0 0 0 1px rgb(20 20 27 / 0.08), 0 8px 20px -12px rgb(20 20 27 / 0.25);
+    background: rgb(19 22 34 / 0.78);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 8px 20px -12px rgb(0 0 0 / 0.65);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     animation: fade-up 0.9s var(--ease-out-expo) both;
@@ -161,6 +161,7 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     font-size: clamp(2.2rem, 1.4rem + 4vw, 4.4rem);
     font-weight: 800;
     line-height: 1.38;
+    color: var(--color-ink);
   }
   .word { display: inline-block; overflow: hidden; vertical-align: top; padding-block: 0.12em; margin-inline-end: 0.26em; }
   .word > span {
@@ -212,14 +213,14 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     position: absolute;
     inset: 8% 6%;
     border-radius: 50%;
-    background: radial-gradient(circle, rgb(255 122 0 / 0.28), transparent 68%);
-    filter: blur(40px);
+    background: radial-gradient(circle, rgb(255 122 0 / 0.24), transparent 68%);
+    filter: blur(42px);
   }
   .stage__ring {
     position: absolute;
     inset: 2%;
     border-radius: 50%;
-    border: 1px dashed rgb(255 122 0 / 0.35);
+    border: 1px dashed rgb(255 122 0 / 0.34);
     animation: spin 40s linear infinite;
   }
   .scene {
@@ -228,7 +229,7 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     font-size: 3.1cqw;
     transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
     transition: transform 0.35s ease-out;
-    transform-style: preserve-3d; /* عمق: الهاتف والشارات تتحرك أكثر من النافذة عند الميلان */
+    transform-style: preserve-3d;
   }
 
   /* نافذة الموقع */
@@ -239,12 +240,15 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     width: 86%;
     overflow: hidden;
     border-radius: 1.6em;
-    background: rgb(255 255 255 / 0.93);
-    box-shadow: 0 3.2em 5em -2.4em rgb(20 20 27 / 0.45), 0 0 0 1px rgb(20 20 27 / 0.06), inset 0 0 0 1px rgb(255 255 255 / 0.7);
+    background: rgb(19 22 34 / 0.95);
+    box-shadow:
+      0 3.2em 5em -2.2em rgb(0 0 0 / 0.82),
+      0 0 0 1px rgb(255 255 255 / 0.08),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
     animation: scene-in 1.3s var(--ease-out-expo) 0.3s both, float 8s ease-in-out 1.8s infinite;
   }
-  .dev__bar { display: flex; align-items: center; gap: 0.5em; padding: 0.9em 1.1em; background: #f2f3f9; }
-  .dev__bar i { width: 0.7em; height: 0.7em; border-radius: 50%; background: #d6d8e4; }
+  .dev__bar { display: flex; align-items: center; gap: 0.5em; padding: 0.9em 1.1em; background: #10131e; }
+  .dev__bar i { width: 0.7em; height: 0.7em; border-radius: 50%; background: #2a3046; }
   .dev__bar i:first-child { background: var(--color-primary); }
   .dev__url {
     margin-inline: auto;
@@ -253,13 +257,13 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     font-size: 0.85em;
     font-weight: 500;
     direction: ltr;
-    color: #7b7e92;
-    background: #fff;
+    color: #a4a9c2;
+    background: #181c2b;
   }
   .dev__body { display: grid; gap: 1em; padding: 1.1em 1.2em 1.3em; }
   .dev__nav { display: flex; align-items: center; gap: 0.9em; }
   .dev__logo { height: 2.2em; width: auto; }
-  .dev__nav b { width: 3.2em; height: 0.6em; border-radius: 99px; background: #e3e5ef; }
+  .dev__nav b { width: 3.2em; height: 0.6em; border-radius: 99px; background: #24293d; }
   .dev__nav em {
     margin-inline-start: auto;
     width: 4.6em;
@@ -274,19 +278,27 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     align-items: center;
     padding: 1.2em;
     border-radius: 1.2em;
-    background: linear-gradient(135deg, #fff2e6, #ffe3c8);
+    background: linear-gradient(135deg, rgb(255 122 0 / 0.16), rgb(255 122 0 / 0.05));
+    box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.18);
   }
   .dev__text { display: grid; gap: 0.55em; }
-  .dev__text b { display: block; height: 0.75em; border-radius: 99px; background: rgb(20 20 27 / 0.14); }
-  .dev__text .l1 { width: 90%; height: 1.1em; background: rgb(20 20 27 / 0.8); }
+  .dev__text b { display: block; height: 0.75em; border-radius: 99px; background: rgb(255 255 255 / 0.14); }
+  .dev__text .l1 { width: 90%; height: 1.1em; background: rgb(255 255 255 / 0.88); }
   .dev__text .l2 { width: 70%; }
   .dev__text .l3 { width: 55%; }
-  .dev__btn { width: 5em; height: 1.7em; margin-top: 0.3em; border-radius: 99px; background: var(--color-ink); }
+  .dev__btn { width: 5em; height: 1.7em; margin-top: 0.3em; border-radius: 99px; background: var(--color-primary); }
   .dev__art { display: grid; place-items: center; }
-  .dev__art img { width: 100%; height: auto; filter: drop-shadow(0 0.8em 1em rgb(0 0 0 / 0.2)); }
+  .dev__art img { width: 100%; height: auto; filter: drop-shadow(0 0.8em 1.2em rgb(0 0 0 / 0.45)); }
   .dev__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8em; }
-  .dev__cards div { display: grid; gap: 0.5em; padding: 0.9em; border-radius: 1em; background: #f6f7fc; }
-  .dev__cards b { display: block; height: 0.6em; border-radius: 99px; background: #dfe2ee; }
+  .dev__cards div {
+    display: grid;
+    gap: 0.5em;
+    padding: 0.9em;
+    border-radius: 1em;
+    background: #171b29;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  }
+  .dev__cards b { display: block; height: 0.6em; border-radius: 99px; background: #262c42; }
   .dev__cards b:last-child { width: 60%; }
   .dev__cards div:first-child b:first-child { background: var(--color-primary); }
   .dev__chart {
@@ -296,17 +308,18 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     height: 6em;
     padding: 0.8em 1em 0;
     border-radius: 1em;
-    background: #f6f7fc;
+    background: #171b29;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
   }
   .dev__chart i {
     flex: 1;
     height: var(--h);
     border-radius: 0.45em 0.45em 0 0;
-    background: linear-gradient(180deg, #ffb25e, var(--color-primary));
+    background: linear-gradient(180deg, #ff9d3b, var(--color-primary));
     transform-origin: bottom;
     animation: bar-in 1s var(--ease-out-expo) calc(1s + var(--k) * 0.08s) both;
   }
-  .dev__chart i:nth-child(even) { background: linear-gradient(180deg, #a3aaff, #7882ff); }
+  .dev__chart i:nth-child(even) { background: linear-gradient(180deg, #8f98ff, #636ef1); }
   @keyframes bar-in { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
   /* الهاتف */
@@ -319,8 +332,8 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     aspect-ratio: 9 / 18;
     padding: 0.55em;
     border-radius: 2.2em;
-    background: #14141b;
-    box-shadow: 0 3em 4em -2em rgb(20 20 27 / 0.55), inset 0 0 0 0.2em #2a2a34;
+    background: #0a0c12;
+    box-shadow: 0 3em 4em -2em rgb(0 0 0 / 0.85), inset 0 0 0 0.2em #2b3147;
     animation: scene-in 1.3s var(--ease-out-expo) 0.6s both, float 7s ease-in-out 2.4s infinite reverse;
   }
   .phone__notch {
@@ -331,7 +344,7 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     width: 30%;
     height: 0.55em;
     border-radius: 99px;
-    background: #14141b;
+    background: #0a0c12;
     transform: translateX(-50%);
   }
   .phone__screen {
@@ -342,14 +355,14 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     overflow: hidden;
     padding: 1.5em 0.9em;
     border-radius: 1.7em;
-    background: linear-gradient(180deg, #fff, #f4f5fb);
+    background: linear-gradient(180deg, #161a28, #10131e);
   }
-  .phone__screen b { display: block; height: 0.7em; border-radius: 99px; background: #e3e5ef; }
-  .phone__screen .p1 { width: 55%; height: 0.9em; background: var(--color-ink); }
+  .phone__screen b { display: block; height: 0.7em; border-radius: 99px; background: #262c42; }
+  .phone__screen .p1 { width: 55%; height: 0.9em; background: #f4f5fa; }
   .phone__screen .p2 { width: 85%; }
   .phone__screen .p3 { width: 65%; }
-  .phone__card { height: 5.5em; border-radius: 1em; background: linear-gradient(135deg, #ffb25e, var(--color-primary)); }
-  .phone__btn { height: 1.8em; margin-top: 0.3em; border-radius: 99px; background: var(--color-ink); }
+  .phone__card { height: 5.5em; border-radius: 1em; background: linear-gradient(135deg, #ff9d3b, var(--color-primary)); }
+  .phone__btn { height: 1.8em; margin-top: 0.3em; border-radius: 99px; background: var(--color-primary); }
 
   /* الشارات */
   .chip {
@@ -364,8 +377,9 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     font-size: max(11px, 1em);
     font-weight: 700;
     white-space: nowrap;
-    background: rgb(255 255 255 / 0.9);
-    box-shadow: 0 1.4em 2.4em -1.4em rgb(20 20 27 / 0.4), inset 0 0 0 1px rgb(20 20 27 / 0.06);
+    color: var(--color-ink);
+    background: rgb(22 26 40 / 0.92);
+    box-shadow: 0 1.4em 2.4em -1.2em rgb(0 0 0 / 0.75), inset 0 0 0 1px rgb(255 255 255 / 0.1);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     animation: chip-in 1s var(--ease-out-expo) both, float 6s ease-in-out infinite;
@@ -388,11 +402,12 @@ const bars = [38, 62, 48, 78, 58, 92, 70];
     padding: 0.8em 1.3em 0.8em 1.1em;
     border-radius: 1.2em;
     font-size: max(10px, 0.95em);
-    background: rgb(255 255 255 / 0.95);
-    box-shadow: 0 1.6em 2.6em -1.4em rgb(20 20 27 / 0.45), inset 0 0 0 1px rgb(20 20 27 / 0.06);
+    color: var(--color-ink);
+    background: rgb(22 26 40 / 0.96);
+    box-shadow: 0 1.6em 2.6em -1.2em rgb(0 0 0 / 0.82), inset 0 0 0 1px rgb(255 255 255 / 0.1);
     animation: toast 9s var(--ease-out-expo) 3.2s infinite both;
   }
-  .toast__ok { display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 50%; color: #1fb855; background: #e5f8ec; }
+  .toast__ok { display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 50%; color: #3fe07f; background: rgb(31 184 85 / 0.16); }
   .toast__ok :global(svg) { width: 1.1em; height: 1.1em; }
   .toast b { display: block; font-size: 0.9em; line-height: 1.5; }
   .toast small { display: block; font-size: 0.75em; line-height: 1.5; color: var(--color-muted); }

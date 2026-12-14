@@ -10,19 +10,60 @@ import { getAllServices } from "../../services/serviceService.js";
 const services = await getAllServices();
 ---
 
-<MainLayout title="خدماتنا" description="خدمات أفق: تطوير المواقع والمتاجر والتطبيقات والأنظمة المخصصة وتصميم الواجهات والاستضافة والدعم الفني.">
-  <PageHeader
-    title="خدماتنا"
-    subtitle="كل ما يحتاجه مشروعك الرقمي، من الفكرة إلى الإطلاق والدعم."
-    crumbs={[{ label: "الخدمات" }]}
-  />
+<MainLayout
+  title="خدماتنا"
+  description="خدمات أفق: تطوير المواقع والمتاجر والتطبيقات والأنظمة المخصصة وتصميم الواجهات والاستضافة والدعم الفني."
+>
+  <div class="services-page">
+    <PageHeader
+      title="خدماتنا"
+      subtitle="كل ما يحتاجه مشروعك الرقمي، من الفكرة إلى الإطلاق والدعم."
+      crumbs={[{ label: "الخدمات" }]}
+    />
 
-  <Section>
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-stagger>
-      {services.map((service) => <ServiceCard service={service} />)}
-    </div>
-  </Section>
+    <Section class="services-section">
+      <div class="services-grid grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-stagger>
+        {services.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </Section>
 
-  <Process />
-  <CtaBanner />
+    <Process />
+    <CtaBanner />
+  </div>
 </MainLayout>
+
+<style>
+  .services-page {
+    position: relative;
+    isolation: isolate;
+    background: var(--color-bg, #0c0e16);
+    color: var(--color-ink);
+  }
+
+  :global(.services-section) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  :global(.services-section)::before {
+    content: "";
+    position: absolute;
+    inset-inline: 50%;
+    top: 12%;
+    z-index: -1;
+    width: min(76rem, 100vw);
+    height: 26rem;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgb(255 122 0 / 0.11), transparent 72%);
+    filter: blur(64px);
+  }
+
+  .services-grid {
+    align-items: stretch;
+  }
+
+  .services-grid > :global(*) {
+    height: 100%;
+  }
+</style>

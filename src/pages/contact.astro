@@ -20,93 +20,121 @@ const info = [
 ---
 
 <MainLayout title="تواصل معنا" description="تواصل مع أفق لمناقشة مشروعك واحصل على تقدير للوقت والتكلفة.">
-  <PageHeader
-    title="لنتحدث عن مشروعك"
-    subtitle="أرسل لنا تفاصيل فكرتك وسنرد عليك خلال يوم عمل."
-    crumbs={[{ label: "تواصل معنا" }]}
-  />
+  <div class="contact-page">
+    <PageHeader
+      title="لنتحدث عن مشروعك"
+      subtitle="أرسل لنا تفاصيل فكرتك وسنرد عليك خلال يوم عمل."
+      crumbs={[{ label: "تواصل معنا" }]}
+    />
 
-  <Section>
-    <div class="grid gap-10 lg:grid-cols-5 lg:gap-12">
-      <div class="space-y-6 lg:col-span-2">
-        <a
-          href={waLink("مرحباً، أرغب بالاستفسار عن مشروع.")}
-          target="_blank"
-          rel="noopener"
-          class="wa-card group"
-        >
-          <span class="wa-card__icon"><Icon name="chat" class="h-7 w-7" /></span>
-          <span class="wa-card__text">
-            <span class="wa-card__title">أسرع طريقة للتواصل</span>
-            <span class="wa-card__sub">تحدث معنا مباشرة على واتساب</span>
-          </span>
-          <Icon name="arrow" class="wa-card__arrow h-5 w-5" />
-        </a>
+    <Section class="contact-section">
+      <div class="grid gap-10 lg:grid-cols-5 lg:gap-12">
+        <div class="space-y-6 lg:col-span-2">
+          <a
+            href={waLink("مرحباً، أرغب بالاستفسار عن مشروع.")}
+            target="_blank"
+            rel="noopener"
+            class="wa-card group"
+          >
+            <span class="wa-card__icon"><Icon name="chat" class="h-7 w-7" /></span>
+            <span class="wa-card__text">
+              <span class="wa-card__title">أسرع طريقة للتواصل</span>
+              <span class="wa-card__sub">تحدث معنا مباشرة على واتساب</span>
+            </span>
+            <Icon name="arrow" class="wa-card__arrow h-5 w-5" />
+          </a>
 
-        <ul class="info" data-stagger>
-          {
-            info.map((item) => (
-              <li class="info__item">
-                <span class="tile"><Icon name={item.icon} class="h-5 w-5" /></span>
-                <div>
-                  <p class="info__label">{item.label}</p>
-                  {item.href ? (
-                    <a href={item.href} class="info__value" dir={item.ltr ? "ltr" : undefined}>{item.value}</a>
-                  ) : (
-                    <p class="info__value">{item.value}</p>
-                  )}
-                </div>
-              </li>
-            ))
-          }
-        </ul>
+          <ul class="info" data-stagger>
+            {
+              info.map((item) => (
+                <li class="info__item">
+                  <span class="tile"><Icon name={item.icon} class="h-5 w-5" /></span>
+                  <div class="min-w-0">
+                    <p class="info__label">{item.label}</p>
+                    {item.href ? (
+                      <a href={item.href} class="info__value" dir={item.ltr ? "ltr" : undefined}>{item.value}</a>
+                    ) : (
+                      <p class="info__value">{item.value}</p>
+                    )}
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <form id="contact-form" class="form glass lg:col-span-3" novalidate>
+          <div class="form__head">
+            <h2>أرسل لنا تفاصيل مشروعك</h2>
+            <p><Icon name="clock" class="h-4 w-4" /> نرد خلال يوم عمل</p>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="name" class="label">الاسم</label>
+              <input id="name" name="name" type="text" required autocomplete="name" class="field" placeholder="اسمك الكامل" />
+            </div>
+            <div>
+              <label for="contact" class="label">البريد أو رقم الهاتف</label>
+              <input id="contact" name="contact" type="text" required autocomplete="email" class="field" placeholder="للرد عليك" />
+            </div>
+          </div>
+
+          <div>
+            <label for="service" class="label">الخدمة المطلوبة</label>
+            <select id="service" name="service" class="field field--select">
+              <option value="">اختر الخدمة</option>
+              {services.map((s) => <option value={s.slug}>{s.title}</option>)}
+              <option value="other">أخرى</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="label">تفاصيل المشروع</label>
+            <textarea id="message" name="message" rows="6" required class="field" placeholder="ما الذي تريد بناءه؟ وما الهدف منه؟"></textarea>
+          </div>
+
+          <p id="form-status" class="min-h-6 text-sm" role="status" aria-live="polite"></p>
+
+          <div class="btn-row">
+            <Button type="submit" size="lg" arrow>أرسل الطلب</Button>
+            <Button type="button" id="wa-send" variant="whatsapp" size="lg">أرسل عبر واتساب</Button>
+          </div>
+        </form>
       </div>
+    </Section>
 
-      <form id="contact-form" class="form glass lg:col-span-3" novalidate>
-        <div class="form__head">
-          <h2>أرسل لنا تفاصيل مشروعك</h2>
-          <p><Icon name="clock" class="h-4 w-4" /> نرد خلال يوم عمل</p>
-        </div>
-
-        <div class="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label for="name" class="label">الاسم</label>
-            <input id="name" name="name" type="text" required autocomplete="name" class="field" placeholder="اسمك الكامل" />
-          </div>
-          <div>
-            <label for="contact" class="label">البريد أو رقم الهاتف</label>
-            <input id="contact" name="contact" type="text" required autocomplete="email" class="field" placeholder="للرد عليك" />
-          </div>
-        </div>
-
-        <div>
-          <label for="service" class="label">الخدمة المطلوبة</label>
-          <select id="service" name="service" class="field field--select">
-            <option value="">اختر الخدمة</option>
-            {services.map((s) => <option value={s.slug}>{s.title}</option>)}
-            <option value="other">أخرى</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="message" class="label">تفاصيل المشروع</label>
-          <textarea id="message" name="message" rows="6" required class="field" placeholder="ما الذي تريد بناءه؟ وما الهدف منه؟"></textarea>
-        </div>
-
-        <p id="form-status" class="min-h-6 text-sm" role="status" aria-live="polite"></p>
-
-        <div class="btn-row">
-          <Button type="submit" size="lg" arrow>أرسل الطلب</Button>
-          <Button type="button" id="wa-send" variant="whatsapp" size="lg">أرسل عبر واتساب</Button>
-        </div>
-      </form>
-    </div>
-  </Section>
-
-  <FAQ tone="surface" />
+    <FAQ tone="surface" />
+  </div>
 </MainLayout>
 
 <style>
+  .contact-page {
+    position: relative;
+    isolation: isolate;
+    background: var(--color-bg, #0c0e16);
+    color: var(--color-ink);
+  }
+
+  :global(.contact-section) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  :global(.contact-section)::before {
+    content: "";
+    position: absolute;
+    inset-inline: 50%;
+    top: 12%;
+    z-index: -1;
+    width: min(76rem, 100vw);
+    height: 26rem;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgb(255 122 0 / 0.1), transparent 72%);
+    filter: blur(64px);
+  }
+
   /* ---------- بطاقة واتساب ---------- */
   .wa-card {
     display: flex;
@@ -116,7 +144,9 @@ const info = [
     border-radius: 1.5rem;
     color: #fff;
     background: linear-gradient(135deg, #2ee27a, #1fb855);
-    box-shadow: 0 24px 44px -22px rgb(31 184 85 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.35);
+    box-shadow:
+      0 24px 44px -22px rgb(31 184 85 / 0.65),
+      inset 0 1px 0 rgb(255 255 255 / 0.35);
     transition: transform 0.5s var(--ease-out-expo);
   }
   @media (hover: hover) { .wa-card:hover { transform: translateY(-4px); } }
@@ -124,7 +154,7 @@ const info = [
   .wa-card__icon { display: grid; place-items: center; flex-shrink: 0; width: 3.5rem; height: 3.5rem; border-radius: 1rem; background: rgb(255 255 255 / 0.2); }
   .wa-card__text { flex: 1; min-width: 0; }
   .wa-card__title { display: block; font-size: 1.1rem; font-weight: 700; }
-  .wa-card__sub { display: block; color: rgb(255 255 255 / 0.88); }
+  .wa-card__sub { display: block; color: rgb(255 255 255 / 0.9); }
   .wa-card :global(.wa-card__arrow) { flex-shrink: 0; transition: transform 0.5s var(--ease-out-expo); }
   @media (hover: hover) { .wa-card:hover :global(.wa-card__arrow) { transform: translateX(-6px); } }
 
@@ -134,46 +164,88 @@ const info = [
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 0.9rem 1rem;
+    padding: 0.95rem 1.05rem;
     border-radius: 1.25rem;
-    background: rgb(255 255 255 / 0.7);
-    box-shadow: inset 0 0 0 1px rgb(20 20 27 / 0.06);
+    background: linear-gradient(180deg, rgb(22 26 40 / 0.92), rgb(16 19 30 / 0.96));
+    box-shadow:
+      0 16px 34px -22px rgb(0 0 0 / 0.75),
+      inset 0 1px 0 rgb(255 255 255 / 0.07),
+      inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    transition: border-color 0.3s, box-shadow 0.35s, transform 0.4s var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .info__item:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 20px 40px -22px rgb(0 0 0 / 0.85),
+        inset 0 0 0 1px rgb(255 122 0 / 0.22);
+    }
   }
   .info__label { font-size: 0.8125rem; color: var(--color-muted); }
-  .info__value { font-weight: 700; overflow-wrap: anywhere; transition: color 0.3s; }
-  a.info__value:hover { color: var(--color-primary-dark); }
+  .info__value { font-weight: 700; color: var(--color-ink); overflow-wrap: anywhere; transition: color 0.3s; }
+  a.info__value:hover { color: var(--color-primary-light, #ff9d3b); }
 
   /* ---------- النموذج ---------- */
-  .form { display: grid; gap: 1.25rem; padding: 1.5rem; border-radius: 1.75rem; }
+  .form {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 1.75rem;
+    background: linear-gradient(180deg, rgb(22 26 40 / 0.94), rgb(15 18 29 / 0.98));
+    box-shadow:
+      0 24px 52px -24px rgb(0 0 0 / 0.85),
+      inset 0 1px 0 rgb(255 255 255 / 0.09),
+      inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
   @media (min-width: 640px) { .form { padding: 2rem; gap: 1.4rem; } }
   @media (min-width: 1024px) { .form { padding: 2.5rem; border-radius: 2rem; } }
-  .form__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgb(20 20 27 / 0.07); }
-  .form__head h2 { font-size: 1.35rem; font-weight: 800; }
+  .form__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .form__head h2 { font-size: 1.35rem; font-weight: 800; color: var(--color-ink); }
   .form__head p { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--color-muted); }
-  .form__head :global(svg) { color: var(--color-primary); }
+  .form__head :global(svg) { color: var(--color-primary-light, #ff9d3b); }
 
-  .label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 700; }
+  .label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 700; color: var(--color-ink); }
   .field {
     width: 100%;
     padding: 0.9rem 1.1rem;
     border-radius: 1rem;
     font-size: 1rem; /* 16px على الأقل: يمنع تكبير الصفحة تلقائياً في iOS عند التركيز */
     color: var(--color-ink);
-    background: rgb(255 255 255 / 0.92);
-    box-shadow: inset 0 0 0 1px rgb(20 20 27 / 0.12), 0 1px 2px rgb(20 20 27 / 0.04);
+    background: #101422;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      0 1px 2px rgb(0 0 0 / 0.4);
     transition: box-shadow 0.3s, background-color 0.3s;
   }
-  .field::placeholder { color: rgb(82 84 102 / 0.65); }
-  .field:focus { outline: none; background: #fff; box-shadow: inset 0 0 0 1.5px var(--color-primary), 0 0 0 4px rgb(255 122 0 / 0.14); }
+  .field::placeholder { color: rgb(248 250 252 / 0.38); }
+  .field:focus {
+    outline: none;
+    background: #14192b;
+    box-shadow:
+      inset 0 0 0 1.5px var(--color-primary, #ff7a00),
+      0 0 0 4px rgb(255 122 0 / 0.18);
+  }
   textarea.field { min-height: 9rem; resize: vertical; line-height: 1.8; }
   .field--select {
     appearance: none;
     padding-inline-end: 2.75rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23525466' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa2bc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: left 1rem center;
     background-size: 1.15rem;
     cursor: pointer;
+  }
+  .field--select option {
+    background: #131726;
+    color: #f8fafc;
   }
 </style>
 
@@ -192,7 +264,7 @@ const info = [
     const data = Object.fromEntries(new FormData(form));
     if (!data.name?.trim() || !data.contact?.trim() || !data.message?.trim()) {
       status.textContent = "يرجى تعبئة الاسم ووسيلة التواصل وتفاصيل المشروع.";
-      status.className = "min-h-6 text-sm font-medium text-primary-dark";
+      status.className = "min-h-6 text-sm font-medium text-primary-light";
       return null;
     }
     const serviceLabel = select.value ? select.options[select.selectedIndex].text : "غير محددة";

@@ -65,41 +65,28 @@ const { services } = Astro.props;
 
 <style>
   .svc {
-    --svc-bg: var(--color-bg, #f3f4fa); /* نفس لون خلفية الموقع */
-    /* ألوان الطبقات: درجات من لون الخلفية نفسه، الأغمق في الخلف والأفتح للأمام.
-       (قيم rgb احتياطية للمتصفحات القديمة، والمعتمدة color-mix من --color-bg) */
-    --wave-1: rgb(223 224 230);
-    --wave-2: rgb(230 231 237);
-    --wave-3: rgb(234 235 241);
-    --wave-4: rgb(239 240 246);
+    --svc-bg: var(--color-bg, #0c0e16);
+    /* طبقات متدرجة بوضوح على الخلفية الداكنة مع لمسة برتقالية خفيفة في الأمام */
+    --wave-1: #141828;
+    --wave-2: #181d31;
+    --wave-3: #1d2239;
+    --wave-4: #241b17;
     position: relative;
     margin-top: 1rem;
   }
 
-  @supports (color: color-mix(in srgb, red, blue)) {
-    .svc {
-      /* الرقم = نسبة لون الخلفية، والباقي من لون الحبر: كلما قلّ الرقم ازدادت الطبقة غمقاً */
-      --wave-1: color-mix(in srgb, var(--svc-bg) 91%, #14141b);
-      --wave-2: color-mix(in srgb, var(--svc-bg) 94%, #14141b);
-      --wave-3: color-mix(in srgb, var(--svc-bg) 96%, #14141b);
-      --wave-4: color-mix(in srgb, var(--svc-bg) 98%, #14141b);
-    }
-  }
-
   /* ---------- الفاصل: بحر هادئ ---------- */
   .svc__waves {
-    --k: 1; /* معامل السرعة: أصغر = أسرع */
+    --k: 1;
     position: relative;
     direction: ltr;
-    height: clamp(5rem, 11vw, 10rem);
+    height: clamp(5.5rem, 11.5vw, 10.5rem);
     margin-bottom: -1px;
     overflow: hidden;
     pointer-events: none;
   }
-  @media (max-width: 640px) { .svc__waves { --k: 0.55; } } /* الشاشة الضيقة تقطع مسافة أقل، فنسرّع قليلاً ليبقى الإحساس نفسه */
+  @media (max-width: 640px) { .svc__waves { --k: 0.55; } }
 
-  /* كل طبقة بعرض ضعف الشاشة وتنزاح نصف عرضها = دورة كاملة، فتتكرر بلا قفزة.
-     الانزياح الأفقي بطيء جداً، ومعه ارتفاع وانخفاض خفيف (bob) بإيقاع مختلف لكل طبقة */
   .sea {
     position: absolute;
     inset-block: 0;
@@ -124,17 +111,31 @@ const { services } = Astro.props;
   .sea--4 { --drift: 18; --off: -6; --bob: 6; --bob-off: -5; --dir: reverse; }
   .sea--5 { --drift: 34; --off: -20; animation-name: sea-drift; animation-duration: calc(var(--drift) * 1s * var(--k)); animation-iteration-count: infinite; animation-direction: normal; animation-timing-function: linear; animation-delay: calc(var(--off) * 1s * var(--k)); }
 
-  .sea--1 path { fill: var(--wave-1); }
-  .sea--2 path { fill: var(--wave-2); }
-  .sea--3 path { fill: var(--wave-3); }
-  .sea--4 path { fill: var(--wave-4); }
-  .sea--5 path { fill: var(--svc-bg); }
+  .sea--1 path {
+    fill: var(--wave-1);
+    filter: drop-shadow(0 -2px 6px rgb(255 255 255 / 0.04));
+  }
+  .sea--2 path {
+    fill: var(--wave-2);
+    filter: drop-shadow(0 -2px 8px rgb(99 115 255 / 0.14));
+  }
+  .sea--3 path {
+    fill: var(--wave-3);
+    filter: drop-shadow(0 -2px 8px rgb(255 255 255 / 0.06));
+  }
+  .sea--4 path {
+    fill: var(--wave-4);
+    filter: drop-shadow(0 -2px 10px rgb(255 122 0 / 0.24));
+  }
+  .sea--5 path {
+    fill: var(--svc-bg);
+    filter: drop-shadow(0 -2px 8px rgb(255 122 0 / 0.28));
+  }
 
   /* ---------- الجسم (نهايته مستقيمة بلا فاصل) ---------- */
   .svc__body {
     position: relative;
     padding-block: 0.5rem 3rem;
-    /* يذوب في آخره فلا يظهر حد بين القسم وما بعده */
     background: linear-gradient(180deg, var(--svc-bg) 0, var(--svc-bg) calc(100% - 3rem), transparent 100%);
   }
   @media (min-width: 768px) { .svc__body { padding-block: 1rem 4.5rem; } }
@@ -156,8 +157,8 @@ const { services } = Astro.props;
     font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem);
     font-weight: 700;
     line-height: 1.4;
+    color: var(--color-ink);
   }
-  /* معينان برتقاليان صغيران على جانبي الكلمة */
   .svc__dot {
     width: 0.4rem;
     height: 0.4rem;
@@ -165,7 +166,6 @@ const { services } = Astro.props;
     transform: rotate(45deg);
   }
 
-  /* كل جانب: خطان متوازيان، العلوي أسمك قليلًا من السفلي */
   .svc__rules {
     flex: 1;
     display: flex;
@@ -176,7 +176,7 @@ const { services } = Astro.props;
   .svc__rules i {
     display: block;
     border-radius: 2px;
-    background: rgb(20 20 27 / 0.11);
+    background: rgb(255 255 255 / 0.14);
   }
   .svc__rules i:first-child { height: 2px; }
   .svc__rules i:last-child { height: 1px; }
@@ -191,7 +191,7 @@ const { services } = Astro.props;
 
   .svc__cta { display: flex; justify-content: center; margin-top: 2.5rem; }
 
-  /* ---------- البطاقة ---------- */
+  /* ---------- البطاقة الداكنة ---------- */
   @property --sc-angle {
     syntax: "<angle>";
     inherits: false;
@@ -204,19 +204,19 @@ const { services } = Astro.props;
     flex-direction: column;
     height: 100%;
     min-height: 15.5rem;
-    padding: 3.6rem 1.6rem 1.6rem; /* مساحة أعلى البطاقة للسان المعلّق */
+    padding: 3.6rem 1.6rem 1.6rem;
     overflow: hidden;
     border-radius: 1.5rem;
     color: var(--color-ink);
-    background: #fff;
+    background: linear-gradient(180deg, rgb(22 26 40 / 0.94), rgb(16 19 30 / 0.96));
     box-shadow:
-      0 18px 40px -28px rgb(20 20 27 / 0.3),
-      inset 0 0 0 1px rgb(20 20 27 / 0.07);
-    transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
+      0 20px 44px -22px rgb(0 0 0 / 0.8),
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo), background 0.4s;
   }
   @media (min-width: 640px) { .sc { padding: 3.8rem 1.85rem 1.85rem; min-height: 16.5rem; } }
 
-  /* الرقم: لسان معلّق من الحافة العلوية بخلفية ناعمة */
   .sc__no {
     position: absolute;
     top: 0;
@@ -230,14 +230,13 @@ const { services } = Astro.props;
     line-height: 1.3;
     letter-spacing: 0.04em;
     font-variant-numeric: tabular-nums;
-    color: var(--color-primary-dark);
-    background: rgb(255 122 0 / 0.11);
-    box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.16);
+    color: var(--color-primary-light);
+    background: rgb(255 122 0 / 0.16);
+    box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.28);
     transition: background-color 0.4s, color 0.4s, box-shadow 0.4s;
   }
   @media (min-width: 640px) { .sc__no { inset-inline-start: 1.85rem; } }
 
-  /* حافة برتقالية تمشي حول البطاقة عند التمرير (بدل التوهج) */
   .sc::before {
     content: "";
     position: absolute;
@@ -256,7 +255,7 @@ const { services } = Astro.props;
   }
   @keyframes sc-run { to { --sc-angle: 360deg; } }
 
-  .sc__title { font-size: 1.2rem; font-weight: 700; line-height: 1.6; }
+  .sc__title { font-size: 1.2rem; font-weight: 700; line-height: 1.6; color: var(--color-ink); }
   .sc__sum {
     margin: 0.55rem 0 1.25rem;
     line-height: 1.9;
@@ -267,30 +266,32 @@ const { services } = Astro.props;
   .sc__more {
     display: flex; align-items: center; justify-content: space-between;
     margin-top: auto; padding-top: 1rem;
-    border-top: 1px solid rgb(20 20 27 / 0.08);
+    border-top: 1px solid rgb(255 255 255 / 0.08);
     font-size: 0.95rem; font-weight: 700; color: var(--color-ink);
     transition: color 0.3s;
   }
   .sc__go {
     display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
-    color: var(--color-primary-dark); background: rgb(255 122 0 / 0.1);
+    color: var(--color-primary-light); background: rgb(255 122 0 / 0.15);
     transition: transform 0.5s var(--ease-out-expo), background 0.3s, color 0.3s;
   }
 
   @media (hover: hover) {
     .sc:hover {
       transform: translateY(-4px);
+      background: linear-gradient(180deg, rgb(26 31 48 / 0.98), rgb(18 22 35 / 0.98));
       box-shadow:
-        0 22px 40px -28px rgb(20 20 27 / 0.38),
-        inset 0 0 0 1px rgb(20 20 27 / 0.07);
+        0 26px 46px -22px rgb(0 0 0 / 0.9),
+        0 18px 36px -24px rgb(255 122 0 / 0.25),
+        inset 0 0 0 1px rgb(255 122 0 / 0.22);
     }
     .sc:hover::before { opacity: 1; animation: sc-run 2.8s linear infinite; }
     .sc:hover .sc__no { color: #fff; background: var(--color-primary); box-shadow: none; }
-    .sc:hover .sc__more { color: var(--color-primary-dark); }
+    .sc:hover .sc__more { color: var(--color-primary-light); }
     .sc:hover .sc__go { transform: translateX(-4px); background: var(--color-primary); color: #fff; }
   }
   .sc:active { transform: scale(0.985); }
-  .sc:focus-visible { outline: 3px solid var(--color-primary-dark); outline-offset: 3px; }
+  .sc:focus-visible { outline: 3px solid var(--color-primary-light); outline-offset: 3px; }
 
   @media (prefers-reduced-motion: reduce) {
     .svc__rules { transition: none; }

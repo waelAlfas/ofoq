@@ -57,7 +57,7 @@ const steps = [
 
 <style>
   .proc {
-    --proc-bg: #fafbfe;
+    --proc-bg: #10131e;
     position: relative;
   }
 
@@ -75,13 +75,13 @@ const steps = [
     height: 100%;
   }
   .proc__slope path {
-    fill: #ffffff;
+    fill: var(--proc-bg);
   }
 
   .proc__body {
     position: relative;
     padding-block: 1.75rem 3.75rem;
-    background: linear-gradient(180deg, #ffffff 0%, var(--proc-bg) 70%, #ffffff 100%);
+    background: linear-gradient(180deg, var(--proc-bg) 0%, #0d1019 70%, #0a0c14 100%);
   }
   @media (min-width: 768px) {
     .proc__body { padding-block: 2.5rem 5rem; }
@@ -123,7 +123,7 @@ const steps = [
   .proc__rules i {
     display: block;
     border-radius: 2px;
-    background: rgb(20 20 27 / 0.11);
+    background: rgb(255 255 255 / 0.12);
   }
   .proc__rules i:first-child { height: 2px; }
   .proc__rules i:last-child { height: 1px; }
@@ -173,12 +173,12 @@ const steps = [
     font-size: 1.15rem;
     font-weight: 800;
     line-height: 1;
-    color: var(--color-primary-dark);
-    background: #fff;
-    border: 1px solid rgb(255 122 0 / 0.22);
+    color: var(--color-primary-light);
+    background: var(--color-surface);
+    border: 1px solid rgb(255 122 0 / 0.28);
     box-shadow:
-      0 12px 24px -10px rgb(20 20 27 / 0.18),
-      0 4px 10px -4px rgb(255 122 0 / 0.2);
+      0 12px 24px -10px rgb(0 0 0 / 0.65),
+      0 4px 12px -4px rgb(255 122 0 / 0.24);
     transform: translateY(-2px);
     transition:
       transform 0.5s var(--ease-out-expo),
@@ -196,7 +196,7 @@ const steps = [
     width: 2px;
     margin-inline-start: -1px;
     border-radius: 999px;
-    background: linear-gradient(180deg, var(--color-primary), rgb(255 122 0 / 0.14));
+    background: linear-gradient(180deg, var(--color-primary), rgb(255 122 0 / 0.16));
     transform-origin: top;
     transition: transform 1.1s var(--ease-out-expo) 0.25s;
   }
@@ -232,8 +232,8 @@ const steps = [
       border-color: transparent;
       transform: translateY(-6px);
       box-shadow:
-        0 16px 28px -10px rgb(20 20 27 / 0.24),
-        0 6px 14px -4px rgb(255 122 0 / 0.32);
+        0 16px 28px -10px rgb(0 0 0 / 0.75),
+        0 6px 16px -4px rgb(255 122 0 / 0.38);
     }
   }
 
@@ -278,14 +278,14 @@ const steps = [
       margin: 0;
       margin-inline-start: 0.85rem;
       margin-inline-end: -0.9rem;
-      background: linear-gradient(to left, rgb(255 122 0 / 0.55), rgb(255 122 0 / 0.14));
+      background: linear-gradient(to left, rgb(255 122 0 / 0.6), rgb(255 122 0 / 0.16));
       transform-origin: right center;
       transition: transform 1.1s var(--ease-out-expo) 0.25s;
     }
 
     .step:last-child .step__track {
       display: block;
-      background: linear-gradient(to left, rgb(255 122 0 / 0.35), transparent);
+      background: linear-gradient(to left, rgb(255 122 0 / 0.4), transparent);
     }
 
     .js .step:not(.is-visible) .step__track {

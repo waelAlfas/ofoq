@@ -25,6 +25,11 @@ import { waLink } from "../../config/site.js";
     gap: 0.6rem;
     animation: wa-in 0.9s var(--ease-out-expo) 2.2s both;
   }
+  .wa-float:focus-visible {
+    outline: 3px solid var(--color-primary-light, #ff9d3b);
+    outline-offset: 4px;
+    border-radius: 9999px;
+  }
   .wa-float__icon {
     position: relative;
     display: grid;
@@ -34,8 +39,11 @@ import { waLink } from "../../config/site.js";
     border-radius: 50%;
     color: #fff;
     background: linear-gradient(135deg, #2ee27a, #1fb855);
-    box-shadow: 0 14px 28px -10px rgb(31 184 85 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.4);
-    transition: transform 0.5s var(--ease-out-expo);
+    box-shadow:
+      0 16px 32px -10px rgb(31 184 85 / 0.72),
+      0 0 0 1px rgb(255 255 255 / 0.14),
+      inset 0 1px 0 rgb(255 255 255 / 0.38);
+    transition: transform 0.5s var(--ease-out-expo), box-shadow 0.4s;
   }
   .wa-float__icon::before {
     content: "";
@@ -51,19 +59,37 @@ import { waLink } from "../../config/site.js";
     border-radius: 9999px;
     font-size: 0.875rem;
     font-weight: 700;
-    color: var(--color-ink);
-    background: rgb(255 255 255 / 0.92);
-    box-shadow: 0 10px 24px -14px rgb(20 20 27 / 0.4);
+    color: var(--color-ink, #f8fafc);
+    background: linear-gradient(180deg, rgb(24 29 45 / 0.96), rgb(15 18 29 / 0.98));
+    box-shadow:
+      0 14px 28px -12px rgb(0 0 0 / 0.85),
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      inset 0 0 0 1px rgb(255 122 0 / 0.25);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     opacity: 0;
     transform: translateX(10px);
     pointer-events: none;
-    transition: opacity 0.4s, transform 0.5s var(--ease-out-expo);
+    transition: opacity 0.4s, transform 0.5s var(--ease-out-expo), color 0.3s, box-shadow 0.3s;
   }
   @media (hover: hover) {
-    .wa-float:hover .wa-float__icon { transform: scale(1.08) rotate(-6deg); }
-    .wa-float:hover .wa-float__label { opacity: 1; transform: none; }
+    .wa-float:hover .wa-float__icon {
+      transform: scale(1.08) rotate(-6deg);
+      box-shadow:
+        0 20px 36px -10px rgb(31 184 85 / 0.82),
+        0 0 0 1px rgb(255 122 0 / 0.35),
+        inset 0 1px 0 rgb(255 255 255 / 0.45);
+    }
+    .wa-float:hover .wa-float__label {
+      opacity: 1;
+      transform: none;
+      color: var(--color-primary-light, #ff9d3b);
+    }
   }
   @keyframes wa-in { from { opacity: 0; transform: scale(0.4) translateY(20px); } to { opacity: 1; transform: none; } }
   @keyframes wa-ring { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
-  @media (prefers-reduced-motion: reduce) { .wa-float__icon::before { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .wa-float { animation: none; }
+    .wa-float__icon::before { display: none; }
+  }
 </style>
