@@ -19,21 +19,36 @@ const { title, description, image } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <!-- viewport-fit=cover: لتعمل مسافات الأمان (env(safe-area-inset-*)) على الهواتف ذات الحواف والنتوء -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
 
     <SEO title={title} description={description} image={image} />
 
-    <!-- يفعّل أنماط الحركة فقط عند توفر JavaScript، فلا يختفي المحتوى إن تعطّل -->
+    <!-- تفعيل JS وضبط الثيم قبل الرسم لتجنب وميض الألوان -->
     <script is:inline>
-      document.documentElement.classList.add("js");
+      (function () {
+        const root = document.documentElement;
+        root.classList.add("js");
+
+        let theme = "dark";
+        try {
+          const saved = localStorage.getItem("ofoq-theme");
+          if (saved === "light" || saved === "dark") {
+            theme = saved;
+          } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+            theme = "light";
+          }
+        } catch (_) {}
+
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
+      })();
     </script>
   </head>
 
@@ -96,7 +111,6 @@ const { title, description, image } = Astro.props;
           const el = entry.target as HTMLElement;
           el.classList.add("is-visible");
           io.unobserve(el);
-          // بعد انتهاء الحركة نُنهي حالة الظهور فيعود العنصر لأنماطه الطبيعية (hover وغيره)
           const i = Number(getComputedStyle(el).getPropertyValue("--i")) || 0;
           window.setTimeout(() => el.classList.add("is-done"), 1300 + i * 80);
         });
