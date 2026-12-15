@@ -40,6 +40,10 @@ const { services } = Astro.props;
     </header>
 
     <Container>
+      <div class="svc__top-bar reveal">
+        <Button href="/services" variant="outline" size="lg" arrow>كل الخدمات</Button>
+      </div>
+
       <div class="svc__cards" data-stagger>
         {
           services.map((s, i) => (
@@ -54,10 +58,6 @@ const { services } = Astro.props;
             </a>
           ))
         }
-      </div>
-
-      <div class="svc__cta reveal">
-        <Button href="/services" size="lg" arrow>كل الخدمات</Button>
       </div>
     </Container>
   </div>
@@ -189,7 +189,13 @@ const { services } = Astro.props;
   @media (min-width: 640px)  { .svc__cards { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } }
   @media (min-width: 1024px) { .svc__cards { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
 
-  .svc__cta { display: flex; justify-content: center; margin-top: 2.5rem; }
+  /* نفس موقع زر "كل المشاريع" في قسم أعمالنا: أقصى اليسار فوق الشبكة */
+  .svc__top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 1.5rem;
+  }
 
   /* ---------- البطاقة الداكنة ---------- */
   @property --sc-angle {
