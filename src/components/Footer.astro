@@ -1,0 +1,164 @@
+---
+import { Linkedin, Youtube, Twitter, Github, MapPin, Mail, Phone } from 'lucide-astro';
+
+const quickLinks = [
+  { href: '/', label: 'الرئيسية' },
+  { href: '/about', label: 'من نحن' },
+  { href: '/services', label: 'خدماتنا' },
+  { href: '/works', label: 'أعمالنا' },
+  { href: '/blog', label: 'المدونة' },
+];
+
+const services = [
+  { href: '/services/web-development', label: 'تطوير الويب' },
+  { href: '/services/management-systems', label: 'الأنظمة الإدارية' },
+  { href: '/services/cloud', label: 'الحوسبة السحابية' },
+  { href: '/services/ai', label: 'الذكاء الاصطناعي' },
+  { href: '/services/support', label: 'الدعم الفني' },
+];
+
+const socials = [
+  { href: '#', label: 'LinkedIn', icon: Linkedin },
+  { href: '#', label: 'YouTube', icon: Youtube },
+  { href: '#', label: 'X', icon: Twitter },
+  { href: '#', label: 'GitHub', icon: Github },
+];
+
+const linkClass =
+  'inline-block text-sm text-white/75 outline-none transition-all duration-200 hover:-translate-x-1 hover:text-brand focus-visible:text-brand';
+const headingClass = 'relative mb-5 pb-3 text-base font-bold text-white';
+---
+
+<footer class="relative overflow-hidden bg-ink pt-12 text-white">
+  <!-- حافة علوية منحنية مع خط برتقالي -->
+  <svg class="absolute inset-x-0 top-0 h-12 w-full" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,15 C500,60 1100,70 1440,30 V42 C1100,82 500,72 0,27 Z" fill="#f26a1b"></path>
+    <path d="M0,0 H1440 V30 C1100,70 500,60 0,15 Z" class="fill-surface"></path>
+  </svg>
+
+  <!-- توهج خفيف في الخلفية -->
+  <div class="pointer-events-none absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-brand/10 blur-3xl"></div>
+
+  <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.2fr] lg:gap-8 lg:px-8">
+    <!-- النشرة البريدية -->
+    <div>
+      <h3 class={headingClass}>
+        اشترك في نشرتنا البريدية
+        <span class="absolute bottom-0 right-0 h-0.5 w-10 rounded-full bg-brand"></span>
+      </h3>
+      <p class="mb-4 text-sm text-white/70">ليصلك كل جديد من أخبار وفعالياتنا</p>
+      <form class="flex overflow-hidden rounded-xl bg-white shadow-lg shadow-black/20 transition-shadow focus-within:ring-2 focus-within:ring-brand">
+        <input
+          type="email"
+          required
+          aria-label="البريد الإلكتروني"
+          placeholder="أدخل بريدك الإلكتروني"
+          class="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm text-ink outline-none placeholder:text-slate-500"
+        />
+        <button
+          type="submit"
+          class="bg-brand px-5 text-sm font-bold text-white transition-colors hover:bg-brand-dark active:scale-95"
+        >
+          اشتراك
+        </button>
+      </form>
+    </div>
+
+    <!-- تواصل معنا -->
+    <div>
+      <h3 class={headingClass}>
+        تواصل معنا
+        <span class="absolute bottom-0 right-0 h-0.5 w-10 rounded-full bg-brand"></span>
+      </h3>
+      <ul class="space-y-4 text-sm text-white/80">
+        <li class="flex items-center gap-3">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand">
+            <MapPin class="h-4 w-4" />
+          </span>
+          <span>اليمن - صنعاء</span>
+        </li>
+        <li>
+          <a href="mailto:info@ofoq.com" class="group flex items-center gap-3 transition-colors hover:text-brand">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+              <Mail class="h-4 w-4" />
+            </span>
+            <span>info@ofoq.com</span>
+          </a>
+        </li>
+        <li>
+          <a href="tel:+967770000000" class="group flex items-center gap-3 transition-colors hover:text-brand">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+              <Phone class="h-4 w-4" />
+            </span>
+            <span dir="ltr">+967 781291660</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- خدماتنا -->
+    <div>
+      <h3 class={headingClass}>
+        خدماتنا
+        <span class="absolute bottom-0 right-0 h-0.5 w-10 rounded-full bg-brand"></span>
+      </h3>
+      <ul class="space-y-3">
+        {
+          services.map(({ href, label }) => (
+            <li>
+              <a href={href} class={linkClass}>{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- روابط سريعة -->
+    <div>
+      <h3 class="relative mb-5 pb-3 text-base font-bold text-brand">
+        روابط سريعة
+        <span class="absolute bottom-0 right-0 h-0.5 w-10 rounded-full bg-brand"></span>
+      </h3>
+      <ul class="space-y-3">
+        {
+          quickLinks.map(({ href, label }) => (
+            <li>
+              <a href={href} class={linkClass}>{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- الشعار + التواصل الاجتماعي -->
+    <div class="sm:col-span-2 lg:col-span-1">
+      <img src="/images/logo.png" alt="OFOQ Technology Solutions" class="mb-4 h-14 w-auto" />
+      <p class="mb-6 text-sm text-white/80">معاً نحو مستقبل رقمي أفضل</p>
+      <div class="flex gap-3">
+        {
+          socials.map(({ href, label, icon: Icon }) => (
+            <a
+              href={href}
+              aria-label={label}
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white/90 outline-none transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:bg-brand hover:text-white hover:shadow-lg hover:shadow-brand/30 focus-visible:ring-2 focus-visible:ring-brand active:scale-95"
+            >
+              <Icon class="h-4 w-4" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- الشريط السفلي -->
+  <div class="relative border-t border-white/10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-white/70 sm:flex-row lg:px-8">
+      <p>© جميع الحقوق محفوظة لشركة OFOQ Technology Solutions</p>
+      <div class="flex items-center gap-4">
+        <a href="/terms" class="transition-colors hover:text-brand">الشروط والأحكام</a>
+        <span class="h-3 w-px bg-white/25"></span>
+        <a href="/privacy" class="transition-colors hover:text-brand">سياسة الخصوصية</a>
+      </div>
+    </div>
+  </div>
+</footer>

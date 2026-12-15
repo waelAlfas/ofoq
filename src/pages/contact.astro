@@ -1,4 +1,5 @@
 ---
+<<<<<<< HEAD
 import MainLayout from "../layouts/MainLayout.astro";
 import PageHeader from "../components/ui/PageHeader.astro";
 import Section from "../components/ui/Section.astro";
@@ -288,5 +289,85 @@ const info = [
     window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(r.text)}`, "_blank", "noopener");
     status.textContent = "تم فتح واتساب برسالتك جاهزة. اضغط إرسال هناك.";
     status.className = "min-h-6 text-sm text-muted";
+=======
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { MapPin, Mail, Phone, Send } from 'lucide-astro';
+import { services } from '../data/services';
+
+const info = [
+  { label: 'العنوان', value: 'اليمن - صنعاء', icon: MapPin },
+  { label: 'الهاتف وواتساب', value: '+967 781 291 660', href: 'tel:+967781291660', icon: Phone, ltr: true },
+  { label: 'البريد الإلكتروني', value: 'info@ofoq.com', href: 'mailto:info@ofoq.com', icon: Mail },
+];
+
+const field =
+  'mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/30';
+---
+
+<MainLayout title="تواصل معنا | OFOQ">
+  <PageHero title="تواصل معنا" subtitle="أخبرنا عن مشروعك وسنرد عليك" />
+
+  <section class="bg-surface py-16">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 lg:grid-cols-[1fr_1.5fr] lg:px-8">
+      <ul class="space-y-6 rounded-2xl bg-ink p-8 text-white">
+        {info.map(({ label, value, href, icon: Icon, ltr }) => (
+          <li class="flex items-center gap-4">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand">
+              <Icon class="h-5 w-5" />
+            </span>
+            <div>
+              <p class="text-sm text-white/60">{label}</p>
+              {href ? (
+                <a href={href} dir={ltr ? 'ltr' : undefined} class="font-bold hover:text-brand">{value}</a>
+              ) : (
+                <p class="font-bold">{value}</p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <form id="contact-form" class="space-y-5 rounded-2xl bg-white p-8 shadow-md">
+        <label class="block font-bold">
+          الاسم
+          <input name="name" type="text" required class={field} />
+        </label>
+
+        <label class="block font-bold">
+          الخدمة المطلوبة
+          <select name="service" class={field}>
+            {services.map((s) => <option>{s.title}</option>)}
+            <option>أخرى</option>
+          </select>
+        </label>
+
+        <label class="block font-bold">
+          تفاصيل المشروع
+          <textarea name="message" rows="5" required class={field}></textarea>
+        </label>
+
+        <button type="submit" class="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-3 font-bold text-white hover:bg-brand-dark">
+          <span>أرسل عبر واتساب</span>
+          <Send class="h-4 w-4" />
+        </button>
+      </form>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  import { whatsappLink } from '../data/contact';
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const text = `السلام عليكم، أنا ${data.get('name')}.
+الخدمة المطلوبة: ${data.get('service')}
+التفاصيل: ${data.get('message')}`;
+    window.open(whatsappLink(text), '_blank', 'noopener');
+>>>>>>> 66f0b1bbb42dbb4d8ff0ad25c2c8711f866468a0
   });
 </script>

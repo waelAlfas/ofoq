@@ -1,4 +1,5 @@
 ---
+<<<<<<< HEAD
 import MainLayout from "../../layouts/MainLayout.astro";
 import PageHeader from "../../components/ui/PageHeader.astro";
 import Section from "../../components/ui/Section.astro";
@@ -67,3 +68,20 @@ const services = await getAllServices();
     height: 100%;
   }
 </style>
+=======
+import MainLayout from '../../layouts/MainLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { services } from '../../data/services';
+---
+
+<MainLayout title="خدماتنا | OFOQ">
+  <PageHero title="خدماتنا" subtitle="نطور ونقدم أفضل الحلول التقنية في مختلف المجالات" />
+
+  <section class="bg-surface py-16">
+    <div class="mx-auto grid max-w-7xl gap-5 px-4 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
+      {services.map((service) => <ServiceCard {...service} href={`/services/${service.slug}`} />)}
+    </div>
+  </section>
+</MainLayout>
+>>>>>>> 66f0b1bbb42dbb4d8ff0ad25c2c8711f866468a0

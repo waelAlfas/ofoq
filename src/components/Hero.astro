@@ -1,0 +1,69 @@
+---
+import { ArrowLeft, ArrowRight } from 'lucide-astro';
+---
+
+<section class="relative isolate overflow-hidden bg-linear-to-br from-hero-from via-hero-via to-hero-to">
+  <!-- صورة اللابتوب: أكبر ومرفوعة للأعلى -->
+  <div class="absolute inset-y-0 left-0 -z-20 w-full lg:w-[62%]">
+    <img
+      src="/images/hero-bg.jpg"
+      alt=""
+      class="h-full w-full origin-left object-contain object-left lg:-translate-y-6 lg:scale-[1.18]"
+    />
+    <!-- تلاشي الحافة اليمنى للصورة داخل لون الخلفية -->
+    <div class="absolute inset-y-0 right-0 w-1/3 bg-linear-to-l from-hero-via to-transparent"></div>
+  </div>
+
+  <!-- تلاشي أسفل الهيرو إلى الأبيض -->
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-24 bg-linear-to-t from-white to-transparent"></div>
+
+  <div class="mx-auto flex min-h-[640px] max-w-7xl items-center px-4 pb-28 pt-32 lg:min-h-[720px] lg:px-8">
+    <div class="max-w-xl">
+      <!-- العبارة الصغيرة -->
+      <div class="mb-6 flex items-center gap-3">
+        <span class="h-0.5 w-12 bg-brand"></span>
+        <span class="text-sm font-medium text-ink">شريكك التقني نحو المستقبل</span>
+      </div>
+
+      <!-- العنوان -->
+      <h1 class="text-4xl font-extrabold leading-tight text-ink sm:text-5xl lg:text-6xl">
+        نحو مستقبل رقمي
+        <span class="mt-2 block text-brand">أكثر ذكاءً وابتكاراً</span>
+      </h1>
+
+      <!-- الفقرة -->
+      <p class="mt-6 text-lg leading-loose text-ink/80">
+        نقدم حلولاً برمجية متكاملة تساعد الشركات والمؤسسات على تطوير أعمالها وتحقيق التميز في عالم التكنولوجيا.
+      </p>
+
+      <!-- الزر -->
+      <a
+        href="/contact"
+        class="mt-8 inline-flex items-center gap-4 rounded-full bg-brand px-8 py-3.5 text-lg font-bold text-white shadow-lg shadow-brand/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-xl hover:shadow-brand/40 active:translate-y-0 active:scale-95"
+      >
+        <ArrowLeft class="h-5 w-5" />
+        <span>تواصل معنا</span>
+        <ArrowRight class="h-5 w-5 opacity-50" />
+      </a>
+
+      <!-- نقاط السلايدر -->
+      <div dir="ltr" class="mt-10 flex items-center gap-2">
+        <span class="h-3 w-3 rounded-full bg-brand"></span>
+        <span class="h-3 w-3 rounded-full bg-slate-300"></span>
+        <span class="h-3 w-3 rounded-full bg-slate-300"></span>
+        <span class="h-3 w-3 rounded-full bg-slate-300"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- المنحنى البرتقالي في الأسفل -->
+  <svg
+    class="absolute inset-x-0 bottom-0 -z-[5] h-24 w-full"
+    viewBox="0 0 1440 120"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path d="M0,120 L0,90 C400,130 900,100 1440,20 L1440,120 Z" fill="#ffffff"></path>
+    <path d="M700,112 C1000,105 1300,60 1440,20 L1440,50 C1300,95 1000,125 700,112 Z" fill="#f26a1b"></path>
+  </svg>
+</section>

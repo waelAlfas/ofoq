@@ -1,4 +1,5 @@
 ---
+<<<<<<< HEAD
 import MainLayout from "../layouts/MainLayout.astro";
 import Hero from "../components/home/Hero.astro";
 import Marquee from "../components/common/Marquee.astro";
@@ -31,3 +32,144 @@ const projects = await getFeaturedProjects(3);
     <CtaBanner />
   </div>
 </MainLayout>
+=======
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import WorkCard from '../components/WorkCard.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { works } from '../data/works';
+import { services } from '../data/services';
+import { ArrowLeft } from 'lucide-astro';
+import { posts } from '../data/posts';
+
+
+
+---
+
+<MainLayout title="OFOQ | شريكك التقني نحو المستقبل">
+  <!-- الهيرو -->
+  <Hero />
+
+  <!-- خدماتنا -->
+  <section class="relative overflow-hidden bg-linear-to-b from-white via-white to-slate-50 py-16">
+    <div class="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-brand/5 blur-3xl"></div>
+    <div class="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-slate-200/60 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 lg:px-8">
+      <SectionTitle title="خدماتنا" subtitle="نطور ونقدم أفضل الحلول التقنية في مختلف المجالات" />
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        
+        {services.map((service) => <ServiceCard {...service} href={`/services/${service.slug}`} />)}
+      </div>
+    </div>
+  </section>
+
+ <!-- أخر أعمالنا -->
+  <section class="relative bg-ink pb-28 pt-24">
+    <!-- حافة علوية منحنية مع خط برتقالي -->
+    <svg class="absolute inset-x-0 top-0 h-14 w-full" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,15 C500,60 1100,70 1440,30 V42 C1100,82 500,72 0,27 Z" fill="#f26a1b"></path>
+      <path d="M0,0 H1440 V30 C1100,70 500,60 0,15 Z" class="fill-slate-50"></path>
+    </svg>
+
+    <!-- حافة سفلية منحنية مع خط برتقالي -->
+    <svg class="absolute inset-x-0 bottom-0 h-14 w-full" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,70 C300,20 700,10 1440,45 L1440,60 C800,30 300,45 0,80 Z" fill="#f26a1b"></path>
+      <path d="M0,80 C300,45 800,30 1440,60 L1440,80 Z" class="fill-surface"></path>
+    </svg>
+
+    <div class="relative mx-auto max-w-7xl px-4 lg:px-8">
+      <div class="relative">
+        <SectionTitle dark title="أخر أعمالنا" subtitle="مشاريع نعتز بها ونشاركم نجاحنا" />
+
+        <a
+          href="/works"
+          class="mx-auto mt-6 flex w-fit items-center gap-2 rounded-full border border-white/40 px-5 py-2 text-sm font-medium text-white transition-colors hover:border-brand hover:text-brand sm:absolute sm:left-0 sm:top-1/2 sm:mx-0 sm:mt-0 sm:-translate-y-1/2"
+        >
+          <span>عرض جميع الأعمال</span>
+          <ArrowLeft class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+
+    <!-- الشريط المتحرك نحو اليسار بشكل دائم -->
+    <div
+      dir="ltr"
+      class="marquee relative mt-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+    >
+      <div class="marquee-track flex w-max">
+        {[...works, ...works, ...works, ...works].map((work, i) => (
+          <div dir="rtl" class="w-72 shrink-0 pr-4 sm:w-80" aria-hidden={i >= works.length ? 'true' : undefined}>
+           <WorkCard {...work} href={`/works/${work.slug}`} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- أخر مدوناتنا -->
+  <section class="bg-surface py-14">
+    <div class="mx-auto max-w-7xl px-4 lg:px-8">
+      <div class="relative">
+        <SectionTitle title="أخر مدوناتنا" subtitle="مقالات وأفكار تقنية تهمك" />
+
+        <a
+          href="/blog"
+          class="mx-auto mt-6 flex w-fit items-center gap-2 rounded-full border border-brand px-5 py-2 text-sm font-medium text-brand transition-colors hover:bg-brand hover:text-white sm:absolute sm:left-0 sm:top-1/2 sm:mx-0 sm:mt-0 sm:-translate-y-1/2"
+        >
+          <span>عرض جميع المقالات</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- الشريط المتحرك نحو اليمين (عكس الأعمال) -->
+    <div
+      dir="ltr"
+      class="marquee relative mt-10 overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+    >
+      <div class="marquee-track-reverse flex w-max">
+        {[...posts, ...posts, ...posts, ...posts].map((post, i) => (
+          <div dir="rtl" class="w-80 shrink-0 pr-6 sm:w-96" aria-hidden={i >= posts.length ? 'true' : undefined}>
+           <BlogCard {...post} href={`/blog/${post.slug}`} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .marquee-track {
+    animation: marquee-left 45s linear infinite;
+  }
+  .marquee-track-reverse {
+    animation: marquee-right 55s linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:hover .marquee-track-reverse {
+    animation-play-state: paused;
+  }
+  @keyframes marquee-left {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marquee-right {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track,
+    .marquee-track-reverse {
+      animation: none;
+    }
+  }
+</style>
+>>>>>>> 66f0b1bbb42dbb4d8ff0ad25c2c8711f866468a0
