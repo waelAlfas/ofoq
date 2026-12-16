@@ -4,7 +4,7 @@ import { site } from "../../config/site";
 ---
 
 <!--
-  الترتيب (واجهة عربية، من اليمين): الشعار | خط رأسي | القائمة | الزر في أقصى اليسار
+  الترتيب (واجهة عربية، من اليمين): الشعار | خط رأسي | القائمة | زر التبديل + زر البدء في أقصى اليسار
   data-scrolled على <html> يضبطه MainLayout بعد 24px تمرير.
 -->
 <header id="site-header" class="site-header">
@@ -14,7 +14,6 @@ import { site } from "../../config/site";
     <a href="/" class="header-logo" aria-label={`${site.fullName} - الصفحة الرئيسية`}>
       <img src="/images/general/logo-mark.png" alt="" width="540" height="361" decoding="async" fetchpriority="high" class="logo-mark" />
 
-      <!-- كلمة OFOQ مأخوذة من الشعار الأصلي نفسه (تتبّع دقيق للحروف): ممدودة ومستديرة، أعلى F وذيل Q برتقاليان -->
       <svg class="logo-word" viewBox="0 0 753 137" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="ofoq-or" x1="0" y1="0" x2="1" y2="0">
@@ -28,10 +27,14 @@ import { site } from "../../config/site";
     </a>
 
     <span class="header-divider" aria-hidden="true"></span>
-
     <Navbar />
 
     <div class="header-cta">
+      <button type="button" class="theme-toggle theme-toggle--desktop" data-theme-toggle aria-label="التبديل إلى الوضع الفاتح" title="الوضع الفاتح">
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+      </button>
+
       <a href="/contact" class="cta-pill">
         <span>ابدأ مشروعك</span>
         <span class="cta-icon" aria-hidden="true">
@@ -53,10 +56,12 @@ import { site } from "../../config/site";
     --brand: var(--color-primary, #ff7a00);
     --brand-deep: var(--color-primary-dark, #e06300);
   }
+  html[data-theme="light"] {
+    --bar-ink: #191e2e;
+  }
   @media (max-width: 1023px) {
     :root { --header-h: 4.75rem; --bar-h: 3.75rem; --bar-h-sm: 3.5rem; }
   }
-
   .site-header {
     position: sticky;
     inset-block-start: 0;
@@ -65,7 +70,6 @@ import { site } from "../../config/site";
     pointer-events: none;
     view-transition-name: site-header;
   }
-
   .header-bar {
     position: relative;
     isolation: isolate;
@@ -81,21 +85,25 @@ import { site } from "../../config/site";
     padding-inline: 1.25rem;
     border-radius: 1.5rem;
     animation: header-in 1s var(--ease-out-expo) both;
-    transition:
-      height 0.6s var(--ease-out-expo),
-      max-width 0.7s var(--ease-out-expo),
-      margin-block-start 0.6s var(--ease-out-expo);
+    transition: height 0.6s var(--ease-out-expo), max-width 0.7s var(--ease-out-expo), margin-block-start 0.6s var(--ease-out-expo);
   }
   @keyframes header-in { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: none; } }
   html[data-scrolled] .header-bar { height: var(--bar-h-sm); max-width: 72rem; margin-block-start: 0.625rem; }
 
   .header-cta { display: none; margin-inline-start: auto; }
-  @media (min-width: 1024px) { .header-cta { display: block; } }
+  @media (min-width: 1024px) {
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+  }
+
   @media (max-width: 1023px) {
     .header-bar > nav { margin-inline-start: auto; display: flex; align-items: center; }
     .header-bar .burger { align-self: center; margin-block: auto; }
   }
-
   .header-surface {
     position: absolute;
     inset: 0;
@@ -104,45 +112,27 @@ import { site } from "../../config/site";
     background: linear-gradient(180deg, rgb(21 25 39 / 0.82), rgb(13 16 25 / 0.78));
     -webkit-backdrop-filter: blur(20px) saturate(1.45);
     backdrop-filter: blur(20px) saturate(1.45);
-    box-shadow:
-      0 18px 40px -20px rgb(0 0 0 / 0.7),
-      inset 0 1px 0 rgb(255 255 255 / 0.1),
-      inset 0 0 0 1px rgb(255 255 255 / 0.07);
+    box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 1px rgb(255 255 255 / 0.07);
     transition: box-shadow 0.5s var(--ease-out-expo);
   }
   html[data-scrolled] .header-surface {
     background: linear-gradient(180deg, rgb(18 22 35 / 0.9), rgb(11 14 22 / 0.88));
-    box-shadow:
-      0 24px 50px -18px rgb(0 0 0 / 0.82),
-      inset 0 1px 0 rgb(255 255 255 / 0.12),
-      inset 0 0 0 1px rgb(255 122 0 / 0.14);
+    box-shadow: 0 24px 50px -18px rgb(0 0 0 / 0.82), inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 0 0 1px rgb(255 122 0 / 0.14);
   }
-
-  .header-logo { display: flex; align-items: center; gap: 0.7rem; flex-shrink: 0; direction: ltr; border-radius: 0.5rem; }
-  .logo-mark {
-    display: block;
-    height: 2.4rem;
-    width: auto;
-    transition: height 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
-  }
+  .header-logo { display: flex; align-items: center; gap: 0.7rem; flex-shrink: 0; direction: ltr; border-radius: 0.5rem; color: var(--bar-ink); }
+  .logo-mark { display: block; height: 2.4rem; width: auto; transition: height 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo), filter 0.3s; }
   html[data-scrolled] .logo-mark { height: 2rem; }
   .header-logo:hover .logo-mark { transform: scale(1.06) rotate(-3deg); }
-
-  /* كلمة OFOQ: ارتفاعها يحدد حجمها، والعرض يتبع النسبة تلقائياً */
-  .logo-word {
-    display: block;
-    height: 1.05rem;
-    width: auto;
-    flex-shrink: 0;
-    color: var(--bar-ink);
-  }
-
+  .logo-word { display: block; height: 1.05rem; width: auto; flex-shrink: 0; color: var(--bar-ink); }
   .header-divider {
     display: none;
     width: 1px;
     height: 2rem;
     flex-shrink: 0;
     background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.18), transparent);
+  }
+  html[data-theme="light"] .header-divider {
+    background: linear-gradient(180deg, transparent, rgb(25 30 46 / 0.16), transparent);
   }
   @media (min-width: 1024px) { .header-divider { display: block; } }
 
@@ -155,6 +145,7 @@ import { site } from "../../config/site";
     border-radius: 999px;
     font-size: 0.875rem;
     font-weight: 700;
+    white-space: nowrap;
     color: #fff;
     background: linear-gradient(135deg, #ff9a2e, var(--brand) 55%, var(--brand-deep));
     box-shadow: 0 8px 20px -8px rgb(255 122 0 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.32);
@@ -175,9 +166,44 @@ import { site } from "../../config/site";
     .cta-pill:hover { filter: brightness(1.06); }
     .cta-pill:hover .cta-icon { transform: translateX(-3px); }
   }
-
   @media (max-width: 1023px) {
     .logo-mark { height: 2rem; }
     .logo-word { height: 0.9rem; }
   }
+
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    cursor: pointer;
+    color: var(--color-ink, #f4f5fa);
+    background: var(--color-surface-2, #1a1e2e);
+    border: 1px solid var(--color-line, #262b40);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    transition: color 0.25s, background-color 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  }
+  html[data-theme="light"] .theme-toggle {
+    color: #191e2e;
+    background: #ffffff;
+    border-color: #d8dee9;
+    box-shadow: 0 4px 14px rgba(25, 30, 46, 0.1), inset 0 1px 0 #ffffff;
+  }
+  .theme-toggle:hover {
+    color: var(--color-primary, #ff7a00);
+    border-color: var(--color-primary, #ff7a00);
+    transform: translateY(-1px);
+  }
+  html[data-theme="light"] .theme-toggle:hover {
+    background: #fff7f0;
+    color: #e06300;
+    border-color: #ff7a00;
+  }
+  .theme-toggle svg { width: 1.15rem; height: 1.15rem; }
+  .theme-toggle__sun, .theme-toggle__moon { display: none; }
+  html[data-theme="dark"] .theme-toggle__sun { display: block; }
+  html[data-theme="light"] .theme-toggle__moon { display: block; }
+  @media (max-width: 1023px) { .theme-toggle--desktop { display: none; } }
 </style>

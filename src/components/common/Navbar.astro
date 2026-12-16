@@ -1,3 +1,4 @@
+
 ---
 import { site } from "../../config/site.js";
 
@@ -7,7 +8,6 @@ const isActive = (href: string) =>
 ---
 
 <nav aria-label="التنقل الرئيسي">
-  <!-- سطح المكتب: خط برتقالي ينزلق تحت الرابط -->
   <ul id="nav-list" class="relative hidden items-center lg:flex">
     {
       site.nav.map((item) => (
@@ -25,7 +25,6 @@ const isActive = (href: string) =>
     <li id="nav-indicator" aria-hidden="true"></li>
   </ul>
 
-  <!-- الجوال: زر القائمة -->
   <button
     id="menu-btn"
     type="button"
@@ -39,7 +38,6 @@ const isActive = (href: string) =>
     <span class="burger-line"></span>
   </button>
 
-  <!-- الجوال: بطاقة تنزل تحت الشريط -->
   <div id="mobile-menu" class="mobile-panel lg:hidden" inert>
     <div class="mobile-inner">
       <ul>
@@ -69,6 +67,11 @@ const isActive = (href: string) =>
           </svg>
         </a>
 
+        <button type="button" class="mobile-icon-btn mobile-theme-toggle" data-theme-toggle aria-label="التبديل إلى الوضع الفاتح" title="تغيير المظهر">
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        </button>
+
         <a
           href={`mailto:${site.contact.email}`}
           class="mobile-icon-btn"
@@ -97,19 +100,15 @@ const isActive = (href: string) =>
 </nav>
 
 <style is:global>
-  /* ============ مقاسات قائمة الجوال ============ */
   :root {
     --m-link-size: 1.0625rem;
     --m-link-pad: 0.8rem;
     --m-btn-h: 2.75rem;
-
-    /* ألوان تلائم الخلفية الداكنة للموقع */
     --m-bg: #131622;
     --m-ink: #f4f5fa;
     --m-line: rgb(255 255 255 / 0.08);
   }
 
-  /* ---------- روابط سطح المكتب ---------- */
   .nav-link {
     display: block;
     padding: 0.75rem 1rem;
@@ -129,7 +128,6 @@ const isActive = (href: string) =>
     border-radius: 0.5rem;
   }
 
-  /* الخط البرتقالي المنزلق */
   #nav-indicator {
     position: absolute;
     left: 0;
@@ -140,13 +138,9 @@ const isActive = (href: string) =>
     background: var(--brand, #ff7a00);
     opacity: 0;
     pointer-events: none;
-    transition:
-      transform 0.6s var(--ease-out-expo),
-      width 0.6s var(--ease-out-expo),
-      opacity 0.3s;
+    transition: transform 0.6s var(--ease-out-expo), width 0.6s var(--ease-out-expo), opacity 0.3s;
   }
 
-  /* ---------- زر القائمة ---------- */
   .burger {
     position: relative;
     z-index: 120;
@@ -179,7 +173,6 @@ const isActive = (href: string) =>
   .burger[aria-expanded="true"] .burger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
   .burger[aria-expanded="true"] .burger-line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-  /* ---------- بطاقة الجوال (بحجم المحتوى) ---------- */
   .mobile-panel {
     position: fixed;
     inset-inline: 0.75rem;
@@ -191,18 +184,12 @@ const isActive = (href: string) =>
     border-radius: 1.25rem;
     color: var(--m-ink);
     color-scheme: dark;
-    background:
-      radial-gradient(80% 60% at 100% 0%, rgb(255 122 0 / 0.14), transparent 70%),
-      var(--m-bg);
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.08),
-      0 22px 44px -20px rgb(0 0 0 / 0.8);
+    background: radial-gradient(80% 60% at 100% 0%, rgb(255 122 0 / 0.14), transparent 70%), var(--m-bg);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 22px 44px -20px rgb(0 0 0 / 0.8);
     clip-path: inset(0 0 100% 0 round 1.25rem);
     visibility: hidden;
     pointer-events: none;
-    transition:
-      clip-path 0.7s var(--ease-out-expo),
-      visibility 0s linear 0.7s;
+    transition: clip-path 0.7s var(--ease-out-expo), visibility 0s linear 0.7s;
   }
   .mobile-panel[data-open] {
     clip-path: inset(0 0 0 0 round 1.25rem);
@@ -220,7 +207,6 @@ const isActive = (href: string) =>
     padding: 0.5rem 1.1rem 1.1rem;
   }
 
-  /* ظهور متتابع */
   .mobile-link {
     opacity: 0;
     transform: translateY(16px);
@@ -233,10 +219,8 @@ const isActive = (href: string) =>
     transition-delay: calc(0.16s + var(--i, 0) * 50ms);
   }
 
-  /* ---------- الروابط ---------- */
   .mobile-row { border-bottom: 1px solid var(--m-line); }
   .mobile-row:last-child { border-bottom: 0; }
-
   .mobile-item {
     display: flex;
     align-items: center;
@@ -249,7 +233,6 @@ const isActive = (href: string) =>
     transition: color 0.25s;
   }
   .mobile-label { flex: 1; }
-
   .mobile-arrow {
     width: 18px;
     height: 18px;
@@ -269,7 +252,6 @@ const isActive = (href: string) =>
     .mobile-item:hover .mobile-arrow { opacity: 1; transform: none; }
   }
 
-  /* ---------- التذييل: زر + أيقونات تواصل ---------- */
   .mobile-foot {
     display: flex;
     align-items: center;
@@ -316,7 +298,6 @@ const isActive = (href: string) =>
     .mobile-icon-btn:hover { color: var(--color-primary-light, #ff9d3b); background: rgb(255 122 0 / 0.15); }
   }
 
-  /* تعتيم المحتوى خلف القائمة */
   main,
   footer { transition: opacity 0.5s var(--ease-out-expo); }
   html.menu-open main,
@@ -329,7 +310,6 @@ const isActive = (href: string) =>
 </style>
 
 <script>
-  // ---------- الخط البرتقالي في سطح المكتب ----------
   const list = document.getElementById("nav-list");
   const bar = document.getElementById("nav-indicator");
   const links = list ? [...list.querySelectorAll("a")] : [];
@@ -345,7 +325,7 @@ const isActive = (href: string) =>
     const wasHidden = bar.style.opacity !== "1";
     const l = list.getBoundingClientRect();
     const r = el.getBoundingClientRect();
-    if (!animate || wasHidden) bar.style.transition = "none"; // أول ظهور بلا انزلاق من مكان بعيد
+    if (!animate || wasHidden) bar.style.transition = "none";
     bar.style.width = `${r.width - 32}px`;
     bar.style.transform = `translateX(${r.left - l.left + 16}px)`;
     bar.style.opacity = "1";
@@ -369,7 +349,6 @@ const isActive = (href: string) =>
     document.fonts?.ready.then(() => place(activeLink, false));
   }
 
-  // ---------- قائمة الجوال ----------
   const btn = document.getElementById("menu-btn");
   const panel = document.getElementById("mobile-menu");
   const root = document.documentElement;
@@ -401,3 +380,10 @@ const isActive = (href: string) =>
   window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => e.matches && setOpen(false));
   window.addEventListener("pageshow", (e) => e.persisted && setOpen(false));
 </script>
+
+<style is="global">
+  .mobile-theme-toggle { border: 0; cursor: pointer; }
+  .mobile-theme-toggle svg { display: none; }
+  html[data-theme="dark"] .mobile-theme-toggle .theme-toggle__sun { display: block; }
+  html[data-theme="light"] .mobile-theme-toggle .theme-toggle__moon { display: block; }
+</style>

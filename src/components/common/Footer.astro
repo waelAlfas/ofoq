@@ -31,11 +31,24 @@ const socialItems: SocialItem[] = site.social;
   <Container class="ft__grid">
     <div class="ft__brand">
       <a href="/" class="ft__logo" aria-label={`${site.fullName} - الصفحة الرئيسية`}>
-        <img src="/images/general/logo-mark.png" alt="" width="540" height="361" loading="lazy" />
+        <img
+          src="/images/general/logo-mark.png"
+          alt=""
+          width="540"
+          height="361"
+          loading="lazy"
+        />
         <span>{site.name}</span>
       </a>
+
       <p class="ft__desc">{site.description}</p>
-      <a href={waLink()} target="_blank" rel="noopener" class="ft__wa">
+
+      <a
+        href={waLink()}
+        target="_blank"
+        rel="noopener"
+        class="ft__wa"
+      >
         <Icon name="chat" class="h-4 w-4" />
         تحدث معنا على واتساب
       </a>
@@ -43,30 +56,70 @@ const socialItems: SocialItem[] = site.social;
 
     <nav aria-label="روابط سريعة">
       <p class="ft__head">روابط سريعة</p>
+
       <ul class="ft__list">
-        {navItems.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        {navItems.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
       </ul>
     </nav>
 
     <nav aria-label="خدماتنا">
       <p class="ft__head">خدماتنا</p>
+
       <ul class="ft__list">
-        {services.map((s) => <li><a href={`/services/${s.slug}`}>{s.title}</a></li>)}
+        {services.map((s) => (
+          <li>
+            <a href={`/services/${s.slug}`}>{s.title}</a>
+          </li>
+        ))}
       </ul>
     </nav>
 
     <div class="ft__contact">
       <p class="ft__head">تواصل معنا</p>
+
       <ul class="ft__info">
-        <li><Icon name="mail" class="h-5 w-5" /><a href={`mailto:${site.contact.email}`} dir="ltr">{site.contact.email}</a></li>
-        <li><Icon name="phone" class="h-5 w-5" /><a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} dir="ltr">{site.contact.phone}</a></li>
-        <li><Icon name="pin" class="h-5 w-5" /><span>{site.contact.address}</span></li>
-        <li><Icon name="clock" class="h-5 w-5" /><span>{site.contact.hours}</span></li>
+        <li>
+          <Icon name="mail" class="h-5 w-5" />
+          <a href={`mailto:${site.contact.email}`} dir="ltr">
+            {site.contact.email}
+          </a>
+        </li>
+
+        <li>
+          <Icon name="phone" class="h-5 w-5" />
+          <a
+            href={`tel:${site.contact.phone.replace(/\s/g, "")}`}
+            dir="ltr"
+          >
+            {site.contact.phone}
+          </a>
+        </li>
+
+        <li>
+          <Icon name="pin" class="h-5 w-5" />
+          <span>{site.contact.address}</span>
+        </li>
+
+        <li>
+          <Icon name="clock" class="h-5 w-5" />
+          <span>{site.contact.hours}</span>
+        </li>
       </ul>
+
       {
         socialItems.length > 0 && (
           <ul class="ft__social">
-            {socialItems.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>)}
+            {socialItems.map((s) => (
+              <li>
+                <a href={s.href} rel="noopener" target="_blank">
+                  {s.label}
+                </a>
+              </li>
+            ))}
           </ul>
         )
       }
@@ -77,8 +130,15 @@ const socialItems: SocialItem[] = site.social;
 
   <div class="ft__bar">
     <Container class="ft__barin">
-      <span>© {year} {site.fullName}. جميع الحقوق محفوظة.</span>
-      <a href="#main" class="ft__top" aria-label="العودة إلى أعلى الصفحة">
+      <span>
+        © {year} {site.fullName}. جميع الحقوق محفوظة.
+      </span>
+
+      <a
+        href="#main"
+        class="ft__top"
+        aria-label="العودة إلى أعلى الصفحة"
+      >
         <span>أعلى الصفحة</span>
         <Icon name="arrow" class="h-4 w-4" />
       </a>
@@ -92,88 +152,259 @@ const socialItems: SocialItem[] = site.social;
     isolation: isolate;
     overflow: hidden;
     margin-top: 2rem;
-    border-top: 1px solid rgb(255 255 255 / 0.08);
+
+    border-top: 1px solid var(--color-line, #262b40);
     border-radius: 2rem 2rem 0 0;
-    color: rgb(244 245 250 / 0.72);
-    background: linear-gradient(180deg, #10131e 0%, #090b11 100%);
+
+    color: var(--color-muted, #9fa4bc);
+
+    background: linear-gradient(
+      180deg,
+      var(--color-surface, #131622) 0%,
+      var(--color-bg, #0c0e16) 100%
+    );
+
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease;
   }
-  @media (min-width: 768px) { .ft { border-radius: 2.5rem 2.5rem 0 0; } }
+
+  @media (min-width: 768px) {
+    .ft {
+      border-radius: 2.5rem 2.5rem 0 0;
+    }
+  }
+
   .ft__glow {
     position: absolute;
     z-index: -1;
     top: -12rem;
     inset-inline-end: -8rem;
+
     width: 30rem;
     height: 30rem;
+
     border-radius: 50%;
-    background: rgb(255 122 0 / 0.18);
+
+    background: rgb(255 122 0 / 0.13);
     filter: blur(105px);
+
     pointer-events: none;
   }
 
-  /* الجوال: الشعار والتواصل بعرض كامل، والقائمتان في عمودين */
   :global(.ft__grid) {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+
     gap: 2.5rem 1.5rem;
+
     padding-block: 3.5rem 2rem;
   }
-  .ft__brand, .ft__contact { grid-column: 1 / -1; }
+
+  .ft__brand,
+  .ft__contact {
+    grid-column: 1 / -1;
+  }
+
   @media (min-width: 1024px) {
-    :global(.ft__grid) { grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 3rem; padding-block: 4.5rem 2.5rem; }
-    .ft__brand, .ft__contact { grid-column: auto; }
+    :global(.ft__grid) {
+      grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+
+      gap: 3rem;
+
+      padding-block: 4.5rem 2.5rem;
+    }
+
+    .ft__brand,
+    .ft__contact {
+      grid-column: auto;
+    }
   }
 
-  .ft__logo { display: inline-flex; align-items: center; gap: 0.8rem; color: #fff; }
-  .ft__logo img { height: 2.5rem; width: auto; }
-  .ft__logo span { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.02em; }
-  .ft__desc { max-width: 22rem; margin-top: 1.1rem; line-height: 1.95; color: rgb(244 245 250 / 0.68); }
+  .ft__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+
+    color: var(--color-ink, #f4f5fa);
+
+    transition: color 0.3s ease;
+  }
+
+  .ft__logo img {
+    height: 2.5rem;
+    width: auto;
+  }
+
+  .ft__logo span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .ft__desc {
+    max-width: 22rem;
+    margin-top: 1.1rem;
+
+    line-height: 1.95;
+
+    color: var(--color-muted, #9fa4bc);
+  }
+
   .ft__wa {
-    display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.4rem; padding: 0.6rem 1.1rem;
-    border-radius: 9999px; font-size: 0.875rem; font-weight: 700; color: #3fe07f;
-    background: rgb(37 211 102 / 0.12); box-shadow: inset 0 0 0 1px rgb(37 211 102 / 0.25);
-    transition: background-color 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    margin-top: 1.4rem;
+    padding: 0.6rem 1.1rem;
+
+    border-radius: 9999px;
+
+    font-size: 0.875rem;
+    font-weight: 700;
+
+    color: #168d4b;
+
+    background: rgb(37 211 102 / 0.10);
+
+    box-shadow:
+      inset 0 0 0 1px rgb(37 211 102 / 0.25);
+
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
-  .ft__wa:hover { background: rgb(37 211 102 / 0.2); }
 
-  .ft__head { margin-bottom: 1.1rem; font-weight: 700; color: #fff; }
-  .ft__list { display: grid; gap: 0.7rem; }
-  .ft__list a, .ft__info a, .ft__social a { transition: color 0.3s; }
-  .ft__list a:hover, .ft__info a:hover, .ft__social a:hover { color: var(--color-primary-light); }
+  .ft__wa:hover {
+    background: rgb(37 211 102 / 0.18);
+  }
 
-  .ft__info { display: grid; gap: 1rem; }
-  .ft__info li { display: flex; align-items: flex-start; gap: 0.8rem; }
-  .ft__info :global(svg) { flex-shrink: 0; margin-top: 0.15rem; color: var(--color-primary); }
-  .ft__social { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.4rem; }
+  .ft__head {
+    margin-bottom: 1.1rem;
 
-  /* الكلمة الكبيرة في أسفل التذييل */
+    font-weight: 700;
+
+    color: var(--color-ink, #f4f5fa);
+  }
+
+  .ft__list {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .ft__list a,
+  .ft__info a,
+  .ft__social a {
+    transition: color 0.3s ease;
+  }
+
+  .ft__list a:hover,
+  .ft__info a:hover,
+  .ft__social a:hover {
+    color: var(--color-primary-light, #ff9d3b);
+  }
+
+  .ft__info {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .ft__info li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .ft__info :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+
+    color: var(--color-primary, #ff7a00);
+  }
+
+  .ft__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    margin-top: 1.4rem;
+  }
+
   .ft__word {
     margin-top: 0.5rem;
     overflow: hidden;
+
     direction: ltr;
     text-align: center;
+
     font-size: clamp(4.5rem, 24vw, 17rem);
     font-weight: 700;
+
     letter-spacing: 0.06em;
     line-height: 0.82;
+
     user-select: none;
-    background: linear-gradient(180deg, rgb(255 154 46 / 0.16), rgb(255 255 255 / 0.05) 45%, rgb(255 255 255 / 0) 85%);
+
+    background: linear-gradient(
+      180deg,
+      rgb(255 154 46 / 0.16),
+      var(--color-ink, rgb(255 255 255 / 0.05)) 45%,
+      transparent 85%
+    );
+
     -webkit-background-clip: text;
     background-clip: text;
+
     color: transparent;
   }
 
-  .ft__bar { border-top: 1px solid rgb(255 255 255 / 0.08); font-size: 0.875rem; }
+  .ft__bar {
+    border-top: 1px solid var(--color-line, #262b40);
+
+    font-size: 0.875rem;
+
+    color: var(--color-muted, #9fa4bc);
+  }
+
   :global(.ft__barin) {
     display: flex;
     flex-wrap: wrap;
+
     align-items: center;
     justify-content: space-between;
+
     gap: 0.75rem 1.5rem;
-    padding-block: 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+
+    padding-block:
+      1.25rem
+      calc(1.25rem + env(safe-area-inset-bottom, 0px));
   }
-  .ft__top { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #fff; transition: color 0.3s; }
-  .ft__top :global(svg) { transform: rotate(90deg); transition: transform 0.5s var(--ease-out-expo); }
-  .ft__top:hover { color: var(--color-primary-light); }
-  .ft__top:hover :global(svg) { transform: rotate(90deg) translateX(-4px); }
+
+  .ft__top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    font-weight: 700;
+
+    color: var(--color-ink, #f4f5fa);
+
+    transition: color 0.3s ease;
+  }
+
+  .ft__top :global(svg) {
+    transform: rotate(90deg);
+
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+
+  .ft__top:hover {
+    color: var(--color-primary-light, #ff9d3b);
+  }
+
+  .ft__top:hover :global(svg) {
+    transform: rotate(90deg) translateX(-4px);
+  }
 </style>

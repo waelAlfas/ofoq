@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   1) رموز التصميم (الوضع الداكن)
+   1) رموز التصميم (الوضع الداكن الافتراضي)
    ============================================================ */
 @theme static {
   --color-bg: #0c0e16;
@@ -15,10 +15,8 @@
   --color-primary-dark: #e06300;
 
   --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
-  /* خط العناوين: Tajawal ثقيل، أكثر هندسية وحضوراً من خط النصوص */
   --font-display: "Tajawal", "IBM Plex Sans Arabic", system-ui, sans-serif;
 
-  /* ظلال داكنة متعددة الطبقات + توهج برتقالي مدروس */
   --shadow-card:
     0 1px 1px rgb(0 0 0 / 0.35),
     0 12px 24px -12px rgb(0 0 0 / 0.65),
@@ -43,7 +41,7 @@
     scrollbar-width: thin;
     scrollbar-color: #2f354d var(--color-bg);
     -webkit-text-size-adjust: 100%;
-    overflow-x: clip; /* clip وليس hidden: حتى لا يتعطل الهيدر اللاصق */
+    overflow-x: clip;
   }
   body {
     min-width: 320px;
@@ -118,7 +116,6 @@
    6) مكوّنات مشتركة
    ============================================================ */
 @layer components {
-  /* ---------- الأزرار ---------- */
   .btn {
     position: relative;
     display: inline-flex;
@@ -192,13 +189,11 @@
   }
   .btn:active { transform: scale(0.97); }
 
-  /* صف أزرار: على الشاشات الصغيرة يصير كل زر بعرض كامل ليسهل اللمس */
   .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
   @media (max-width: 520px) {
     .btn-row > .btn { flex: 1 1 100%; }
   }
 
-  /* ---------- سطح زجاجي داكن ---------- */
   .glass {
     background: rgb(19 22 34 / 0.74);
     box-shadow:
@@ -209,7 +204,6 @@
     backdrop-filter: blur(16px) saturate(1.35);
   }
 
-  /* ---------- بطاقة بإضاءة تتبع المؤشر (يضبط --mx و --my سكربت MainLayout) ---------- */
   .spotlight {
     position: relative;
     isolation: isolate;
@@ -251,7 +245,6 @@
     .spotlight:hover::after { opacity: 1; }
   }
 
-  /* ---------- شريط قسم داكن بنقاط خفيفة تتلاشى أطرافها ---------- */
   .band {
     position: relative;
     isolation: isolate;
@@ -271,10 +264,8 @@
     mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
   }
 
-  /* ---------- ظهور عنصر بعد تصفية (مشاريع) ---------- */
   .pop { animation: pop-in 0.6s var(--ease-out-expo) calc(var(--pi, 0) * 60ms) both; }
 
-  /* ---------- مربع الأيقونة: يمتلئ بالبرتقالي عند تمرير المؤشر على البطاقة ---------- */
   .tile {
     display: grid;
     place-items: center;
@@ -298,7 +289,6 @@
     }
   }
 
-  /* ---------- خلفية Aurora داكنة ---------- */
   .aurora { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
   .aurora__blob { position: absolute; border-radius: 9999px; filter: blur(95px); will-change: transform; }
   .aurora__blob--1 {
@@ -332,7 +322,6 @@
     .aurora__blob--2 { width: 20rem; height: 20rem; }
   }
 
-  /* رسم خط مع التمرير (بدون JavaScript) */
   @supports (animation-timeline: view()) {
     .draw {
       transform-origin: right center;
@@ -362,4 +351,184 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ============================================================
+   8) الوضع الفاتح - يُفعّل عبر html[data-theme="light"]
+   ============================================================ */
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f5f6fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef0f6;
+  --color-line: #dfe3ed;
+  --color-ink: #191e2e;
+  --color-muted: #525b73;
+  --shadow-card: 0 1px 2px rgb(26 35 55 / .05), 0 12px 28px -14px rgb(26 35 55 / .14);
+  --shadow-lift: 0 4px 10px rgb(26 35 55 / .08), 0 22px 42px -18px rgb(26 35 55 / .16);
+  background: #f5f6fa;
+  color: var(--color-ink);
+  scrollbar-color: #c4cad8 #edf0f5;
+}
+
+html[data-theme="light"] body {
+  color: var(--color-ink);
+  background:
+    radial-gradient(ellipse at 80% 0%, rgb(255 122 0 / .06), transparent 34rem),
+    linear-gradient(180deg, #f8f9fc 0%, #f1f3f8 100%);
+}
+
+html[data-theme="light"] ::selection {
+  background: rgb(255 122 0 / .22);
+  color: #191e2e;
+}
+
+/* وضوح النصوص العامة داخل الوضع الفاتح */
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4 {
+  color: var(--color-ink);
+}
+
+html[data-theme="light"] p {
+  color: var(--color-muted);
+}
+
+/* الهيدر والشعار والروابط */
+html[data-theme="light"] .header-surface {
+  background: rgb(255 255 255 / .9) !important;
+  border-color: rgb(220 225 235 / .9) !important;
+  box-shadow: 0 12px 36px rgb(28 37 58 / .09) !important;
+  backdrop-filter: blur(18px);
+}
+html[data-theme="light"] .header-logo {
+  color: #191e2e;
+}
+html[data-theme="light"] .logo-mark {
+  filter: drop-shadow(0 2px 6px rgb(255 122 0 / 0.16));
+}
+html[data-theme="light"] .nav-link {
+  color: #3d465c;
+}
+html[data-theme="light"] .nav-link:hover,
+html[data-theme="light"] .nav-link[aria-current="page"] {
+  color: var(--color-primary-dark);
+}
+
+/* قائمة الجوال */
+html[data-theme="light"] .mobile-panel {
+  background: #fff !important;
+  border-color: #e2e6ef !important;
+  color: #191e2e;
+  box-shadow: 0 24px 60px rgb(26 35 55 / .16) !important;
+}
+html[data-theme="light"] .mobile-item { color: #252d40; }
+html[data-theme="light"] .mobile-foot { border-color: #e2e6ef; }
+html[data-theme="light"] .mobile-icon-btn {
+  color: #2d364b;
+  background: #f0f2f7;
+  box-shadow: inset 0 0 0 1px #e0e4ed, 0 2px 6px rgb(26 35 55 / .07);
+}
+html[data-theme="light"] .burger { color: #1f273b; }
+
+/* الفوتر */
+html[data-theme="light"] .ft {
+  color: #525b73;
+  background: linear-gradient(180deg, #ffffff 0%, #eef1f7 100%);
+  border-color: #e0e4ed;
+}
+html[data-theme="light"] .ft__logo,
+html[data-theme="light"] .ft__head,
+html[data-theme="light"] .ft__top { color: #191e2e; }
+html[data-theme="light"] .ft__desc { color: #525b73; }
+html[data-theme="light"] .ft__bar { border-color: #e0e4ed; }
+html[data-theme="light"] .ft__word {
+  background: linear-gradient(180deg, rgb(255 122 0 / .2), rgb(25 30 46 / .08) 45%, rgb(25 30 46 / 0) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* الأشرطة والبطاقات والزجاجيات */
+html[data-theme="light"] .band {
+  color: var(--color-ink);
+  background: linear-gradient(180deg, #ffffff 0%, #f6f8fc 100%);
+  border-block: 1px solid #e3e7ef;
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 #e7ebf3;
+}
+html[data-theme="light"] .band::before {
+  background-image: radial-gradient(rgb(25 30 46 / 0.08) 1px, transparent 1.3px);
+}
+
+html[data-theme="light"] .glass,
+html[data-theme="light"] .spotlight {
+  color: var(--color-ink);
+  background-color: #ffffff;
+  border-color: #e3e7ef;
+  box-shadow: 0 14px 36px rgb(28 37 58 / .08), inset 0 1px 0 rgb(255 255 255 / .95);
+}
+html[data-theme="light"] .spotlight::before { opacity: .45; }
+html[data-theme="light"] .tile {
+  background: #fff3e8;
+  color: #df6900;
+  box-shadow: inset 0 0 0 1px rgb(255 122 0 / .16);
+}
+html[data-theme="light"] .btn--dark { color: #fff; }
+html[data-theme="light"] .btn--outline {
+  color: #252d40;
+  border-color: #d9deea;
+  background: #fff;
+}
+
+/* تحسين قراءة الشارات والبطاقات الداكنة الداخلية في الوضع الفاتح */
+html[data-theme="light"] [class*="tag"],
+html[data-theme="light"] [class*="badge"],
+html[data-theme="light"] [class*="pill"] {
+  border-color: rgb(25 30 46 / 0.12);
+}
+
+/* الصفحات الداخلية والنماذج */
+html[data-theme="light"] .page-header,
+html[data-theme="light"] .contact-page,
+html[data-theme="light"] .about-page {
+  background: transparent;
+  color: var(--color-ink);
+}
+html[data-theme="light"] .info__item,
+html[data-theme="light"] .form,
+html[data-theme="light"] .commit-box,
+html[data-theme="light"] .value-card {
+  color: var(--color-ink);
+  background: linear-gradient(180deg, #fff, #f8f9fc);
+  border: 1px solid #e3e7ef;
+  box-shadow: 0 16px 36px rgb(28 37 58 / .075), inset 0 1px 0 #fff;
+}
+html[data-theme="light"] .form__head { border-color: #e4e7ef; }
+html[data-theme="light"] .field {
+  color: #1f273b;
+  background: #f4f6fa;
+  box-shadow: inset 0 0 0 1px #dfe4ee, 0 1px 2px rgb(26 35 55 / .04);
+}
+html[data-theme="light"] .field::placeholder { color: #7c859c; }
+html[data-theme="light"] .field:focus { background: #fff; }
+html[data-theme="light"] .field--select option { background: #fff; color: #1f273b; }
+html[data-theme="light"] .fchip {
+  color: #4f5970;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #dfe4ed;
+}
+html[data-theme="light"] .fchip span { background: #eef0f5; }
+html[data-theme="light"] .fchip[aria-pressed="true"] { color: #fff; background: #252d40; }
+html[data-theme="light"] .scroll-progress { box-shadow: 0 0 10px rgb(255 122 0 / .25); }
+html[data-theme="light"] .aurora__grid {
+  background-image:
+    linear-gradient(rgb(70 82 110 / .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(70 82 110 / .045) 1px, transparent 1px);
+}
+html[data-theme="light"] .story p { color: var(--color-muted); }
+html[data-theme="light"] .story .story__lead { color: var(--color-ink); }
+html[data-theme="light"] .mobile-panel .mobile-row { border-color: #e7eaf1; }
+
+@media (prefers-color-scheme: dark) {
+  /* الزيارة الأولى تبقى داكنة افتراضياً حسب متطلبات الموقع. */
 }

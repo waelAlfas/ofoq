@@ -87,7 +87,7 @@ const { service, others } = Astro.props;
   .service-detail {
     position: relative;
     isolation: isolate;
-    background: var(--color-bg, #0c0e16);
+    background: transparent;
     color: var(--color-ink);
   }
 
@@ -109,6 +109,9 @@ const { service, others } = Astro.props;
     background: radial-gradient(ellipse at center, rgb(255 122 0 / 0.1), transparent 72%);
     filter: blur(64px);
   }
+  :global(html[data-theme="light"] .service-detail__main)::before {
+    background: radial-gradient(ellipse at center, rgb(255 122 0 / 0.08), transparent 72%);
+  }
 
   .feat {
     display: flex;
@@ -125,6 +128,15 @@ const { service, others } = Astro.props;
       inset 0 0 0 1px rgb(255 255 255 / 0.06);
     transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo), background 0.35s;
   }
+  :global(html[data-theme="light"]) .feat {
+    color: #191e2e;
+    background: linear-gradient(180deg, #ffffff, #f8f9fc);
+    box-shadow:
+      0 12px 28px -16px rgb(28 37 58 / 0.1),
+      inset 0 1px 0 #ffffff,
+      inset 0 0 0 1px #e2e7f0;
+  }
+
   .feat__tick {
     display: grid;
     place-items: center;
@@ -137,6 +149,12 @@ const { service, others } = Astro.props;
     background: rgb(255 122 0 / 0.16);
     box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.28);
   }
+  :global(html[data-theme="light"]) .feat__tick {
+    color: var(--color-primary-dark, #e06300);
+    background: #fff2e6;
+    box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.24);
+  }
+
   @media (hover: hover) {
     .feat:hover {
       transform: translateY(-3px);
@@ -145,6 +163,13 @@ const { service, others } = Astro.props;
         0 24px 44px -22px rgb(0 0 0 / 0.88),
         0 14px 30px -22px rgb(255 122 0 / 0.24),
         inset 0 0 0 1px rgb(255 122 0 / 0.24);
+    }
+    :global(html[data-theme="light"]) .feat:hover {
+      background: linear-gradient(180deg, #ffffff, #fffaf5);
+      box-shadow:
+        0 16px 34px -16px rgb(28 37 58 / 0.14),
+        0 10px 22px -16px rgb(255 122 0 / 0.18),
+        inset 0 0 0 1px rgb(255 122 0 / 0.3);
     }
   }
 
@@ -158,5 +183,13 @@ const { service, others } = Astro.props;
       inset 0 1px 0 rgb(255 255 255 / 0.09),
       inset 0 0 0 1px rgb(255 122 0 / 0.18);
   }
+  :global(html[data-theme="light"]) .side {
+    background: linear-gradient(180deg, #ffffff, #f8f9fc);
+    box-shadow:
+      0 16px 36px -18px rgb(28 37 58 / 0.12),
+      inset 0 1px 0 #ffffff,
+      inset 0 0 0 1px #e2e7f0;
+  }
+
   @media (min-width: 1024px) { .side { position: sticky; top: 8rem; padding: 2rem; } }
 </style>

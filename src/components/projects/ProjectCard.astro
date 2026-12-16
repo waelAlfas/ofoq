@@ -44,6 +44,13 @@ const compact = variant === "compact";
       inset 0 0 0 1px rgb(255 255 255 / 0.06);
     transition: transform 0.7s var(--ease-out-expo), box-shadow 0.7s var(--ease-out-expo);
   }
+  :global(html[data-theme="light"]) .pc__cover {
+    background: #eef1f7;
+    box-shadow:
+      0 14px 32px -18px rgb(28 37 58 / 0.14),
+      inset 0 1px 0 #ffffff,
+      inset 0 0 0 1px #e2e7f0;
+  }
   @media (hover: hover) {
     .pc:not(.pc--compact):hover .pc__cover {
       transform: translateY(-6px);
@@ -51,6 +58,12 @@ const compact = variant === "compact";
         0 26px 48px -22px rgb(0 0 0 / 0.9),
         0 18px 36px -24px rgb(255 122 0 / 0.24),
         inset 0 0 0 1px rgb(255 122 0 / 0.22);
+    }
+    :global(html[data-theme="light"]) .pc:not(.pc--compact):hover .pc__cover {
+      box-shadow:
+        0 20px 38px -18px rgb(28 37 58 / 0.18),
+        0 12px 26px -18px rgb(255 122 0 / 0.2),
+        inset 0 0 0 1px rgb(255 122 0 / 0.32);
     }
   }
   .pc:not(.pc--compact):active .pc__cover { transform: scale(0.985); }
@@ -69,6 +82,11 @@ const compact = variant === "compact";
     box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.28);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
+  }
+  :global(html[data-theme="light"]) .pc__badge {
+    color: #c85500;
+    background: rgb(255 255 255 / 0.92);
+    box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.3), 0 4px 12px rgb(28 37 58 / 0.08);
   }
 
   /* زر دائري يدل على أن البطاقة رابط: يظهر عند التمرير، ودائماً على أجهزة اللمس */
@@ -93,24 +111,37 @@ const compact = variant === "compact";
   @media (hover: none) { .pc__go { opacity: 1; transform: none; } }
 
   .pc__body { padding: 1.25rem 0.25rem 0; }
-  .pc__cat { font-size: 0.875rem; font-weight: 700; color: var(--color-primary-light, #ff9d3b); }
+  .pc__cat { font-size: 0.875rem; font-weight: 700; color: var(--color-primary-dark, #e06300); }
+  :global(html[data-theme="dark"]) .pc__cat { color: var(--color-primary-light, #ff9d3b); }
+
   .pc__title { margin-top: 0.25rem; font-size: 1.25rem; font-weight: 700; color: var(--color-ink); transition: color 0.3s; }
-  .pc:hover .pc__title { color: var(--color-primary-light, #ff9d3b); }
+  .pc:hover .pc__title { color: var(--color-primary-dark, #e06300); }
+  :global(html[data-theme="dark"]) .pc:hover .pc__title { color: var(--color-primary-light, #ff9d3b); }
+
   .pc__sum { margin-top: 0.5rem; line-height: 1.85; color: var(--color-muted); }
   .pc__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
   .pc__tags li {
-    padding: 0.2rem 0.7rem;
+    padding: 0.25rem 0.75rem;
     border-radius: 9999px;
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--color-muted);
     background: rgb(22 26 40 / 0.9);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
-    transition: color 0.3s, box-shadow 0.3s;
+    transition: color 0.3s, background-color 0.3s, box-shadow 0.3s;
+  }
+  :global(html[data-theme="light"]) .pc__tags li {
+    color: #3d465c;
+    background: #eef1f7;
+    box-shadow: inset 0 0 0 1px #dce1ec;
   }
   .pc:hover .pc__tags li {
     color: var(--color-ink);
-    box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.22);
+    box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.26);
+  }
+  :global(html[data-theme="light"]) .pc:hover .pc__tags li {
+    color: #191e2e;
+    background: #fff4ea;
   }
 
   /* ---------- مميزة ---------- */
@@ -132,6 +163,13 @@ const compact = variant === "compact";
       0 18px 38px -22px rgb(0 0 0 / 0.75),
       inset 0 1px 0 rgb(255 255 255 / 0.07),
       inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  }
+  :global(html[data-theme="light"]) .pc--compact {
+    background: linear-gradient(180deg, #ffffff, #f8f9fc);
+    box-shadow:
+      0 14px 32px -18px rgb(28 37 58 / 0.12),
+      inset 0 1px 0 #ffffff,
+      inset 0 0 0 1px #e3e7ef;
   }
   .pc--compact .pc__cover { aspect-ratio: 16 / 9; border-radius: 1.1rem; box-shadow: none; }
   .pc--compact .pc__body { display: flex; flex-direction: column; justify-content: center; padding: 0.25rem 0.5rem 0.5rem; }

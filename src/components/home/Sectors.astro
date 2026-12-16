@@ -46,8 +46,16 @@ import { sectors } from "../../data/content.js";
 <style>
   .sec-wrap {
     --sec-fill: #111420;
+    --sec-end: #0d1019;
+    --sec-rule: rgb(255 255 255 / 0.12);
     position: relative;
     margin-top: -1px;
+  }
+
+  :global(html[data-theme="light"]) .sec-wrap {
+    --sec-fill: #eef2f8;
+    --sec-end: #e6ebf4;
+    --sec-rule: rgb(25 30 46 / 0.14);
   }
 
   /* ---------- الانحدار العلوي للأسفل باتجاه اليسرى ---------- */
@@ -66,6 +74,7 @@ import { sectors } from "../../data/content.js";
   }
   .sec-wrap__slope path {
     fill: var(--sec-fill);
+    transition: fill 0.35s ease;
   }
 
   /* ---------- جسم القسم بلون يطابق بداية الانحدار بدون تداخل ---------- */
@@ -73,7 +82,8 @@ import { sectors } from "../../data/content.js";
     position: relative;
     z-index: 1;
     padding-block: 1.5rem 3.5rem;
-    background: linear-gradient(180deg, var(--sec-fill) 0%, #0d1019 65%, transparent 100%);
+    background: linear-gradient(180deg, var(--sec-fill) 0%, var(--sec-end) 65%, transparent 100%);
+    transition: background 0.35s ease;
   }
   @media (min-width: 768px) {
     .sec-wrap__body { padding-block: 2rem 4.75rem; }
@@ -115,7 +125,7 @@ import { sectors } from "../../data/content.js";
   .sec-wrap__rules i {
     display: block;
     border-radius: 2px;
-    background: rgb(255 255 255 / 0.12);
+    background: var(--sec-rule);
   }
   .sec-wrap__rules i:first-child { height: 2px; }
   .sec-wrap__rules i:last-child { height: 1px; }

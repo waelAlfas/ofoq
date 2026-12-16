@@ -39,7 +39,15 @@ const accent = project.accent ?? "#ff7a00";
       radial-gradient(70% 90% at 85% 10%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%),
       radial-gradient(60% 80% at 10% 100%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
       #111524;
+    transition: background 0.35s ease;
   }
+  :global(html[data-theme="light"]) .pcover {
+    background:
+      radial-gradient(70% 90% at 85% 10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+      radial-gradient(60% 80% at 10% 100%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+      linear-gradient(135deg, #f3f6fc 0%, #e9eef7 100%);
+  }
+
   .pcover__glow {
     position: absolute;
     width: 55%;
@@ -48,6 +56,10 @@ const accent = project.accent ?? "#ff7a00";
     background: color-mix(in srgb, var(--accent) 32%, transparent);
     filter: blur(60px);
   }
+  :global(html[data-theme="light"]) .pcover__glow {
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+
   .pcover__win {
     position: relative;
     width: 62%;
@@ -58,9 +70,18 @@ const accent = project.accent ?? "#ff7a00";
       0 30px 50px -26px rgb(0 0 0 / 0.85),
       inset 0 1px 0 rgb(255 255 255 / 0.1),
       0 0 0 1px rgb(255 255 255 / 0.08);
-    transition: transform 0.9s var(--ease-out-expo);
+    transition: transform 0.9s var(--ease-out-expo), background 0.35s ease, box-shadow 0.35s ease;
   }
+  :global(html[data-theme="light"]) .pcover__win {
+    background: #ffffff;
+    box-shadow:
+      0 22px 40px -22px rgb(28 37 58 / 0.16),
+      inset 0 1px 0 #ffffff,
+      0 0 0 1px #dfe5f0;
+  }
+
   :global(.group:hover) .pcover__win { transform: translateY(-8px) scale(1.04); }
+
   .pcover__bar {
     display: flex;
     gap: 4px;
@@ -68,10 +89,19 @@ const accent = project.accent ?? "#ff7a00";
     background: #121625;
     border-bottom: 1px solid rgb(255 255 255 / 0.06);
   }
+  :global(html[data-theme="light"]) .pcover__bar {
+    background: #f4f6fb;
+    border-bottom: 1px solid #e6ebf4;
+  }
+
   .pcover__bar i { width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / 0.18); }
+  :global(html[data-theme="light"]) .pcover__bar i { background: rgb(25 30 46 / 0.16); }
   .pcover__bar i:first-child { background: var(--accent); box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 60%, transparent); }
+
   .pcover__body { display: grid; gap: 7px; padding: 10px; }
   .pcover__body b { display: block; border-radius: 5px; background: rgb(255 255 255 / 0.08); }
+  :global(html[data-theme="light"]) .pcover__body b { background: rgb(25 30 46 / 0.08); }
+
   .pcover__hero {
     height: 34px;
     background: linear-gradient(
@@ -81,8 +111,18 @@ const accent = project.accent ?? "#ff7a00";
     ) !important;
     border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   }
+  :global(html[data-theme="light"]) .pcover__hero {
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--accent) 18%, #fff6ee),
+      color-mix(in srgb, var(--accent) 36%, #ffe6d1)
+    ) !important;
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+
   .pcover__line { height: 7px; width: 88%; }
   .pcover__line--s { width: 55%; }
   .pcover__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .pcover__cols b { height: 26px; background: rgb(255 255 255 / 0.06); }
+  :global(html[data-theme="light"]) .pcover__cols b { background: rgb(25 30 46 / 0.06); }
 </style>
