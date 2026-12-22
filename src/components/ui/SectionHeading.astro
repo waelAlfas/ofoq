@@ -1,0 +1,22 @@
+---
+const { title, subtitle } = Astro.props;
+---
+
+<header class="sh reveal">
+  <span class="sh__rules sh__rules--a" aria-hidden="true"><i></i><i></i></span>
+  <h2>{title}</h2>
+  <span class="sh__rules sh__rules--b" aria-hidden="true"><i></i><i></i></span>
+</header>
+{subtitle && <p class="sh__sub">{subtitle}</p>}
+
+<style>
+  .sh { display: flex; align-items: center; gap: clamp(0.9rem, 2.5vw, 1.75rem); margin-bottom: 0.85rem; }
+  .sh h2 { flex-shrink: 0; font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem); font-weight: 700; color: var(--color-ink); }
+  .sh__rules { flex: 1; display: flex; flex-direction: column; gap: 5px; transition: transform 1.3s var(--ease-out-expo) 0.15s; }
+  .sh__rules i { height: 1px; background: rgb(255 255 255 / 0.12); }
+  .sh__rules i:first-child { height: 2px; }
+  .sh__rules--a { transform-origin: left; }
+  .sh__rules--b { transform-origin: right; }
+  :global(.js) .sh:not(.is-visible) .sh__rules { transform: scaleX(0); }
+  .sh__sub { text-align: center; color: var(--color-muted); }
+</style>

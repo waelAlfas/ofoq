@@ -1,5 +1,6 @@
 ---
 import Navbar from "./Navbar.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 import { site } from "../../config/site";
 ---
 
@@ -28,6 +29,8 @@ import { site } from "../../config/site";
     </a>
 
     <span class="header-divider" aria-hidden="true"></span>
+
+    <ThemeToggle />
 
     <Navbar />
 

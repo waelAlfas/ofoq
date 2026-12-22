@@ -1,5 +1,5 @@
 ---
-// غلاف المشروع: صورة حقيقية إن وُجدت، وإلا نافذة تجريدية بلون المشروع
+// غلاف المشروع: صورة حقيقية إن وُجدت، وإلا نافذة تجريدية مسطحة بلون المشروع
 const { project, class: className = "" } = Astro.props;
 const accent = project.accent ?? "#ff7a00";
 ---
@@ -9,12 +9,11 @@ const accent = project.accent ?? "#ff7a00";
     <img
       src={project.cover}
       alt={project.title}
-      class:list={["h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105", className]}
+      class:list={["h-full w-full object-cover", className]}
       loading="lazy"
     />
   ) : (
     <div class:list={["pcover", className]} style={`--accent:${accent}`} aria-hidden="true">
-      <span class="pcover__glow"></span>
       <div class="pcover__win">
         <div class="pcover__bar"><i></i><i></i><i></i></div>
         <div class="pcover__body">
@@ -35,54 +34,63 @@ const accent = project.accent ?? "#ff7a00";
     place-items: center;
     width: 100%;
     height: 100%;
-    background:
-      radial-gradient(70% 90% at 85% 10%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%),
-      radial-gradient(60% 80% at 10% 100%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
-      #111524;
-  }
-  .pcover__glow {
-    position: absolute;
-    width: 55%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--accent) 32%, transparent);
-    filter: blur(60px);
+    background-color: var(--color-surface-2, #171c2e);
+    background-image: none;
   }
   .pcover__win {
     position: relative;
     width: 62%;
     border-radius: 14px;
     overflow: hidden;
-    background: #171c2e;
-    box-shadow:
-      0 30px 50px -26px rgb(0 0 0 / 0.85),
-      inset 0 1px 0 rgb(255 255 255 / 0.1),
-      0 0 0 1px rgb(255 255 255 / 0.08);
-    transition: transform 0.9s var(--ease-out-expo);
+    background-color: var(--color-surface, #131622);
+    border: 1px solid var(--color-line, #262b40);
+    box-shadow: none;
   }
-  :global(.group:hover) .pcover__win { transform: translateY(-8px) scale(1.04); }
   .pcover__bar {
     display: flex;
     gap: 4px;
     padding: 8px 10px;
-    background: #121625;
-    border-bottom: 1px solid rgb(255 255 255 / 0.06);
+    background-color: var(--color-surface-2, #171c2e);
+    border-bottom: 1px solid var(--color-line, rgb(255 255 255 / 0.08));
   }
-  .pcover__bar i { width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / 0.18); }
-  .pcover__bar i:first-child { background: var(--accent); box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 60%, transparent); }
+  .pcover__bar i { width: 6px; height: 6px; border-radius: 50%; background-color: rgb(255 255 255 / 0.22); }
+  .pcover__bar i:first-child { background-color: var(--accent); box-shadow: none; }
   .pcover__body { display: grid; gap: 7px; padding: 10px; }
-  .pcover__body b { display: block; border-radius: 5px; background: rgb(255 255 255 / 0.08); }
+  .pcover__body b { display: block; border-radius: 5px; background-color: rgb(255 255 255 / 0.08); }
   .pcover__hero {
     height: 34px;
-    background: linear-gradient(
-      100deg,
-      color-mix(in srgb, var(--accent) 28%, #1a2036),
-      color-mix(in srgb, var(--accent) 58%, #222944)
-    ) !important;
-    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    background-color: color-mix(in srgb, var(--accent) 26%, var(--color-surface-2, #171c2e)) !important;
+    background-image: none !important;
+    border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
   }
   .pcover__line { height: 7px; width: 88%; }
   .pcover__line--s { width: 55%; }
   .pcover__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .pcover__cols b { height: 26px; background: rgb(255 255 255 / 0.06); }
+  .pcover__cols b { height: 26px; background-color: rgb(255 255 255 / 0.06); }
+
+  /* ---------- الوضع النهاري ---------- */
+  :root[data-theme="light"] .pcover {
+    background-color: #f4f5fa;
+  }
+  :root[data-theme="light"] .pcover__win {
+    background-color: #ffffff;
+    border-color: rgb(20 24 40 / 0.12);
+  }
+  :root[data-theme="light"] .pcover__bar {
+    background-color: #eef0f6;
+    border-bottom-color: rgb(20 24 40 / 0.1);
+  }
+  :root[data-theme="light"] .pcover__bar i {
+    background-color: rgb(20 24 40 / 0.2);
+  }
+  :root[data-theme="light"] .pcover__body b {
+    background-color: rgb(20 24 40 / 0.08);
+  }
+  :root[data-theme="light"] .pcover__hero {
+    background-color: color-mix(in srgb, var(--accent) 18%, #ffffff) !important;
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  :root[data-theme="light"] .pcover__cols b {
+    background-color: rgb(20 24 40 / 0.06);
+  }
 </style>

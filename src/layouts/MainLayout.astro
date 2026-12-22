@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import "../styles/theme.css";
 import "@fontsource/ibm-plex-sans-arabic/400.css";
 import "@fontsource/ibm-plex-sans-arabic/500.css";
 import "@fontsource/ibm-plex-sans-arabic/700.css";
@@ -34,6 +35,7 @@ const { title, description, image } = Astro.props;
     <!-- يفعّل أنماط الحركة فقط عند توفر JavaScript، فلا يختفي المحتوى إن تعطّل -->
     <script is:inline>
       document.documentElement.classList.add("js");
+      try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark"; } catch {}
     </script>
   </head>
 

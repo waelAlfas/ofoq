@@ -1,36 +1,208 @@
 ---
 import Section from "../ui/Section.astro";
-import SectionTitle from "../ui/SectionTitle.astro";
 import Button from "../ui/Button.astro";
-import ProjectCard from "../projects/ProjectCard.astro";
+import ProjectCover from "../projects/ProjectCover.astro";
 
-const { projects } = Astro.props;
-const [lead, ...rest] = projects;
+const fallbackProjects = [
+  { slug: "delivery-platform", title: "منصة طلبات وتوصيل", summary: "متجر وتطبيق لطلب الوجبات مع تتبع الطلب ولوحة إدارة للمطعم.", accent: "#ff7a00" },
+  { slug: "clinic-booking", title: "نظام حجوزات عيادة", summary: "حجز مواعيد عبر الإنترنت وتذكير للمراجعين وإدارة لجداول الأطباء.", accent: "#0f766e" },
+  { slug: "training-lms", title: "منصة دورات تدريبية", summary: "منصة لعرض الدورات والتسجيل ومتابعة تقدم الطلاب وإصدار الشهادات.", accent: "#4338ca" },
+  { slug: "real-estate-portal", title: "بوابة عقارية تفاعلية", summary: "تصفح العقارات بالخريطة مع فلاتر متقدمة ونظام تواصل مباشر.", accent: "#0284c7" },
+  { slug: "inventory-erp", title: "نظام إدارة مخزون ومبيعات", summary: "متابعة الفروع والفواتير والتنبيه التلقائي لنفاد الأصناف.", accent: "#d97706" },
+  { slug: "logistics-tracker", title: "منصة تتبع شحنات", summary: "لوحة تشغيل لحالات الشحن والتسليم مع إشعارات فورية للعملاء.", accent: "#2563eb" },
+  { slug: "accounting-suite", title: "تطبيق محاسبة مبسّط", summary: "إدارة المصروفات والإيرادات والتقارير الشهرية للشركات الناشئة.", accent: "#059669" },
+  { slug: "events-tickets", title: "نظام حجز فعاليات وتذاكر", summary: "بيع التذاكر إلكترونياً وإصدار رموز دخول سريعة يوم الحدث.", accent: "#9333ea" },
+  { slug: "home-services", title: "تطبيق خدمات منزلية", summary: "طلب فنيين وجدولة الزيارات ومتابعة التقييمات من تطبيق واحد.", accent: "#e11d48" },
+  { slug: "hr-portal", title: "بوابة موارد بشرية", summary: "طلبات الإجازات والحضور وكشوف الرواتب في لوحة واحدة للموظفين.", accent: "#0891b2" },
+];
+
+const { projects = [] } = Astro.props;
+
+// نُكمل القائمة من النماذج التجريبية حتى نصل إلى 10 بطاقات
+const merged = [...projects];
+const seenSlugs = new Set(merged.map((p) => p?.slug).filter(Boolean));
+for (const fp of fallbackProjects) {
+  if (merged.length >= 10) break;
+  if (!seenSlugs.has(fp.slug)) {
+    merged.push(fp);
+    seenSlugs.add(fp.slug);
+  }
+}
+const items = merged.slice(0, 10);
 ---
 
 <Section class="pv-section">
-  <div class="flex flex-wrap items-end justify-between gap-6">
-    <SectionTitle title="أعمالنا" subtitle="أمثلة لمشاريع رقمية في مجالات مختلفة." />
-    <Button href="/projects" variant="outline" arrow>كل المشاريع</Button>
-  </div>
+  <div class="pv__wrap">
+    <header class="pv__head reveal">
+      <span class="pv__rules pv__rules--a" aria-hidden="true"><i></i><i></i></span>
+      <h2 id="pv-title">أعمالنا</h2>
+      <span class="pv__rules pv__rules--b" aria-hidden="true"><i></i><i></i></span>
+    </header>
+    <p class="pv__sub reveal">أمثلة لمشاريع رقمية في مجالات مختلفة.</p>
 
-  <div class="pv mt-10 sm:mt-14" data-stagger>
-    {
-      lead && (
-        <div class="pv__lead">
-          <ProjectCard project={lead} variant="feature" />
+    <div class="pv__inner">
+      <div class="mt-6 flex justify-end">
+        <Button href="/projects" variant="outline" arrow>كل المشاريع</Button>
+      </div>
+
+      <div class="pv-viewport mt-8" data-pv-viewport tabindex="0" role="region" aria-label="قائمة الأعمال القابلة للسحب">
+        <div class="pv-track" data-pv-track>
+          {
+            items.map((p) => (
+              <a href={`/projects/${p.slug}`} class="pv-card group" draggable="false">
+                <div class="pv-card__media">
+                  <ProjectCover project={p} />
+                </div>
+                <div class="pv-card__body">
+                  <h3 class="pv-card__title">{p.title}</h3>
+                  <p class="pv-card__sum">{p.summary}</p>
+                </div>
+              </a>
+            ))
+          }
         </div>
-      )
-    }
-    {
-      rest.length > 0 && (
-        <div class="pv__rest">
-          {rest.map((p) => <ProjectCard project={p} variant="compact" />)}
-        </div>
-      )
-    }
+      </div>
+    </div>
   </div>
 </Section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-pv-viewport]").forEach((viewport) => {
+    const track = viewport.querySelector<HTMLElement>("[data-pv-track]");
+    if (!track) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // نكرّر الصف مرة واحدة فيكتمل اللف بلا فراغ: بعد البطاقة الأخيرة تظهر الأولى
+    const originals = [...track.children] as HTMLElement[];
+    originals.forEach((el) => {
+      const c = el.cloneNode(true) as HTMLElement;
+      c.setAttribute("aria-hidden", "true");
+      c.setAttribute("tabindex", "-1");
+      track.appendChild(c);
+    });
+
+    let setW = 0; // عرض مجموعة كاملة من البطاقات
+    let x = 0; // الإزاحة الحالية
+    let v = 0; // السرعة px/ms (موجبة = المحتوى يتحرك لليمين)
+    let raf = 0;
+    let lastFrame = 0;
+    let pid: number | null = null;
+    let startX = 0;
+    let startPos = 0;
+    let lastX = 0;
+    let lastT = 0;
+    let moved = false;
+    let blockClick = false;
+
+    // نُبقي x دائماً داخل [-setW, 0)
+    const wrap = (val: number) => (setW ? (((val % setW) - setW) % setW) : val);
+    const render = () => {
+      x = wrap(x);
+      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+    };
+    const measure = () => {
+      // الاتجاه RTL: النسخ تظهر يسار الأصل، والفرق بين موضعيهما هو عرض المجموعة
+      setW = originals[0].offsetLeft - (track.children[originals.length] as HTMLElement).offsetLeft;
+      render();
+    };
+
+    measure();
+    x = viewport.clientWidth - track.scrollWidth; // البداية: أول بطاقة عند الطرف الأيمن
+    render();
+
+    const frame = (t: number) => {
+      if (pid !== null) { raf = 0; return; }
+      const dt = Math.min(t - lastFrame, 32);
+      lastFrame = t;
+      x += v * dt;
+      v *= Math.exp(-dt / 320); // احتكاك ناعم
+      render();
+      if (Math.abs(v) < 0.005) { raf = 0; return; }
+      raf = requestAnimationFrame(frame);
+    };
+    const run = () => {
+      if (raf) return;
+      lastFrame = performance.now();
+      raf = requestAnimationFrame(frame);
+    };
+
+    viewport.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      pid = e.pointerId;
+      startX = lastX = e.clientX;
+      startPos = x;
+      lastT = e.timeStamp;
+      v = 0;
+      moved = false;
+    });
+
+    viewport.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== pid) return;
+      const dx = e.clientX - startX;
+      if (!moved) {
+        if (Math.abs(dx) < 5) return;
+        // نلتقط المؤشر عند بدء السحب فقط حتى تبقى النقرة العادية تفتح الرابط
+        moved = true;
+        viewport.setPointerCapture(e.pointerId);
+        viewport.classList.add("is-dragging");
+      }
+      x = startPos + dx;
+      render();
+      const dt = Math.max(e.timeStamp - lastT, 1);
+      v = v * 0.6 + ((e.clientX - lastX) / dt) * 0.4;
+      lastX = e.clientX;
+      lastT = e.timeStamp;
+    });
+
+    const end = (e: PointerEvent) => {
+      if (e.pointerId !== pid) return;
+      pid = null;
+      viewport.classList.remove("is-dragging");
+      if (viewport.hasPointerCapture(e.pointerId)) viewport.releasePointerCapture(e.pointerId);
+      if (!moved) return;
+      blockClick = true;
+      setTimeout(() => (blockClick = false), 60);
+      if (reduce || e.timeStamp - lastT > 80) v = 0; // توقف قبل الإفلات: بلا اندفاع
+      run();
+    };
+    viewport.addEventListener("pointerup", end);
+    viewport.addEventListener("pointercancel", end);
+
+    viewport.addEventListener(
+      "click",
+      (e) => {
+        if (!blockClick) return;
+        e.preventDefault();
+        e.stopPropagation();
+      },
+      true,
+    );
+
+    // لوحة اللمس الأفقية
+    viewport.addEventListener(
+      "wheel",
+      (e) => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        x -= e.deltaX;
+        render();
+      },
+      { passive: false },
+    );
+
+    // الأسهم: اليسار = البطاقة التالية
+    viewport.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      v = e.key === "ArrowLeft" ? -1.1 : 1.1;
+      if (reduce) { x += v * 300; v = 0; render(); return; }
+      run();
+    });
+
+    new ResizeObserver(measure).observe(viewport);
+  });
+</script>
 
 <style>
   :global(.pv-section) {
@@ -51,28 +223,153 @@ const [lead, ...rest] = projects;
     filter: blur(60px);
   }
 
-  .pv {
-    display: grid;
-    gap: 1.75rem;
+  /* تمديد الرأس والخطين ليتطابقا مع عرض القسمين السابقين */
+  .pv__wrap {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
   }
-  .pv__lead,
-  .pv__rest {
-    display: grid;
-    gap: 1rem;
-  }
-  .pv__lead > :global(*) {
-    height: 100%;
+  .pv__inner {
+    max-width: min(80rem, 92vw);
+    margin-inline: auto;
   }
 
-  @media (min-width: 1024px) {
-    .pv {
-      grid-template-columns: 7fr 5fr;
-      gap: 2rem;
-      align-items: stretch;
+  .pv__head {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 2.5vw, 1.75rem);
+    margin: 0 clamp(1rem, 4vw, 3rem) 0.85rem;
+  }
+  .pv__head h2 {
+    flex-shrink: 0;
+    font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+  .pv__rules {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: transform 1.3s var(--ease-out-expo) 0.15s;
+  }
+  .pv__rules i { display: block; border-radius: 2px; }
+  .pv__rules i:first-child { height: 2px; }
+  .pv__rules i:last-child { height: 1px; }
+  .pv__rules--a { transform-origin: left; }
+  .pv__rules--b { transform-origin: right; }
+  .pv__rules--a i:first-child { background: linear-gradient(90deg, transparent 5%, rgb(255 255 255 / 0.28) 78%, rgb(255 122 0 / 0.35)); }
+  .pv__rules--a i:last-child  { background: linear-gradient(90deg, transparent 15%, rgb(255 255 255 / 0.18)); }
+  .pv__rules--b i:first-child { background: linear-gradient(270deg, transparent 5%, rgb(255 255 255 / 0.28) 78%, rgb(255 122 0 / 0.35)); }
+  .pv__rules--b i:last-child  { background: linear-gradient(270deg, transparent 15%, rgb(255 255 255 / 0.18)); }
+  :root[data-theme="light"] .pv__rules--a i:first-child { background: linear-gradient(90deg, transparent 5%, rgb(20 24 40 / 0.22) 78%, rgb(255 122 0 / 0.32)); }
+  :root[data-theme="light"] .pv__rules--a i:last-child  { background: linear-gradient(90deg, transparent 15%, rgb(20 24 40 / 0.14)); }
+  :root[data-theme="light"] .pv__rules--b i:first-child { background: linear-gradient(270deg, transparent 5%, rgb(20 24 40 / 0.22) 78%, rgb(255 122 0 / 0.32)); }
+  :root[data-theme="light"] .pv__rules--b i:last-child  { background: linear-gradient(270deg, transparent 15%, rgb(20 24 40 / 0.14)); }
+  .js .pv__head:not(.is-visible) .pv__rules { transform: scaleX(0); }
+
+  .pv__sub {
+    text-align: center;
+    color: var(--color-muted);
+    font-size: 0.98rem;
+  }
+
+  /* منطقة السحب: ltr حتى تكون الإزاحة فيزيائية بلا التباس مع RTL */
+  .pv-viewport {
+    direction: ltr;
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    padding-block: 0.25rem 0.5rem;
+    border-radius: 2rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  }
+  .pv-viewport.is-dragging { cursor: grabbing; }
+  .pv-viewport:focus-visible {
+    outline: 2px solid var(--color-primary-light);
+    outline-offset: 4px;
+  }
+
+  .pv-track {
+    direction: rtl; /* البطاقة الأولى عند اليمين */
+    display: flex;
+    gap: 1.25rem;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .pv-card {
+    flex: 0 0 min(18.5rem, 76vw);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 2.25rem;
+    color: var(--color-ink);
+    background: var(--color-surface, #131622);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    box-shadow:
+      0 20px 44px -24px rgb(0 0 0 / 0.72),
+      inset 0 1px 0 rgb(255 255 255 / 0.06);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  @media (min-width: 640px) { .pv-card { flex: 0 0 19.5rem; } }
+  @media (min-width: 1024px) { .pv-card { flex: 0 0 21rem; } }
+  @media (hover: hover) {
+    .pv-card:hover {
+      border-color: rgb(255 122 0 / 0.35);
+      box-shadow:
+        0 24px 48px -24px rgb(0 0 0 / 0.82),
+        0 0 0 1px rgb(255 122 0 / 0.22);
     }
-    .pv__rest {
-      grid-auto-rows: 1fr;
-      gap: 1.25rem;
-    }
+  }
+
+  .pv-card__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    margin: 0.65rem 0.65rem 0;
+    background: var(--color-surface-2, #1a1e2e);
+  }
+
+  .pv-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.15rem 1.35rem 1.45rem;
+  }
+  .pv-card__title {
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--color-ink);
+    transition: color 0.25s;
+  }
+  .pv-card:hover .pv-card__title { color: var(--color-primary-light, #ff9d3b); }
+
+  .pv-card__sum {
+    font-size: 0.94rem;
+    line-height: 1.8;
+    color: var(--color-muted);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  :root[data-theme="light"] .pv-card {
+    background: #fff;
+    border-color: rgb(20 24 40 / 0.08);
+    box-shadow: 0 18px 40px -26px rgb(20 24 40 / 0.32);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pv__rules { transition: none !important; transform: none !important; }
   }
 </style>

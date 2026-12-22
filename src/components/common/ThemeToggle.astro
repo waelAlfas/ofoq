@@ -1,0 +1,32 @@
+<button id="theme-btn" type="button" class="theme-btn" aria-label="الوضع النهاري" aria-pressed="false">
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+</button>
+
+<style is:global>
+  .theme-btn { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; margin-inline-start: auto; border-radius: 0.75rem; color: var(--bar-ink); box-shadow: inset 0 0 0 1px rgb(128 135 160 / 0.3); cursor: pointer; }
+  .theme-btn svg { width: 20px; height: 20px; }
+  .theme-btn .moon, :root[data-theme="light"] .theme-btn .sun { display: none; }
+  :root[data-theme="light"] .theme-btn .moon { display: block; }
+  .header-bar > nav { margin-inline-start: 0 !important; }
+  @media (min-width: 1024px) {
+    .theme-btn { order: 1; }
+    .header-cta { order: 2; margin-inline-start: 0 !important; }
+  }
+</style>
+
+<script>
+  const btn = document.getElementById("theme-btn");
+  const root = document.documentElement;
+  const sync = () => {
+    const light = root.dataset.theme === "light";
+    btn?.setAttribute("aria-pressed", String(light));
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#f6f7fb" : "#0c0e16");
+  };
+  btn?.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+    sync();
+  });
+  sync();
+</script>

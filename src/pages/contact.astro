@@ -36,7 +36,7 @@ const info = [
             rel="noopener"
             class="wa-card group"
           >
-            <span class="wa-card__icon"><Icon name="chat" class="h-7 w-7" /></span>
+            <span class="wa-card__icon"><Icon name="chat" class="h-6 w-6" /></span>
             <span class="wa-card__text">
               <span class="wa-card__title">أسرع طريقة للتواصل</span>
               <span class="wa-card__sub">تحدث معنا مباشرة على واتساب</span>
@@ -63,42 +63,55 @@ const info = [
           </ul>
         </div>
 
-        <form id="contact-form" class="form glass lg:col-span-3" novalidate>
+        <form id="contact-form" class="form lg:col-span-3" novalidate>
           <div class="form__head">
             <h2>أرسل لنا تفاصيل مشروعك</h2>
             <p><Icon name="clock" class="h-4 w-4" /> نرد خلال يوم عمل</p>
           </div>
 
           <div class="grid gap-5 sm:grid-cols-2">
-            <div>
+            <div class="f">
               <label for="name" class="label">الاسم</label>
-              <input id="name" name="name" type="text" required autocomplete="name" class="field" placeholder="اسمك الكامل" />
+              <div class="f__box">
+                <input id="name" name="name" type="text" required autocomplete="name" class="field" placeholder="اسمك الكامل" />
+                <span class="f__line" aria-hidden="true"></span>
+              </div>
             </div>
-            <div>
+            <div class="f">
               <label for="contact" class="label">البريد أو رقم الهاتف</label>
-              <input id="contact" name="contact" type="text" required autocomplete="email" class="field" placeholder="للرد عليك" />
+              <div class="f__box">
+                <input id="contact" name="contact" type="text" required autocomplete="email" class="field" placeholder="للرد عليك" />
+                <span class="f__line" aria-hidden="true"></span>
+              </div>
             </div>
           </div>
 
-          <div>
+          <div class="f">
             <label for="service" class="label">الخدمة المطلوبة</label>
-            <select id="service" name="service" class="field field--select">
-              <option value="">اختر الخدمة</option>
-              {services.map((s) => <option value={s.slug}>{s.title}</option>)}
-              <option value="other">أخرى</option>
-            </select>
+            <div class="f__box">
+              <select id="service" name="service" class="field field--select">
+                <option value="">اختر الخدمة</option>
+                {services.map((s) => <option value={s.slug}>{s.title}</option>)}
+                <option value="other">أخرى</option>
+              </select>
+              <Icon name="chevron" class="f__chev h-5 w-5" />
+              <span class="f__line" aria-hidden="true"></span>
+            </div>
           </div>
 
-          <div>
+          <div class="f">
             <label for="message" class="label">تفاصيل المشروع</label>
-            <textarea id="message" name="message" rows="6" required class="field" placeholder="ما الذي تريد بناءه؟ وما الهدف منه؟"></textarea>
+            <div class="f__box">
+              <textarea id="message" name="message" rows="6" required class="field" placeholder="ما الذي تريد بناءه؟ وما الهدف منه؟"></textarea>
+              <span class="f__line" aria-hidden="true"></span>
+            </div>
           </div>
 
-          <p id="form-status" class="min-h-6 text-sm" role="status" aria-live="polite"></p>
+          <p id="form-status" class="status" role="status" aria-live="polite"></p>
 
           <div class="btn-row">
             <Button type="submit" size="lg" arrow>أرسل الطلب</Button>
-            <Button type="button" id="wa-send" variant="whatsapp" size="lg">أرسل عبر واتساب</Button>
+            <Button type="button" id="wa-send" variant="outline" size="lg">أرسل عبر واتساب</Button>
           </div>
         </form>
       </div>
@@ -131,31 +144,65 @@ const info = [
     height: 26rem;
     transform: translateX(-50%);
     pointer-events: none;
-    background: radial-gradient(ellipse at center, rgb(255 122 0 / 0.1), transparent 72%);
+    background: radial-gradient(ellipse at center, var(--page-glow, rgb(255 122 0 / 0.1)), transparent 72%);
     filter: blur(64px);
   }
 
-  /* ---------- بطاقة واتساب ---------- */
+  /* ============================================================
+     هذا القسم بلا ظلال: الفصل بين الأسطح بإطارات رفيعة وتدرجات لون فقط
+     ============================================================ */
+
+  /* ---------- بطاقة واتساب (محايدة، تأكيد برتقالي بدل الأخضر) ---------- */
   .wa-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 1.25rem;
+    padding: 1.2rem;
     border-radius: 1.5rem;
-    color: #fff;
-    background: linear-gradient(135deg, #2ee27a, #1fb855);
-    box-shadow:
-      0 24px 44px -22px rgb(31 184 85 / 0.65),
-      inset 0 1px 0 rgb(255 255 255 / 0.35);
-    transition: transform 0.5s var(--ease-out-expo);
+    color: var(--color-ink);
+    background: linear-gradient(180deg, var(--card-a, rgb(22 26 40 / 0.94)), var(--card-b, rgb(16 19 30 / 0.96)));
+    border: 1px solid var(--ring-2, rgb(255 255 255 / 0.1));
+    transition: border-color 0.4s, transform 0.5s var(--ease-out-expo);
   }
-  @media (hover: hover) { .wa-card:hover { transform: translateY(-4px); } }
-  .wa-card:active { transform: scale(0.98); }
-  .wa-card__icon { display: grid; place-items: center; flex-shrink: 0; width: 3.5rem; height: 3.5rem; border-radius: 1rem; background: rgb(255 255 255 / 0.2); }
+  /* تمرير لوني ناعم يعبر البطاقة عند التمرير بدل أي توهج */
+  .wa-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, var(--accent-bg, rgb(255 122 0 / 0.16)), transparent 85%);
+    transform: translateX(-101%);
+    transition: transform 0.8s var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .wa-card:hover { transform: translateY(-3px); border-color: rgb(255 122 0 / 0.5); }
+    .wa-card:hover::before { transform: none; }
+  }
+  .wa-card:active { transform: scale(0.985); }
+  .wa-card:focus-visible { outline: 2px solid var(--accent, #ff9d3b); outline-offset: 3px; }
+
+  .wa-card__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 1rem;
+    color: var(--accent, #ff9d3b);
+    background: var(--accent-bg, rgb(255 122 0 / 0.16));
+    border: 1px solid var(--accent-ring, rgb(255 122 0 / 0.28));
+    transition: background-color 0.4s, color 0.4s, transform 0.6s var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .wa-card:hover .wa-card__icon { color: #fff; background: var(--color-primary, #ff7a00); border-color: transparent; transform: rotate(-6deg); }
+  }
   .wa-card__text { flex: 1; min-width: 0; }
-  .wa-card__title { display: block; font-size: 1.1rem; font-weight: 700; }
-  .wa-card__sub { display: block; color: rgb(255 255 255 / 0.9); }
-  .wa-card :global(.wa-card__arrow) { flex-shrink: 0; transition: transform 0.5s var(--ease-out-expo); }
+  .wa-card__title { display: block; font-size: 1.05rem; font-weight: 700; }
+  .wa-card__sub { display: block; font-size: 0.9rem; color: var(--color-muted); }
+  .wa-card :global(.wa-card__arrow) { flex-shrink: 0; color: var(--accent, #ff9d3b); transition: transform 0.5s var(--ease-out-expo); }
   @media (hover: hover) { .wa-card:hover :global(.wa-card__arrow) { transform: translateX(-6px); } }
 
   /* ---------- معلومات التواصل ---------- */
@@ -166,24 +213,28 @@ const info = [
     gap: 1rem;
     padding: 0.95rem 1.05rem;
     border-radius: 1.25rem;
-    background: linear-gradient(180deg, rgb(22 26 40 / 0.92), rgb(16 19 30 / 0.96));
-    box-shadow:
-      0 16px 34px -22px rgb(0 0 0 / 0.75),
-      inset 0 1px 0 rgb(255 255 255 / 0.07),
-      inset 0 0 0 1px rgb(255 255 255 / 0.06);
-    transition: border-color 0.3s, box-shadow 0.35s, transform 0.4s var(--ease-out-expo);
+    background: linear-gradient(180deg, var(--card-a, rgb(22 26 40 / 0.92)), var(--card-b, rgb(16 19 30 / 0.96)));
+    border: 1px solid var(--ring, rgb(255 255 255 / 0.06));
+    transition: border-color 0.35s, transform 0.4s var(--ease-out-expo);
+  }
+  /* أيقونة بلا ظل: إطار رفيع بدل الحلقة الداخلية */
+  .info__item :global(.tile) {
+    box-shadow: none;
+    border: 1px solid var(--accent-ring, rgb(255 122 0 / 0.28));
+    transition: background 0.4s, color 0.4s, transform 0.5s var(--ease-out-expo);
   }
   @media (hover: hover) {
-    .info__item:hover {
-      transform: translateY(-2px);
-      box-shadow:
-        0 20px 40px -22px rgb(0 0 0 / 0.85),
-        inset 0 0 0 1px rgb(255 122 0 / 0.22);
+    .info__item:hover { transform: translateY(-2px); border-color: rgb(255 122 0 / 0.4); }
+    .info__item:hover :global(.tile) {
+      color: #fff;
+      background: var(--color-primary, #ff7a00);
+      border-color: transparent;
+      transform: rotate(-6deg);
     }
   }
   .info__label { font-size: 0.8125rem; color: var(--color-muted); }
   .info__value { font-weight: 700; color: var(--color-ink); overflow-wrap: anywhere; transition: color 0.3s; }
-  a.info__value:hover { color: var(--color-primary-light, #ff9d3b); }
+  a.info__value:hover { color: var(--accent, #ff9d3b); }
 
   /* ---------- النموذج ---------- */
   .form {
@@ -191,11 +242,8 @@ const info = [
     gap: 1.25rem;
     padding: 1.5rem;
     border-radius: 1.75rem;
-    background: linear-gradient(180deg, rgb(22 26 40 / 0.94), rgb(15 18 29 / 0.98));
-    box-shadow:
-      0 24px 52px -24px rgb(0 0 0 / 0.85),
-      inset 0 1px 0 rgb(255 255 255 / 0.09),
-      inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    background: linear-gradient(180deg, var(--card-a, rgb(22 26 40 / 0.94)), var(--card-b, rgb(15 18 29 / 0.98)));
+    border: 1px solid var(--ring-2, rgb(255 255 255 / 0.08));
   }
   @media (min-width: 640px) { .form { padding: 2rem; gap: 1.4rem; } }
   @media (min-width: 1024px) { .form { padding: 2.5rem; border-radius: 2rem; } }
@@ -206,46 +254,142 @@ const info = [
     justify-content: space-between;
     gap: 0.5rem 1rem;
     padding-bottom: 1.25rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    border-bottom: 1px solid var(--divider, rgb(255 255 255 / 0.08));
   }
   .form__head h2 { font-size: 1.35rem; font-weight: 800; color: var(--color-ink); }
   .form__head p { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--color-muted); }
-  .form__head :global(svg) { color: var(--color-primary-light, #ff9d3b); }
+  .form__head :global(svg) { color: var(--accent, #ff9d3b); }
 
-  .label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 700; color: var(--color-ink); }
+  /* ---------- الحقول: ناعمة، بلا ظل ----------
+     - إطار رفيع يتحول إلى برتقالي عند التركيز
+     - خط برتقالي يمتد من منتصف الحقل إلى طرفيه
+     - التسمية تتلوّن وتنزاح قليلاً
+     - الألوان كلها من متغيرات الوضع، فتناسب الليلي والنهاري */
+  .label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    transition: color 0.3s, transform 0.5s var(--ease-out-expo);
+  }
+  .f:focus-within .label { color: var(--accent, #ff9d3b); transform: translateX(-0.3rem); }
+
+  .f__box { position: relative; }
+
   .field {
+    display: block;
     width: 100%;
     padding: 0.9rem 1.1rem;
     border-radius: 1rem;
     font-size: 1rem; /* 16px على الأقل: يمنع تكبير الصفحة تلقائياً في iOS عند التركيز */
     color: var(--color-ink);
-    background: #101422;
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.1),
-      0 1px 2px rgb(0 0 0 / 0.4);
-    transition: box-shadow 0.3s, background-color 0.3s;
+    caret-color: var(--color-primary, #ff7a00);
+    background: var(--field, rgb(255 255 255 / 0.05));
+    border: 1px solid var(--ring-2, rgb(255 255 255 / 0.12));
+    box-shadow: none;
+    transition: border-color 0.35s, background-color 0.35s;
   }
-  .field::placeholder { color: rgb(248 250 252 / 0.38); }
+  .field::placeholder { color: var(--color-muted); opacity: 0.6; }
+  @media (hover: hover) {
+    .field:hover { border-color: rgb(255 122 0 / 0.38); }
+  }
   .field:focus {
     outline: none;
-    background: #14192b;
-    box-shadow:
-      inset 0 0 0 1.5px var(--color-primary, #ff7a00),
-      0 0 0 4px rgb(255 122 0 / 0.18);
+    border-color: var(--color-primary, #ff7a00);
+    background: var(--field-h, rgb(255 255 255 / 0.07));
   }
   textarea.field { min-height: 9rem; resize: vertical; line-height: 1.8; }
+
+  /* منع تلوين التعبئة التلقائية للمتصفح (أصفر/أزرق) بدون أي ظل */
+  .field:-webkit-autofill,
+  .field:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-ink);
+    caret-color: var(--color-primary, #ff7a00);
+    transition: background-color 600000s 0s, color 600000s 0s;
+  }
+
+  .f__line {
+    position: absolute;
+    inset-inline: 1rem;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-primary, #ff7a00) 25%, var(--color-primary, #ff7a00) 75%, transparent);
+    transform: scaleX(0);
+    transform-origin: center;
+    pointer-events: none;
+    transition: transform 0.7s var(--ease-out-expo);
+  }
+  .f__box:focus-within .f__line { transform: scaleX(1); }
+
+  /* القائمة المنسدلة: سهم يدور عند الفتح بدل صورة ثابتة */
   .field--select {
     appearance: none;
-    padding-inline-end: 2.75rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa2bc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: left 1rem center;
-    background-size: 1.15rem;
+    -webkit-appearance: none;
+    padding-inline-end: 2.9rem;
     cursor: pointer;
   }
-  .field--select option {
-    background: #131726;
-    color: #f8fafc;
+  .field--select option { background: var(--color-surface, #131622); color: var(--color-ink); }
+  .f__box :global(.f__chev) {
+    position: absolute;
+    inset-inline-end: 1rem;
+    top: 50%;
+    margin-top: -0.625rem;
+    color: var(--color-muted);
+    pointer-events: none;
+    transition: transform 0.5s var(--ease-out-expo), color 0.3s;
+  }
+  .f__box:focus-within :global(.f__chev) { transform: rotate(180deg); color: var(--accent, #ff9d3b); }
+
+  /* ---------- حالة الرسالة ---------- */
+  .status { min-height: 1.5rem; font-size: 0.875rem; }
+  .status--err { font-weight: 500; color: var(--accent, #ff9d3b); }
+  .status--ok { color: var(--color-muted); }
+
+  /* ---------- الأزرار بلا ظل في هذا القسم ---------- */
+  .btn-row :global(.btn--primary),
+  .btn-row :global(.btn--primary:hover) { box-shadow: none; }
+  .btn-row :global(.btn--outline) { box-shadow: none; border: 1px solid var(--btn-out-ring, rgb(255 255 255 / 0.16)); }
+  .btn-row :global(.btn--outline:hover) { box-shadow: none; border-color: rgb(255 122 0 / 0.6); }
+
+  /* ---------- الوضع النهاري فقط (دون تغيير أي شيء في الوضع الليلي) ---------- */
+  :root[data-theme="light"] .contact-page,
+  html[data-theme="light"] .contact-page {
+    --page-glow: rgb(255 122 0 / 0.06);
+    --card-a: #ffffff;
+    --card-b: #f8f9fc;
+    --ring: rgb(20 24 40 / 0.08);
+    --ring-2: rgb(20 24 40 / 0.12);
+    --divider: rgb(20 24 40 / 0.09);
+    --field: #f4f5fa;
+    --field-h: #ffffff;
+    --accent: var(--color-primary-dark, #e06300);
+    --accent-bg: rgb(255 122 0 / 0.1);
+    --accent-ring: rgb(255 122 0 / 0.25);
+    --btn-out-ring: rgb(20 24 40 / 0.16);
+    background: var(--color-bg, #f4f5fa);
+  }
+  :root[data-theme="light"] .wa-card,
+  html[data-theme="light"] .wa-card,
+  :root[data-theme="light"] .info__item,
+  html[data-theme="light"] .info__item,
+  :root[data-theme="light"] .form,
+  html[data-theme="light"] .form {
+    background: linear-gradient(180deg, #ffffff, #f8f9fc);
+  }
+  :root[data-theme="light"] .field,
+  html[data-theme="light"] .field {
+    background: #f4f5fa;
+  }
+  :root[data-theme="light"] .field:focus,
+  html[data-theme="light"] .field:focus {
+    background: #ffffff;
+  }
+  :root[data-theme="light"] .field--select option,
+  html[data-theme="light"] .field--select option {
+    background: #ffffff;
+    color: var(--color-ink);
   }
 </style>
 
@@ -260,11 +404,15 @@ const info = [
   const preset = new URLSearchParams(location.search).get("service");
   if (preset && select && [...select.options].some((o) => o.value === preset)) select.value = preset;
 
+  function say(text, kind) {
+    status.textContent = text;
+    status.className = "status status--" + kind;
+  }
+
   function collect() {
     const data = Object.fromEntries(new FormData(form));
     if (!data.name?.trim() || !data.contact?.trim() || !data.message?.trim()) {
-      status.textContent = "يرجى تعبئة الاسم ووسيلة التواصل وتفاصيل المشروع.";
-      status.className = "min-h-6 text-sm font-medium text-primary-light";
+      say("يرجى تعبئة الاسم ووسيلة التواصل وتفاصيل المشروع.", "err");
       return null;
     }
     const serviceLabel = select.value ? select.options[select.selectedIndex].text : "غير محددة";
@@ -278,15 +426,13 @@ const info = [
     const r = collect();
     if (!r) return;
     window.location.href = `mailto:${email}?subject=${encodeURIComponent("طلب جديد من الموقع")}&body=${encodeURIComponent(r.text)}`;
-    status.textContent = "تم تجهيز رسالتك في تطبيق البريد. اضغط إرسال هناك لإتمام الطلب.";
-    status.className = "min-h-6 text-sm text-muted";
+    say("تم تجهيز رسالتك في تطبيق البريد. اضغط إرسال هناك لإتمام الطلب.", "ok");
   });
 
   waBtn?.addEventListener("click", () => {
     const r = collect();
     if (!r) return;
     window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(r.text)}`, "_blank", "noopener");
-    status.textContent = "تم فتح واتساب برسالتك جاهزة. اضغط إرسال هناك.";
-    status.className = "min-h-6 text-sm text-muted";
+    say("تم فتح واتساب برسالتك جاهزة. اضغط إرسال هناك.", "ok");
   });
 </script>

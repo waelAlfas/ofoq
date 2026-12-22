@@ -32,14 +32,16 @@ const { services } = Astro.props;
     <header class="svc__head reveal">
       <span class="svc__rules svc__rules--a" aria-hidden="true"><i></i><i></i></span>
       <h2 id="svc-title">
-        <span class="svc__dot" aria-hidden="true"></span>
         خدماتنا
-        <span class="svc__dot" aria-hidden="true"></span>
       </h2>
       <span class="svc__rules svc__rules--b" aria-hidden="true"><i></i><i></i></span>
     </header>
 
     <Container>
+      <div class="mb-8 flex justify-end">
+        <Button href="/services" variant="outline" arrow>كل الخدمات</Button>
+      </div>
+
       <div class="svc__cards" data-stagger>
         {
           services.map((s, i) => (
@@ -54,10 +56,6 @@ const { services } = Astro.props;
             </a>
           ))
         }
-      </div>
-
-      <div class="svc__cta reveal">
-        <Button href="/services" size="lg" arrow>كل الخدمات</Button>
       </div>
     </Container>
   </div>
@@ -176,8 +174,16 @@ const { services } = Astro.props;
   .svc__rules i {
     display: block;
     border-radius: 2px;
-    background: rgb(255 255 255 / 0.14);
+    background: rgb(255 255 255 / 0.24);
   }
+  .svc__rules--a i:first-child { background: linear-gradient(90deg, transparent 5%, rgb(255 255 255 / 0.28) 78%, rgb(255 122 0 / 0.35)); }
+  .svc__rules--a i:last-child  { background: linear-gradient(90deg, transparent 15%, rgb(255 255 255 / 0.18)); }
+  .svc__rules--b i:first-child { background: linear-gradient(270deg, transparent 5%, rgb(255 255 255 / 0.28) 78%, rgb(255 122 0 / 0.35)); }
+  .svc__rules--b i:last-child  { background: linear-gradient(270deg, transparent 15%, rgb(255 255 255 / 0.18)); }
+  :root[data-theme="light"] .svc__rules--a i:first-child { background: linear-gradient(90deg, transparent 5%, rgb(20 24 40 / 0.22) 78%, rgb(255 122 0 / 0.32)); }
+  :root[data-theme="light"] .svc__rules--a i:last-child  { background: linear-gradient(90deg, transparent 15%, rgb(20 24 40 / 0.14)); }
+  :root[data-theme="light"] .svc__rules--b i:first-child { background: linear-gradient(270deg, transparent 5%, rgb(20 24 40 / 0.22) 78%, rgb(255 122 0 / 0.32)); }
+  :root[data-theme="light"] .svc__rules--b i:last-child  { background: linear-gradient(270deg, transparent 15%, rgb(20 24 40 / 0.14)); }
   .svc__rules i:first-child { height: 2px; }
   .svc__rules i:last-child { height: 1px; }
   .svc__rules--a { transform-origin: left; }

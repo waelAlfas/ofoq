@@ -2,33 +2,34 @@
 import Icon from "../ui/Icon.astro";
 
 // variant: "card" (صفحة الخدمات) أو "row" (قائمة مختصرة في الرئيسية)
-const { service, variant = "card" } = Astro.props;
+const { service, variant = "card", index = 0 } = Astro.props;
 const href = `/services/${service.slug}`;
 const highlights = (service.features ?? []).slice(0, 3);
+const num = String(index + 1).padStart(2, "0");
 ---
 
 {
   variant === "row" ? (
     <a href={href} class="group row">
-      <span class="tile tile--lg"><Icon name={service.icon} class="h-6 w-6" /></span>
+      <span class="row__no" dir="ltr" aria-hidden="true">{num}</span>
       <span class="row__text">
         <span class="row__title">{service.title}</span>
         <span class="row__sum">{service.summary}</span>
       </span>
-      <Icon name="arrow" class="row__arrow h-5 w-5" />
+      <span class="row__go"><Icon name="arrow" class="h-4 w-4" /></span>
     </a>
   ) : (
-    <a href={href} class="spotlight group card">
-      <span class="tile tile--lg"><Icon name={service.icon} class="h-7 w-7" /></span>
-      <h3 class="card__title">{service.title}</h3>
-      <p class="card__sum">{service.summary}</p>
+    <a href={href} class="group sc">
+      <span class="sc__no" dir="ltr" aria-hidden="true">{num}</span>
+      <h3 class="sc__title">{service.title}</h3>
+      <p class="sc__sum">{service.summary}</p>
 
       {
         highlights.length > 0 && (
-          <ul class="card__list">
+          <ul class="sc__list">
             {highlights.map((f) => (
               <li>
-                <span class="card__tick"><Icon name="check" class="h-3 w-3" /></span>
+                <span class="sc__tick"><Icon name="check" class="h-3 w-3" /></span>
                 {f}
               </li>
             ))}
@@ -36,52 +37,97 @@ const highlights = (service.features ?? []).slice(0, 3);
         )
       }
 
-      <span class="card__more">
-        تفاصيل الخدمة
-        <Icon name="arrow" class="h-4 w-4" />
+      <span class="sc__more">
+        <span>تفاصيل الخدمة</span>
+        <span class="sc__go"><Icon name="arrow" class="h-4 w-4" /></span>
       </span>
     </a>
   )
 }
 
 <style>
-  /* ---------- بطاقة ---------- */
-  .card {
+  @property --sc-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  /* ---------- البطاقة ---------- */
+  .sc {
+    position: relative;
     display: flex;
     flex-direction: column;
-    padding: 1.5rem;
-    border-radius: 1.75rem;
+    height: 100%;
+    min-height: 15.5rem;
+    padding: 3.6rem 1.5rem 1.5rem;
+    overflow: hidden;
+    border-radius: 1.5rem;
     color: var(--color-ink);
-    background: linear-gradient(180deg, rgb(22 26 40 / 0.94), rgb(16 19 30 / 0.96));
-    box-shadow:
-      0 20px 44px -22px rgb(0 0 0 / 0.8),
-      inset 0 1px 0 rgb(255 255 255 / 0.08),
-      inset 0 0 0 1px rgb(255 255 255 / 0.06);
-    transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo), background 0.4s;
+    background-color: var(--color-surface, #131622);
+    background-image: none;
+    border: 1px solid var(--color-line, #262b40);
+    box-shadow: none;
+    transition: transform 0.6s var(--ease-out-expo), border-color 0.35s, background-color 0.35s;
   }
-  @media (min-width: 640px) { .card { padding: 2rem; } }
-  @media (hover: hover) {
-    .card:hover {
-      transform: translateY(-4px);
-      background: linear-gradient(180deg, rgb(26 31 48 / 0.98), rgb(18 22 35 / 0.98));
-      box-shadow:
-        0 26px 48px -22px rgb(0 0 0 / 0.9),
-        0 18px 36px -24px rgb(255 122 0 / 0.24),
-        inset 0 0 0 1px rgb(255 122 0 / 0.22);
-    }
+  @media (min-width: 640px) { .sc { padding: 3.8rem 1.85rem 1.85rem; min-height: 16.5rem; } }
+
+  .sc__no {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 1.5rem;
+    min-width: 3.1rem;
+    padding: 0.5rem 0.95rem 0.6rem;
+    border-radius: 0 0 0.95rem 0.95rem;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-primary-light, #ff9d3b);
+    background-color: rgb(255 122 0 / 0.16);
+    border: 1px solid rgb(255 122 0 / 0.28);
+    border-top: 0;
+    box-shadow: none;
+    transition: background-color 0.35s, color 0.35s, border-color 0.35s;
   }
-  .card__title { margin-top: 1.4rem; font-size: 1.25rem; font-weight: 700; color: var(--color-ink); transition: color 0.3s; }
-  .card:hover .card__title { color: var(--color-primary-light, #ff9d3b); }
-  .card__sum { margin-top: 0.6rem; line-height: 1.9; color: var(--color-muted); }
-  .card__list {
+  @media (min-width: 640px) { .sc__no { inset-inline-start: 1.85rem; } }
+
+  .sc::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--sc-angle), transparent 0 55%, var(--color-primary, #ff7a00) 95%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+  }
+  @keyframes sc-run { to { --sc-angle: 360deg; } }
+
+  .sc__title { font-size: 1.2rem; font-weight: 700; line-height: 1.6; color: var(--color-ink); transition: color 0.3s; }
+  .sc__sum {
+    margin: 0.55rem 0 1.25rem;
+    line-height: 1.9;
+    color: var(--color-muted);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+  }
+
+  .sc__list {
     display: grid;
     gap: 0.55rem;
-    margin-top: 1.25rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid rgb(255 255 255 / 0.08);
+    margin-bottom: 1.25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--color-line, rgb(255 255 255 / 0.08));
   }
-  .card__list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.9rem; line-height: 1.7; color: var(--color-ink); }
-  .card__tick {
+  .sc__list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.9rem; line-height: 1.7; color: var(--color-ink); }
+  .sc__tick {
     display: grid;
     place-items: center;
     flex-shrink: 0;
@@ -90,51 +136,140 @@ const highlights = (service.features ?? []).slice(0, 3);
     margin-top: 0.3rem;
     border-radius: 50%;
     color: var(--color-primary-light, #ff9d3b);
-    background: rgb(255 122 0 / 0.16);
-    box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.28);
+    background-color: rgb(255 122 0 / 0.16);
+    border: 1px solid rgb(255 122 0 / 0.28);
   }
-  .card__more {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: auto;
-    padding-top: 1.5rem;
-    font-weight: 700;
-    color: var(--color-primary-light, #ff9d3b);
+
+  .sc__more {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: auto; padding-top: 1rem;
+    border-top: 1px solid var(--color-line, rgb(255 255 255 / 0.08));
+    font-size: 0.95rem; font-weight: 700; color: var(--color-ink);
+    transition: color 0.3s;
   }
-  .card__more :global(svg) { transition: transform 0.5s var(--ease-out-expo); }
-  @media (hover: hover) { .card:hover .card__more :global(svg) { transform: translateX(-6px); } }
+  .sc__go {
+    display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+    color: var(--color-primary-light, #ff9d3b); background-color: rgb(255 122 0 / 0.15);
+    transition: transform 0.5s var(--ease-out-expo), background-color 0.3s, color 0.3s;
+  }
+
+  @media (hover: hover) {
+    .sc:hover {
+      transform: translateY(-4px);
+      background-color: var(--color-surface-2, #1a1e2e);
+      background-image: none;
+      border-color: transparent;
+      box-shadow: none;
+    }
+    .sc:hover::before { opacity: 1; animation: sc-run 2.8s linear infinite; }
+    .sc:hover .sc__no { color: #fff; background-color: var(--color-primary, #ff7a00); border-color: transparent; }
+    .sc:hover .sc__title { color: var(--color-primary-light, #ff9d3b); }
+    .sc:hover .sc__more { color: var(--color-primary-light, #ff9d3b); }
+    .sc:hover .sc__go { transform: translateX(-4px); background-color: var(--color-primary, #ff7a00); color: #fff; }
+  }
+  .sc:active { transform: scale(0.985); }
+  .sc:active::before { opacity: 1; animation: sc-run 2.8s linear infinite; }
+  .sc:focus-visible { outline: 3px solid var(--color-primary-light, #ff9d3b); outline-offset: 3px; }
 
   /* ---------- صف مختصر ---------- */
   .row {
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 1rem 0.75rem;
+    padding: 1rem 0.9rem;
     border-radius: 1.25rem;
     color: var(--color-ink);
-    background: rgb(18 22 35 / 0.72);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
-    transition: background-color 0.4s, box-shadow 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
+    background-color: var(--color-surface, #121623);
+    background-image: none;
+    border: 1px solid var(--color-line, rgb(255 255 255 / 0.08));
+    box-shadow: none;
+    transition: background-color 0.35s, border-color 0.35s, transform 0.5s var(--ease-out-expo);
   }
-  @media (min-width: 640px) { .row { gap: 1.25rem; padding: 1.2rem 1rem; } }
+  @media (min-width: 640px) { .row { gap: 1.25rem; padding: 1.2rem 1.15rem; } }
+
+  .row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--sc-angle), transparent 0 55%, var(--color-primary, #ff7a00) 95%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+  }
+
+  .row__no {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding-inline: 0.6rem;
+    border-radius: 0.85rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-primary-light, #ff9d3b);
+    background-color: rgb(255 122 0 / 0.16);
+    border: 1px solid rgb(255 122 0 / 0.28);
+    transition: background-color 0.35s, color 0.35s, border-color 0.35s;
+  }
   .row__text { flex: 1; min-width: 0; }
   .row__title { display: block; font-size: 1.1rem; font-weight: 700; color: var(--color-ink); transition: color 0.3s; }
   @media (min-width: 640px) { .row__title { font-size: 1.25rem; } }
   .row__sum { display: block; margin-top: 0.25rem; font-size: 0.95rem; line-height: 1.8; color: var(--color-muted); }
-  .row :global(.row__arrow) { flex-shrink: 0; color: var(--color-muted); transition: transform 0.5s var(--ease-out-expo), color 0.3s; }
+  .row__go {
+    display: grid; place-items: center; flex-shrink: 0; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+    color: var(--color-primary-light, #ff9d3b); background-color: rgb(255 122 0 / 0.15);
+    transition: transform 0.5s var(--ease-out-expo), background-color 0.3s, color 0.3s;
+  }
+
   @media (hover: hover) {
     .row:hover {
-      background: linear-gradient(180deg, rgb(24 29 45 / 0.96), rgb(17 21 34 / 0.98));
-      box-shadow:
-        0 18px 40px -24px rgb(0 0 0 / 0.85),
-        inset 0 0 0 1px rgb(255 122 0 / 0.24);
+      background-color: var(--color-surface-2, #1a1e2e);
+      background-image: none;
+      border-color: transparent;
+      box-shadow: none;
     }
+    .row:hover::before { opacity: 1; animation: sc-run 2.8s linear infinite; }
+    .row:hover .row__no { color: #fff; background-color: var(--color-primary, #ff7a00); border-color: transparent; }
     .row:hover .row__title { color: var(--color-primary-light, #ff9d3b); }
-    .row:hover :global(.row__arrow) { transform: translateX(-6px); color: var(--color-primary-light, #ff9d3b); }
+    .row:hover .row__go { transform: translateX(-4px); background-color: var(--color-primary, #ff7a00); color: #fff; }
   }
-  .row:active {
-    background: rgb(22 26 40 / 0.96);
-    box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.24);
+  .row:active { background-color: var(--color-surface-2, #1a1e2e); border-color: transparent; box-shadow: none; }
+  .row:active::before { opacity: 1; animation: sc-run 2.8s linear infinite; }
+
+  :root[data-theme="light"] :is(.sc, .row) {
+    background-color: #ffffff;
+    border-color: rgb(20 24 40 / 0.1);
+  }
+  :root[data-theme="light"] :is(.sc__no, .row__no) {
+    color: var(--color-primary-dark, #e06300);
+    background-color: rgb(255 122 0 / 0.12);
+    border-color: rgb(255 122 0 / 0.25);
+  }
+  @media (hover: hover) {
+    :root[data-theme="light"] :is(.sc:hover, .row:hover) {
+      background-color: #ffffff;
+      border-color: transparent;
+    }
+    :root[data-theme="light"] :is(.sc:hover .sc__no, .row:hover .row__no) {
+      color: #fff;
+      background-color: var(--color-primary, #ff7a00);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sc, .row, .sc__no, .row__no, .sc__go, .row__go { transition: none; }
+    .sc:hover::before, .row:hover::before, .sc:active::before, .row:active::before { animation: none; opacity: 0; }
   }
 </style>
