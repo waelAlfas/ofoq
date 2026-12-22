@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -12,17 +11,20 @@ return new class extends Migration
         Schema::create('services', function (Blueprint $table) {
             $table->id();
 
-            $table->string('name', 150);
+            $table->string('title', 150);
             $table->string('slug', 180)->unique();
+            $table->string('icon', 50)->nullable();        // مفتاح أيقونة الواجهة: globe, bag, code ...
 
-            $table->string('short_description', 500)->nullable();
-            $table->longText('description')->nullable();
-
-            $table->string('icon')->nullable();
+            $table->string('summary', 500)->nullable();    // الوصف المختصر في البطاقات
+            $table->longText('description')->nullable();   // الوصف الكامل في صفحة الخدمة
+            $table->json('features')->nullable();          // قائمة "ماذا تشمل الخدمة؟"
             $table->string('image')->nullable();
 
-            $table->string('status', 20)->default('draft');
-            $table->unsignedInteger('sort_order')->default(0);
+            $table->string('status', 20)->default('draft')->index();
+            $table->unsignedInteger('sort_order')->default(0)->index();
+
+            $table->string('meta_title', 160)->nullable();
+            $table->string('meta_description', 300)->nullable();
 
             $table->timestamps();
         });
