@@ -4,23 +4,29 @@ import Button from "../ui/Button.astro";
 import ProjectCover from "../projects/ProjectCover.astro";
 
 const fallbackProjects = [
-  { slug: "delivery-platform", title: "منصة طلبات وتوصيل", summary: "متجر وتطبيق لطلب الوجبات مع تتبع الطلب ولوحة إدارة للمطعم.", accent: "#ff7a00" },
-  { slug: "clinic-booking", title: "نظام حجوزات عيادة", summary: "حجز مواعيد عبر الإنترنت وتذكير للمراجعين وإدارة لجداول الأطباء.", accent: "#0f766e" },
-  { slug: "training-lms", title: "منصة دورات تدريبية", summary: "منصة لعرض الدورات والتسجيل ومتابعة تقدم الطلاب وإصدار الشهادات.", accent: "#4338ca" },
-  { slug: "real-estate-portal", title: "بوابة عقارية تفاعلية", summary: "تصفح العقارات بالخريطة مع فلاتر متقدمة ونظام تواصل مباشر.", accent: "#0284c7" },
-  { slug: "inventory-erp", title: "نظام إدارة مخزون ومبيعات", summary: "متابعة الفروع والفواتير والتنبيه التلقائي لنفاد الأصناف.", accent: "#d97706" },
-  { slug: "logistics-tracker", title: "منصة تتبع شحنات", summary: "لوحة تشغيل لحالات الشحن والتسليم مع إشعارات فورية للعملاء.", accent: "#2563eb" },
-  { slug: "accounting-suite", title: "تطبيق محاسبة مبسّط", summary: "إدارة المصروفات والإيرادات والتقارير الشهرية للشركات الناشئة.", accent: "#059669" },
-  { slug: "events-tickets", title: "نظام حجز فعاليات وتذاكر", summary: "بيع التذاكر إلكترونياً وإصدار رموز دخول سريعة يوم الحدث.", accent: "#9333ea" },
-  { slug: "home-services", title: "تطبيق خدمات منزلية", summary: "طلب فنيين وجدولة الزيارات ومتابعة التقييمات من تطبيق واحد.", accent: "#e11d48" },
-  { slug: "hr-portal", title: "بوابة موارد بشرية", summary: "طلبات الإجازات والحضور وكشوف الرواتب في لوحة واحدة للموظفين.", accent: "#0891b2" },
+  { slug: "delivery-platform", title: "منصة طلبات وتوصيل", summary: "متجر وتطبيق لطلب الوجبات مع تتبع الطلب ولوحة إدارة للمطعم.", accent: "#ff7a00", cover_url: null },
+  { slug: "clinic-booking", title: "نظام حجوزات عيادة", summary: "حجز مواعيد عبر الإنترنت وتذكير للمراجعين وإدارة لجداول الأطباء.", accent: "#0f766e", cover_url: null },
+  { slug: "learning-platform", title: "منصة دورات تدريبية", summary: "منصة لعرض الدورات والتسجيل ومتابعة تقدم الطلاب وإصدار الشهادات.", accent: "#4338ca", cover_url: null },
+  { slug: "real-estate-showcase", title: "بوابة عقارية تفاعلية", summary: "تصفح العقارات بالخريطة مع فلاتر متقدمة ونظام تواصل مباشر.", accent: "#0284c7", cover_url: null },
+  { slug: "inventory-erp", title: "نظام إدارة مخزون ومبيعات", summary: "متابعة الفروع والفواتير والتنبيه التلقائي لنفاد الأصناف.", accent: "#d97706", cover_url: null },
+  { slug: "logistics-tracker", title: "منصة تتبع شحنات", summary: "لوحة تشغيل لحالات الشحن والتسليم مع إشعارات فورية للعملاء.", accent: "#2563eb", cover_url: null },
+  { slug: "accounting-suite", title: "تطبيق محاسبة مبسّط", summary: "إدارة المصروفات والإيرادات والتقارير الشهرية للشركات الناشئة.", accent: "#059669", cover_url: null },
+  { slug: "events-tickets", title: "نظام حجز فعاليات وتذاكر", summary: "بيع التذاكر إلكترونياً وإصدار رموز دخول سريعة يوم الحدث.", accent: "#9333ea", cover_url: null },
+  { slug: "home-services", title: "تطبيق خدمات منزلية", summary: "طلب فنيين وجدولة الزيارات ومتابعة التقييمات من تطبيق واحد.", accent: "#e11d48", cover_url: null },
+  { slug: "hr-portal", title: "بوابة موارد بشرية", summary: "طلبات الإجازات والحضور وكشوف الرواتب في لوحة واحدة للموظفين.", accent: "#0891b2", cover_url: null },
 ];
 
 const { projects = [] } = Astro.props;
 
-// نُكمل القائمة من النماذج التجريبية حتى نصل إلى 10 بطاقات
-const merged = [...projects];
+const normalizedIncoming = (Array.isArray(projects) ? projects : []).map((p) => ({
+  ...p,
+  accent: p?.accent || "#ff7a00",
+  cover_url: p?.cover_url ?? p?.cover ?? null,
+}));
+
+const merged = [...normalizedIncoming];
 const seenSlugs = new Set(merged.map((p) => p?.slug).filter(Boolean));
+
 for (const fp of fallbackProjects) {
   if (merged.length >= 10) break;
   if (!seenSlugs.has(fp.slug)) {
@@ -28,6 +34,7 @@ for (const fp of fallbackProjects) {
     seenSlugs.add(fp.slug);
   }
 }
+
 const items = merged.slice(0, 10);
 ---
 
@@ -38,7 +45,6 @@ const items = merged.slice(0, 10);
       <h2 id="pv-title">أعمالنا</h2>
       <span class="pv__rules pv__rules--b" aria-hidden="true"><i></i><i></i></span>
     </header>
-    <p class="pv__sub reveal">أمثلة لمشاريع رقمية في مجالات مختلفة.</p>
 
     <div class="pv__inner">
       <div class="mt-6 flex justify-end">

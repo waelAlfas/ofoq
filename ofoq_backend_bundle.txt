@@ -1,0 +1,3933 @@
+﻿=== TREE ===
+.editorconfig
+.env
+.env.example
+.gitattributes
+.gitignore
+artisan
+composer.json
+composer.lock
+package.json
+phpunit.xml
+README.md
+vite.config.js
+app\Enums\PublishStatus.php
+app\Http\Controllers\Controller.php
+app\Http\Controllers\Admin\DashboardController.php
+app\Http\Controllers\Admin\ProjectController.php
+app\Http\Controllers\Admin\ServiceController.php
+app\Http\Controllers\Auth\LoginController.php
+app\Models\Project.php
+app\Models\Service.php
+app\Models\User.php
+app\Models\Concerns\GeneratesSlug.php
+app\Providers\AppServiceProvider.php
+bootstrap\app.php
+bootstrap\providers.php
+config\app.php
+config\auth.php
+config\cache.php
+config\database.php
+config\filesystems.php
+config\logging.php
+config\mail.php
+config\queue.php
+config\services.php
+config\session.php
+database\.gitignore
+database\database.sqlite
+database\factories\UserFactory.php
+database\migrations\0001_01_01_000000_create_users_table.php
+database\migrations\0001_01_01_000001_create_cache_table.php
+database\migrations\0001_01_01_000002_create_jobs_table.php
+database\migrations\2026_12_22_172709_create_services_table.php
+database\migrations\2026_12_22_172831_create_projects_table.php
+database\seeders\DatabaseSeeder.php
+database\seeders\ProjectSeeder.php
+database\seeders\ServiceSeeder.php
+public\.htaccess
+public\favicon.ico
+public\index.php
+public\robots.txt
+resources\css\app.css
+resources\js\app.js
+resources\js\bootstrap.js
+resources\views\home.blade.php
+resources\views\admin\dashboard.blade.php
+resources\views\admin\projects\form.blade.php
+resources\views\admin\projects\index.blade.php
+resources\views\admin\services\form.blade.php
+resources\views\admin\services\index.blade.php
+resources\views\Auth\login.blade.php
+resources\views\components\project-card.blade.php
+resources\views\components\service-card.blade.php
+resources\views\layouts\admin.blade.php
+resources\views\layouts\app.blade.php
+resources\views\layouts\header.blade.php
+resources\views\layouts\sidebar.blade.php
+routes\console.php
+routes\web.php
+storage\app\.gitignore
+storage\app\private\.gitignore
+storage\app\public\.gitignore
+tests\TestCase.php
+tests\Feature\ExampleTest.php
+tests\Unit\ExampleTest.php
+
+
+==================== FILE: composer.json ====================
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "laravel/laravel",
+    "type": "project",
+    "description": "The skeleton application for the Laravel framework.",
+    "keywords": ["laravel", "framework"],
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0",
+        "laravel/tinker": "^2.10.1"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.23",
+        "laravel/pail": "^1.2.2",
+        "laravel/pint": "^1.24",
+        "laravel/sail": "^1.41",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.6",
+        "phpunit/phpunit": "^11.5.50"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "setup": [
+            "composer install",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan key:generate",
+            "@php artisan migrate --force",
+            "npm install",
+            "npm run build"
+        ],
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1 --timeout=0\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite --kill-others"
+        ],
+        "test": [
+            "@php artisan config:clear --ansi",
+            "@php artisan test"
+        ],
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi",
+            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
+            "@php artisan migrate --graceful --ansi"
+        ],
+        "pre-package-uninstall": [
+            "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
+
+
+
+==================== FILE: package.json ====================
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "axios": "^1.11.0",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^2.0.0",
+        "tailwindcss": "^4.0.0",
+        "vite": "^7.0.7"
+    }
+}
+
+
+
+==================== FILE: README.md ====================
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
+
+## About Laravel
+
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
+
+## Learning Laravel
+
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+
+If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+
+## Laravel Sponsors
+
+We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+
+### Premium Partners
+
+- **[Vehikl](https://vehikl.com)**
+- **[Tighten Co.](https://tighten.co)**
+- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+- **[64 Robots](https://64robots.com)**
+- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
+- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+- **[Redberry](https://redberry.international/laravel-development)**
+- **[Active Logic](https://activelogic.com)**
+
+## Contributing
+
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+
+## Code of Conduct
+
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+
+## Security Vulnerabilities
+
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
+
+==================== FILE: vite.config.js ====================
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import tailwindcss from '@tailwindcss/vite';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            input: ['resources/css/app.css', 'resources/js/app.js'],
+            refresh: true,
+        }),
+        tailwindcss(),
+    ],
+    server: {
+        watch: {
+            ignored: ['**/storage/framework/views/**'],
+        },
+    },
+});
+
+
+
+==================== FILE: app\Enums\PublishStatus.php ====================
+<?php
+
+namespace App\Enums;
+
+enum PublishStatus: string
+{
+    case Draft = 'draft';
+    case Published = 'published';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Draft => 'ظ…ط³ظˆط¯ط©',
+            self::Published => 'ظ…ظ†ط´ظˆط±',
+        };
+    }
+
+    /** ظ„ظ„ظ‚ظˆط§ط¦ظ… ط§ظ„ظ…ظ†ط³ط¯ظ„ط©: ['draft' => 'ظ…ط³ظˆط¯ط©', ...] */
+    public static function options(): array
+    {
+        return collect(self::cases())
+            ->mapWithKeys(fn (self $case) => [$case->value => $case->label()])
+            ->all();
+    }
+}
+
+
+
+==================== FILE: app\Http\Controllers\Controller.php ====================
+<?php
+
+namespace App\Http\Controllers;
+
+abstract class Controller
+{
+    //
+}
+
+
+
+==================== FILE: app\Http\Controllers\Admin\DashboardController.php ====================
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Project;
+use App\Models\Service;
+
+class DashboardController extends Controller
+{
+    public function __invoke()
+    {
+        $stats = [
+            'projects_total' => Project::count(),
+            'projects_published' => Project::where('status', 'published')->count(),
+            'projects_featured' => Project::where('is_featured', true)->count(),
+            'services_total' => Service::count(),
+        ];
+
+        $latestProjects = Project::latest()->take(6)->get();
+
+        return view('admin.dashboard', compact('stats', 'latestProjects'));
+    }
+}
+
+
+
+==================== FILE: app\Http\Controllers\Admin\ProjectController.php ====================
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Project;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+
+class ProjectController extends Controller
+{
+    public function index()
+    {
+        $projects = Project::orderBy('sort_order')->latest()->paginate(12);
+        return view('admin.projects.index', compact('projects'));
+    }
+
+    public function create()
+    {
+        return view('admin.projects.form', ['project' => new Project()]);
+    }
+
+    public function store(Request $request)
+    {
+        $data = $this->validatedData($request);
+        $data['cover_image'] = $request->hasFile('cover_image')
+            ? $request->file('cover_image')->store('projects/covers', 'public')
+            : null;
+        $data['gallery'] = $this->storeGallery($request);
+
+        Project::create($data);
+
+        return redirect()->route('admin.projects.index')->with('success', 'طھظ… ط¥ظ†ط´ط§ط، ط§ظ„ظ…ط´ط±ظˆط¹ ط¨ظ†ط¬ط§ط­.');
+    }
+
+    public function edit(Project $project)
+    {
+        return view('admin.projects.form', compact('project'));
+    }
+
+    public function update(Request $request, Project $project)
+    {
+        $data = $this->validatedData($request, $project->id);
+
+        if ($request->hasFile('cover_image')) {
+            if ($project->cover_image) {
+                Storage::disk('public')->delete($project->cover_image);
+            }
+            $data['cover_image'] = $request->file('cover_image')->store('projects/covers', 'public');
+        }
+
+        if ($request->hasFile('gallery')) {
+            $data['gallery'] = array_merge(
+                is_array($project->gallery) ? $project->gallery : [],
+                $this->storeGallery($request)
+            );
+        }
+
+        $project->update($data);
+
+        return redirect()->route('admin.projects.index')->with('success', 'طھظ… طھط­ط¯ظٹط« ط§ظ„ظ…ط´ط±ظˆط¹ ط¨ظ†ط¬ط§ط­.');
+    }
+
+    public function destroy(Project $project)
+    {
+        if ($project->cover_image) {
+            Storage::disk('public')->delete($project->cover_image);
+        }
+        if (is_array($project->gallery)) {
+            Storage::disk('public')->delete($project->gallery);
+        }
+        $project->delete();
+
+        return redirect()->route('admin.projects.index')->with('success', 'طھظ… ط­ط°ظپ ط§ظ„ظ…ط´ط±ظˆط¹.');
+    }
+
+    private function validatedData(Request $request, ?int $ignoreId = null): array
+    {
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:180'],
+            'slug' => ['required', 'string', 'max:200', Rule::unique('projects', 'slug')->ignore($ignoreId)],
+            'category' => ['nullable', 'string', 'max:100'],
+            'year' => ['nullable', 'integer', 'min:1990', 'max:2100'],
+            'accent' => ['nullable', 'string', 'regex:/^#[0-9A-Fa-f]{6}$/'],
+            'summary' => ['nullable', 'string', 'max:500'],
+            'description' => ['nullable', 'string'],
+            'challenge' => ['nullable', 'string'],
+            'solution' => ['nullable', 'string'],
+            'tags_text' => ['nullable', 'string'],
+            'client_name' => ['nullable', 'string', 'max:255'],
+            'project_url' => ['nullable', 'url', 'max:2048'],
+            'status' => ['required', Rule::in(['draft', 'published'])],
+            'sort_order' => ['nullable', 'integer', 'min:0'],
+            'meta_title' => ['nullable', 'string', 'max:160'],
+            'meta_description' => ['nullable', 'string', 'max:300'],
+            'cover_image' => ['nullable', 'image', 'max:4096'],
+            'gallery.*' => ['nullable', 'image', 'max:4096'],
+        ]);
+
+        $validated['slug'] = Str::slug($validated['slug']) ?: $validated['slug'];
+        $validated['accent'] = $validated['accent'] ?? '#ff7a00';
+        $validated['sort_order'] = $validated['sort_order'] ?? 0;
+        $validated['is_featured'] = $request->boolean('is_featured');
+        $validated['is_example'] = $request->boolean('is_example');
+        $validated['tags'] = array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) ($validated['tags_text'] ?? ''))
+        )));
+        unset($validated['tags_text']);
+
+        return $validated;
+    }
+
+    private function storeGallery(Request $request): array
+    {
+        if (! $request->hasFile('gallery')) {
+            return [];
+        }
+
+        $paths = [];
+        foreach ($request->file('gallery') as $file) {
+            if ($file) {
+                $paths[] = $file->store('projects/gallery', 'public');
+            }
+        }
+        return $paths;
+    }
+}
+
+
+
+==================== FILE: app\Http\Controllers\Admin\ServiceController.php ====================
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Service;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+
+class ServiceController extends Controller
+{
+    public function index()
+    {
+        $services = Service::orderBy('sort_order')->latest()->paginate(12);
+        return view('admin.services.index', compact('services'));
+    }
+
+    public function create()
+    {
+        return view('admin.services.form', ['service' => new Service()]);
+    }
+
+    public function store(Request $request)
+    {
+        $data = $this->validatedData($request);
+        $data['image'] = $request->hasFile('image')
+            ? $request->file('image')->store('services', 'public')
+            : null;
+
+        Service::create($data);
+
+        return redirect()->route('admin.services.index')->with('success', 'طھظ… ط¥ظ†ط´ط§ط، ط§ظ„ط®ط¯ظ…ط© ط¨ظ†ط¬ط§ط­.');
+    }
+
+    public function edit(Service $service)
+    {
+        return view('admin.services.form', compact('service'));
+    }
+
+    public function update(Request $request, Service $service)
+    {
+        $data = $this->validatedData($request, $service->id);
+
+        if ($request->hasFile('image')) {
+            if ($service->image) {
+                Storage::disk('public')->delete($service->image);
+            }
+            $data['image'] = $request->file('image')->store('services', 'public');
+        }
+
+        $service->update($data);
+
+        return redirect()->route('admin.services.index')->with('success', 'طھظ… طھط­ط¯ظٹط« ط§ظ„ط®ط¯ظ…ط© ط¨ظ†ط¬ط§ط­.');
+    }
+
+    public function destroy(Service $service)
+    {
+        if ($service->image) {
+            Storage::disk('public')->delete($service->image);
+        }
+        $service->delete();
+
+        return redirect()->route('admin.services.index')->with('success', 'طھظ… ط­ط°ظپ ط§ظ„ط®ط¯ظ…ط©.');
+    }
+
+    private function validatedData(Request $request, ?int $ignoreId = null): array
+    {
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:150'],
+            'slug' => ['required', 'string', 'max:180', Rule::unique('services', 'slug')->ignore($ignoreId)],
+            'icon' => ['nullable', 'string', 'max:50'],
+            'summary' => ['nullable', 'string', 'max:500'],
+            'description' => ['nullable', 'string'],
+            'features_text' => ['nullable', 'string'],
+            'image' => ['nullable', 'image', 'max:4096'],
+            'status' => ['required', Rule::in(['draft', 'published'])],
+            'sort_order' => ['nullable', 'integer', 'min:0'],
+            'meta_title' => ['nullable', 'string', 'max:160'],
+            'meta_description' => ['nullable', 'string', 'max:300'],
+        ]);
+
+        $validated['slug'] = Str::slug($validated['slug']) ?: $validated['slug'];
+        $validated['sort_order'] = $validated['sort_order'] ?? 0;
+        $validated['features'] = array_values(array_filter(array_map(
+            'trim',
+            preg_split('/\r\n|\r|\n/', (string) ($validated['features_text'] ?? ''))
+        )));
+        unset($validated['features_text']);
+
+        return $validated;
+    }
+}
+
+
+
+==================== FILE: app\Http\Controllers\Auth\LoginController.php ====================
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class LoginController extends Controller
+{
+    public function create()
+    {
+        return view('auth.login');
+    }
+
+    public function store(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
+        ]);
+
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $request->session()->regenerate();
+            return redirect()->intended(route('admin.dashboard'));
+        }
+
+        return back()
+            ->withErrors(['email' => 'ط¨ظٹط§ظ†ط§طھ ط§ظ„ط¯ط®ظˆظ„ ط؛ظٹط± طµط­ظٹط­ط©.'])
+            ->onlyInput('email');
+    }
+
+    public function destroy(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login');
+    }
+}
+
+
+
+==================== FILE: app\Models\Project.php ====================
+<?php
+
+namespace App\Models;
+
+use App\Enums\PublishStatus;
+use App\Models\Concerns\GeneratesSlug;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+
+class Project extends Model
+{
+    use GeneratesSlug;
+
+    protected $fillable = [
+        'title',
+        'slug',
+        'category',
+        'year',
+        'accent',
+        'summary',
+        'description',
+        'challenge',
+        'solution',
+        'tags',
+        'cover_image',
+        'gallery',
+        'client_name',
+        'project_url',
+        'is_featured',
+        'is_example',
+        'status',
+        'sort_order',
+        'meta_title',
+        'meta_description',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'tags' => 'array',
+            'gallery' => 'array',
+            'year' => 'integer',
+            'is_featured' => 'boolean',
+            'is_example' => 'boolean',
+            'status' => PublishStatus::class,
+            'sort_order' => 'integer',
+        ];
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('status', PublishStatus::Published);
+    }
+
+    public function scopeFeatured(Builder $query): Builder
+    {
+        return $query->where('is_featured', true);
+    }
+
+    public function scopeOrdered(Builder $query): Builder
+    {
+        return $query->orderBy('sort_order')->orderByDesc('id');
+    }
+}
+
+
+
+==================== FILE: app\Models\Service.php ====================
+<?php
+
+namespace App\Models;
+
+use App\Enums\PublishStatus;
+use App\Models\Concerns\GeneratesSlug;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+
+class Service extends Model
+{
+    use GeneratesSlug;
+
+    protected $fillable = [
+        'title',
+        'slug',
+        'icon',
+        'summary',
+        'description',
+        'features',
+        'image',
+        'status',
+        'sort_order',
+        'meta_title',
+        'meta_description',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'features' => 'array',
+            'status' => PublishStatus::class,
+            'sort_order' => 'integer',
+        ];
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('status', PublishStatus::Published);
+    }
+
+    public function scopeOrdered(Builder $query): Builder
+    {
+        return $query->orderBy('sort_order')->orderBy('id');
+    }
+}
+
+
+
+==================== FILE: app\Models\User.php ====================
+<?php
+
+namespace App\Models;
+
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+
+class User extends Authenticatable
+{
+    /** @use HasFactory<UserFactory> */
+    use HasFactory, Notifiable;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var list<string>
+     */
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+    ];
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var list<string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+        ];
+    }
+}
+
+
+
+==================== FILE: app\Models\Concerns\GeneratesSlug.php ====================
+<?php
+
+namespace App\Models\Concerns;
+
+use Illuminate\Support\Str;
+
+/**
+ * ظٹظˆظ„ظ‘ط¯ slug ظپط±ظٹط¯ط§ظ‹ ظ…ظ† ط§ظ„ط¹ظ†ظˆط§ظ† ط¹ظ†ط¯ ط§ظ„ط­ظپط¸ ط¥ط°ط§ طھظڈط±ظƒ ط§ظ„ط­ظ‚ظ„ ظپط§ط±ط؛ط§ظ‹.
+ */
+trait GeneratesSlug
+{
+    protected static function bootGeneratesSlug(): void
+    {
+        static::saving(function ($model) {
+            if (blank($model->slug) && filled($model->title)) {
+                $model->slug = static::uniqueSlug($model->title, $model->getKey());
+            }
+        });
+    }
+
+    public static function uniqueSlug(string $text, int|string|null $ignoreId = null): string
+    {
+        $base = Str::slug($text, '-', 'ar') ?: Str::lower(Str::random(8));
+        $slug = $base;
+        $i = 2;
+
+        while (
+            static::query()
+                ->where('slug', $slug)
+                ->when($ignoreId, fn ($q) => $q->whereKeyNot($ignoreId))
+                ->exists()
+        ) {
+            $slug = $base.'-'.$i++;
+        }
+
+        return $slug;
+    }
+}
+
+
+
+==================== FILE: app\Providers\AppServiceProvider.php ====================
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        //
+    }
+}
+
+
+
+==================== FILE: bootstrap\app.php ====================
+<?php
+
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+
+return Application::configure(basePath: dirname(__DIR__))
+    ->withRouting(
+        web: __DIR__.'/../routes/web.php',
+        commands: __DIR__.'/../routes/console.php',
+        health: '/up',
+    )
+    ->withMiddleware(function (Middleware $middleware): void {
+        //
+    })
+    ->withExceptions(function (Exceptions $exceptions): void {
+        //
+    })->create();
+
+
+
+==================== FILE: bootstrap\providers.php ====================
+<?php
+
+use App\Providers\AppServiceProvider;
+
+return [
+    AppServiceProvider::class,
+];
+
+
+
+==================== FILE: config\app.php ====================
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Application Name
+    |--------------------------------------------------------------------------
+    |
+    | This value is the name of your application, which will be used when the
+    | framework needs to place the application's name in a notification or
+    | other UI elements where an application name needs to be displayed.
+    |
+    */
+
+    'name' => env('APP_NAME', 'Laravel'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Application Environment
+    |--------------------------------------------------------------------------
+    |
+    | This value determines the "environment" your application is currently
+    | running in. This may determine how you prefer to configure various
+    | services the application utilizes. Set this in your ".env" file.
+    |
+    */
+
+    'env' => env('APP_ENV', 'production'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Application Debug Mode
+    |--------------------------------------------------------------------------
+    |
+    | When your application is in debug mode, detailed error messages with
+    | stack traces will be shown on every error that occurs within your
+    | application. If disabled, a simple generic error page is shown.
+    |
+    */
+
+    'debug' => (bool) env('APP_DEBUG', false),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Application URL
+    |--------------------------------------------------------------------------
+    |
+    | This URL is used by the console to properly generate URLs when using
+    | the Artisan command line tool. You should set this to the root of
+    | the application so that it's available within Artisan commands.
+    |
+    */
+
+    'url' => env('APP_URL', 'http://localhost'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Application Timezone
+    |--------------------------------------------------------------------------
+    |
+    | Here you may specify the default timezone for your application, which
+    | will be used by the PHP date and date-time functions. The timezone
+    | is set to "UTC" by default as it is suitable for most use cases.
+    |
+    */
+
+    'timezone' => 'UTC',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Application Locale Configuration
+    |--------------------------------------------------------------------------
+    |
+    | The application locale determines the default locale that will be used
+    | by Laravel's translation / localization methods. This option can be
+    | set to any locale for which you plan to have translation strings.
+    |
+    */
+
+    'locale' => env('APP_LOCALE', 'en'),
+
+    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+
+    'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Encryption Key
+    |--------------------------------------------------------------------------
+    |
+    | This key is utilized by Laravel's encryption services and should be set
+    | to a random, 32 character string to ensure that all encrypted values
+    | are secure. You should do this prior to deploying the application.
+    |
+    */
+
+    'cipher' => 'AES-256-CBC',
+
+    'key' => env('APP_KEY'),
+
+    'previous_keys' => [
+        ...array_filter(
+            explode(',', (string) env('APP_PREVIOUS_KEYS', ''))
+        ),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Maintenance Mode Driver
+    |--------------------------------------------------------------------------
+    |
+    | These configuration options determine the driver used to determine and
+    | manage Laravel's "maintenance mode" status. The "cache" driver will
+    | allow maintenance mode to be controlled across multiple machines.
+    |
+    | Supported drivers: "file", "cache"
+    |
+    */
+
+    'maintenance' => [
+        'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
+        'store' => env('APP_MAINTENANCE_STORE', 'database'),
+    ],
+
+];
+
+
+
+==================== FILE: config\auth.php ====================
+<?php
+
+use App\Models\User;
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Authentication Defaults
+    |--------------------------------------------------------------------------
+    |
+    | This option defines the default authentication "guard" and password
+    | reset "broker" for your application. You may change these values
+    | as required, but they're a perfect start for most applications.
+    |
+    */
+
+    'defaults' => [
+        'guard' => env('AUTH_GUARD', 'web'),
+        'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Authentication Guards
+    |--------------------------------------------------------------------------
+    |
+    | Next, you may define every authentication guard for your application.
+    | Of course, a great default configuration has been defined for you
+    | which utilizes session storage plus the Eloquent user provider.
+    |
+    | All authentication guards have a user provider, which defines how the
+    | users are actually retrieved out of your database or other storage
+    | system used by the application. Typically, Eloquent is utilized.
+    |
+    | Supported: "session"
+    |
+    */
+
+    'guards' => [
+        'web' => [
+            'driver' => 'session',
+            'provider' => 'users',
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | User Providers
+    |--------------------------------------------------------------------------
+    |
+    | All authentication guards have a user provider, which defines how the
+    | users are actually retrieved out of your database or other storage
+    | system used by the application. Typically, Eloquent is utilized.
+    |
+    | If you have multiple user tables or models you may configure multiple
+    | providers to represent the model / table. These providers may then
+    | be assigned to any extra authentication guards you have defined.
+    |
+    | Supported: "database", "eloquent"
+    |
+    */
+
+    'providers' => [
+        'users' => [
+            'driver' => 'eloquent',
+            'model' => env('AUTH_MODEL', User::class),
+        ],
+
+        // 'users' => [
+        //     'driver' => 'database',
+        //     'table' => 'users',
+        // ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Resetting Passwords
+    |--------------------------------------------------------------------------
+    |
+    | These configuration options specify the behavior of Laravel's password
+    | reset functionality, including the table utilized for token storage
+    | and the user provider that is invoked to actually retrieve users.
+    |
+    | The expiry time is the number of minutes that each reset token will be
+    | considered valid. This security feature keeps tokens short-lived so
+    | they have less time to be guessed. You may change this as needed.
+    |
+    | The throttle setting is the number of seconds a user must wait before
+    | generating more password reset tokens. This prevents the user from
+    | quickly generating a very large amount of password reset tokens.
+    |
+    */
+
+    'passwords' => [
+        'users' => [
+            'provider' => 'users',
+            'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Password Confirmation Timeout
+    |--------------------------------------------------------------------------
+    |
+    | Here you may define the number of seconds before a password confirmation
+    | window expires and users are asked to re-enter their password via the
+    | confirmation screen. By default, the timeout lasts for three hours.
+    |
+    */
+
+    'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
+
+];
+
+
+
+==================== FILE: config\cache.php ====================
+<?php
+
+use Illuminate\Support\Str;
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Default Cache Store
+    |--------------------------------------------------------------------------
+    |
+    | This option controls the default cache store that will be used by the
+    | framework. This connection is utilized if another isn't explicitly
+    | specified when running a cache operation inside the application.
+    |
+    */
+
+    'default' => env('CACHE_STORE', 'database'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Cache Stores
+    |--------------------------------------------------------------------------
+    |
+    | Here you may define all of the cache "stores" for your application as
+    | well as their drivers. You may even define multiple stores for the
+    | same cache driver to group types of items stored in your caches.
+    |
+    | Supported drivers: "array", "database", "file", "memcached",
+    |                    "redis", "dynamodb", "octane",
+    |                    "failover", "null"
+    |
+    */
+
+    'stores' => [
+
+        'array' => [
+            'driver' => 'array',
+            'serialize' => false,
+        ],
+
+        'database' => [
+            'driver' => 'database',
+            'connection' => env('DB_CACHE_CONNECTION'),
+            'table' => env('DB_CACHE_TABLE', 'cache'),
+            'lock_connection' => env('DB_CACHE_LOCK_CONNECTION'),
+            'lock_table' => env('DB_CACHE_LOCK_TABLE'),
+        ],
+
+        'file' => [
+            'driver' => 'file',
+            'path' => storage_path('framework/cache/data'),
+            'lock_path' => storage_path('framework/cache/data'),
+        ],
+
+        'memcached' => [
+            'driver' => 'memcached',
+            'persistent_id' => env('MEMCACHED_PERSISTENT_ID'),
+            'sasl' => [
+                env('MEMCACHED_USERNAME'),
+                env('MEMCACHED_PASSWORD'),
+            ],
+            'options' => [
+                // Memcached::OPT_CONNECT_TIMEOUT => 2000,
+            ],
+            'servers' => [
+                [
+                    'host' => env('MEMCACHED_HOST', '127.0.0.1'),
+                    'port' => env('MEMCACHED_PORT', 11211),
+                    'weight' => 100,
+                ],
+            ],
+        ],
+
+        'redis' => [
+            'driver' => 'redis',
+            'connection' => env('REDIS_CACHE_CONNECTION', 'cache'),
+            'lock_connection' => env('REDIS_CACHE_LOCK_CONNECTION', 'default'),
+        ],
+
+        'dynamodb' => [
+            'driver' => 'dynamodb',
+            'key' => env('AWS_ACCESS_KEY_ID'),
+            'secret' => env('AWS_SECRET_ACCESS_KEY'),
+            'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
+            'table' => env('DYNAMODB_CACHE_TABLE', 'cache'),
+            'endpoint' => env('DYNAMODB_ENDPOINT'),
+        ],
+
+        'octane' => [
+            'driver' => 'octane',
+        ],
+
+        'failover' => [
+            'driver' => 'failover',
+            'stores' => [
+                'database',
+                'array',
+            ],
+        ],
+
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Cache Key Prefix
+    |--------------------------------------------------------------------------
+    |
+    | When utilizing the APC, database, memcached, Redis, and DynamoDB cache
+    | stores, there might be other applications using the same cache. For
+    | that reason, you may prefix every cache key to avoid collisions.
+    |
+    */
+
+    'prefix' => env('CACHE_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-cache-'),
+
+];
+
+
+
+==================== FILE: config\database.php ====================
+<?php
+
+use Illuminate\Support\Str;
+use Pdo\Mysql;
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Default Database Connection Name
+    |--------------------------------------------------------------------------
+    |
+    | Here you may specify which of the database connections below you wish
+    | to use as your default connection for database operations. This is
+    | the connection which will be utilized unless another connection
+    | is explicitly specified when you execute a query / statement.
+    |
+    */
+
+    'default' => env('DB_CONNECTION', 'sqlite'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Database Connections
+    |--------------------------------------------------------------------------
+    |
+    | Below are all of the database connections defined for your application.
+    | An example configuration is provided for each database system which
+    | is supported by Laravel. You're free to add / remove connections.
+    |
+    */
+
+    'connections' => [
+
+        'sqlite' => [
+            'driver' => 'sqlite',
+            'url' => env('DB_URL'),
+            'database' => env('DB_DATABASE', database_path('database.sqlite')),
+            'prefix' => '',
+            'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
+            'busy_timeout' => null,
+            'journal_mode' => null,
+            'synchronous' => null,
+            'transaction_mode' => 'DEFERRED',
+        ],
+
+        'mysql' => [
+            'driver' => 'mysql',
+            'url' => env('DB_URL'),
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '3306'),
+            'database' => env('DB_DATABASE', 'laravel'),
+            'username' => env('DB_USERNAME', 'root'),
+            'password' => env('DB_PASSWORD', ''),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => env('DB_CHARSET', 'utf8mb4'),
+            'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
+        'mariadb' => [
+            'driver' => 'mariadb',
+            'url' => env('DB_URL'),
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '3306'),
+            'database' => env('DB_DATABASE', 'laravel'),
+            'username' => env('DB_USERNAME', 'root'),
+            'password' => env('DB_PASSWORD', ''),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => env('DB_CHARSET', 'utf8mb4'),
+            'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
+        'pgsql' => [
+            'driver' => 'pgsql',
+            'url' => env('DB_URL'),
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '5432'),
+            'database' => env('DB_DATABASE', 'laravel'),
+            'username' => env('DB_USERNAME', 'root'),
+            'password' => env('DB_PASSWORD', ''),
+            'charset' => env('DB_CHARSET', 'utf8'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'search_path' => 'public',
+            'sslmode' => env('DB_SSLMODE', 'prefer'),
+        ],
+
+        'sqlsrv' => [
+            'driver' => 'sqlsrv',
+            'url' => env('DB_URL'),
+            'host' => env('DB_HOST', 'localhost'),
+            'port' => env('DB_PORT', '1433'),
+            'database' => env('DB_DATABASE', 'laravel'),
+            'username' => env('DB_USERNAME', 'root'),
+            'password' => env('DB_PASSWORD', ''),
+            'charset' => env('DB_CHARSET', 'utf8'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            // 'encrypt' => env('DB_ENCRYPT', 'yes'),
+            // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
+        ],
+
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Migration Repository Table
+    |--------------------------------------------------------------------------
+    |
+    | This table keeps track of all the migrations that have already run for
+    | your application. Using this information, we can determine which of
+    | the migrations on disk haven't actually been run on the database.
+    |
+    */
+
+    'migrations' => [
+        'table' => 'migrations',
+        'update_date_on_publish' => true,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Redis Databases
+    |--------------------------------------------------------------------------
+    |
+    | Redis is an open source, fast, and advanced key-value store that also
+    | provides a richer body of commands than a typical key-value system
+    | such as Memcached. You may define your connection settings here.
+    |
+    */
+
+    'redis' => [
+
+        'client' => env('REDIS_CLIENT', 'phpredis'),
+
+        'options' => [
+            'cluster' => env('REDIS_CLUSTER', 'redis'),
+            'prefix' => env('REDIS_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-database-'),
+            'persistent' => env('REDIS_PERSISTENT', false),
+        ],
+
+        'default' => [
+            'url' => env('REDIS_URL'),
+            'host' => env('REDIS_HOST', '127.0.0.1'),
+            'username' => env('REDIS_USERNAME'),
+            'password' => env('REDIS_PASSWORD'),
+            'port' => env('REDIS_PORT', '6379'),
+            'database' => env('REDIS_DB', '0'),
+            'max_retries' => env('REDIS_MAX_RETRIES', 3),
+            'backoff_algorithm' => env('REDIS_BACKOFF_ALGORITHM', 'decorrelated_jitter'),
+            'backoff_base' => env('REDIS_BACKOFF_BASE', 100),
+            'backoff_cap' => env('REDIS_BACKOFF_CAP', 1000),
+        ],
+
+        'cache' => [
+            'url' => env('REDIS_URL'),
+            'host' => env('REDIS_HOST', '127.0.0.1'),
+            'username' => env('REDIS_USERNAME'),
+            'password' => env('REDIS_PASSWORD'),
+            'port' => env('REDIS_PORT', '6379'),
+            'database' => env('REDIS_CACHE_DB', '1'),
+            'max_retries' => env('REDIS_MAX_RETRIES', 3),
+            'backoff_algorithm' => env('REDIS_BACKOFF_ALGORITHM', 'decorrelated_jitter'),
+            'backoff_base' => env('REDIS_BACKOFF_BASE', 100),
+            'backoff_cap' => env('REDIS_BACKOFF_CAP', 1000),
+        ],
+
+    ],
+
+];
+
+
+
+==================== FILE: config\filesystems.php ====================
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Default Filesystem Disk
+    |--------------------------------------------------------------------------
+    |
+    | Here you may specify the default filesystem disk that should be used
+    | by the framework. The "local" disk, as well as a variety of cloud
+    | based disks are available to your application for file storage.
+    |
+    */
+
+    'default' => env('FILESYSTEM_DISK', 'local'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Filesystem Disks
+    |--------------------------------------------------------------------------
+    |
+    | Below you may configure as many filesystem disks as necessary, and you
+    | may even configure multiple disks for the same driver. Examples for
+    | most supported storage drivers are configured here for reference.
+    |
+    | Supported drivers: "local", "ftp", "sftp", "s3"
+    |
+    */
+
+    'disks' => [
+
+        'local' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private'),
+            'serve' => true,
+            'throw' => false,
+            'report' => false,
+        ],
+
+        'public' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
+        's3' => [
+            'driver' => 's3',
+            'key' => env('AWS_ACCESS_KEY_ID'),
+            'secret' => env('AWS_SECRET_ACCESS_KEY'),
+            'region' => env('AWS_DEFAULT_REGION'),
+            'bucket' => env('AWS_BUCKET'),
+            'url' => env('AWS_URL'),
+            'endpoint' => env('AWS_ENDPOINT'),
+            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'throw' => false,
+            'report' => false,
+        ],
+
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Symbolic Links
+    |--------------------------------------------------------------------------
+    |
+    | Here you may configure the symbolic links that will be created when the
+    | `storage:link` Artisan command is executed. The array keys should be
+    | the locations of the links and the values should be their targets.
+    |
+    */
+
+    'links' => [
+        public_path('storage') => storage_path('app/public'),
+    ],
+
+];
+
+
+
+==================== FILE: config\logging.php ====================
+<?php
+
+use Monolog\Handler\NullHandler;
+use Monolog\Handler\StreamHandler;
+use Monolog\Handler\SyslogUdpHandler;
+use Monolog\Processor\PsrLogMessageProcessor;
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Default Log Channel
+    |--------------------------------------------------------------------------
+    |
+    | This option defines the default log channel that is utilized to write
+    | messages to your logs. The value provided here should match one of
+    | the channels present in the list of "channels" configured below.
+    |
+    */
+
+    'default' => env('LOG_CHANNEL', 'stack'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Deprecations Log Channel
+    |--------------------------------------------------------------------------
+    |
+    | This option controls the log channel that should be used to log warnings
+    | regarding deprecated PHP and library features. This allows you to get
+    | your application ready for upcoming major versions of dependencies.
+    |
+    */
+
+    'deprecations' => [
+        'channel' => env('LOG_DEPRECATIONS_CHANNEL', 'null'),
+        'trace' => env('LOG_DEPRECATIONS_TRACE', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Log Channels
+    |--------------------------------------------------------------------------
+    |
+    | Here you may configure the log channels for your application. Laravel
+    | utilizes the Monolog PHP logging library, which includes a variety
+    | of powerful log handlers and formatters that you're free to use.
+    |
+    | Available drivers: "single", "daily", "slack", "syslog",
+    |                    "errorlog", "monolog", "custom", "stack"
+    |
+    */
+
+    'channels' => [
+
+        'stack' => [
+            'driver' => 'stack',
+            'channels' => explode(',', (string) env('LOG_STACK', 'single')),
+            'ignore_exceptions' => false,
+        ],
+
+        'single' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/laravel.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'replace_placeholders' => true,
+        ],
+
+        'daily' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/laravel.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'days' => env('LOG_DAILY_DAYS', 14),
+            'replace_placeholders' => true,
+        ],
+
+        'slack' => [
+            'driver' => 'slack',
+            'url' => env('LOG_SLACK_WEBHOOK_URL'),
+            'username' => env('LOG_SLACK_USERNAME', env('APP_NAME', 'Laravel')),
+            'emoji' => env('LOG_SLACK_EMOJI', ':boom:'),
+            'level' => env('LOG_LEVEL', 'critical'),
+            'replace_placeholders' => true,
+        ],
+
+        'papertrail' => [
+            'driver' => 'monolog',
+            'level' => env('LOG_LEVEL', 'debug'),
+            'handler' => env('LOG_PAPERTRAIL_HANDLER', SyslogUdpHandler::class),
+            'handler_with' => [
+                'host' => env('PAPERTRAIL_URL'),
+                'port' => env('PAPERTRAIL_PORT'),
+                'connectionString' => 'tls://'.env('PAPERTRAIL_URL').':'.env('PAPERTRAIL_PORT'),
+            ],
+            'processors' => [PsrLogMessageProcessor::class],
+        ],
+
+        'stderr' => [
+            'driver' => 'monolog',
+            'level' => env('LOG_LEVEL', 'debug'),
+            'handler' => StreamHandler::class,
+            'handler_with' => [
+                'stream' => 'php://stderr',
+            ],
+            'formatter' => env('LOG_STDERR_FORMATTER'),
+            'processors' => [PsrLogMessageProcessor::class],
+        ],
+
+        'syslog' => [
+            'driver' => 'syslog',
+            'level' => env('LOG_LEVEL', 'debug'),
+            'facility' => env('LOG_SYSLOG_FACILITY', LOG_USER),
+            'replace_placeholders' => true,
+        ],
+
+        'errorlog' => [
+            'driver' => 'errorlog',
+            'level' => env('LOG_LEVEL', 'debug'),
+            'replace_placeholders' => true,
+        ],
+
+        'null' => [
+            'driver' => 'monolog',
+            'handler' => NullHandler::class,
+        ],
+
+        'emergency' => [
+            'path' => storage_path('logs/laravel.log'),
+        ],
+
+    ],
+
+];
+
+
+
+==================== FILE: config\mail.php ====================
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Default Mailer
+    |--------------------------------------------------------------------------
+    |
+    | This option controls the default mailer that is used to send all email
+    | messages unless another mailer is explicitly specified when sending
+    | the message. All additional mailers can be configured within the
+    | "mailers" array. Examples of each type of mailer are provided.
+    |
+    */
+
+    'default' => env('MAIL_MAILER', 'log'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Mailer Configurations
+    |--------------------------------------------------------------------------
+    |
+    | Here you may configure all of the mailers used by your application plus
+    | their respective settings. Several examples have been configured for
+    | you and you are free to add your own as your application requires.
+    |
+    | Laravel supports a variety of mail "transport" drivers that can be used
+    | when delivering an email. You may specify which one you're using for
+    | your mailers below. You may also add additional mailers if needed.
+    |
+    | Supported: "smtp", "sendmail", "mailgun", "ses", "ses-v2",
+    |            "postmark", "resend", "log", "array",
+    |            "failover", "roundrobin"
+    |
+    */
+
+    'mailers' => [
+
+        'smtp' => [
+            'transport' => 'smtp',
+            'scheme' => env('MAIL_SCHEME'),
+            'url' => env('MAIL_URL'),
+            'host' => env('MAIL_HOST', '127.0.0.1'),
+            'port' => env('MAIL_PORT', 2525),
+            'username' => env('MAIL_USERNAME'),
+            'password' => env('MAIL_PASSWORD'),
+            'timeout' => null,
+            'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+        ],
+
+        'ses' => [
+            'transport' => 'ses',
+        ],
+
+        'postmark' => [
+            'transport' => 'postmark',
+            // 'message_stream_id' => env('POSTMARK_MESSAGE_STREAM_ID'),
+            // 'client' => [
+            //     'timeout' => 5,
+            // ],
+        ],
+
+        'resend' => [
+            'transport' => 'resend',
+        ],
+
+        'sendmail' => [
+            'transport' => 'sendmail',
+            'path' => env('MAIL_SENDMAIL_PATH', '/usr/sbin/sendmail -bs -i'),
+        ],
+
+        'log' => [
+            'transport' => 'log',
+            'channel' => env('MAIL_LOG_CHANNEL'),
+        ],
+
+        'array' => [
+            'transport' => 'array',
+        ],
+
+        'failover' => [
+            'transport' => 'failover',
+            'mailers' => [
+                'smtp',
+                'log',
+            ],
+            'retry_after' => 60,
+        ],
+
+        'roundrobin' => [
+            'transport' => 'roundrobin',
+            'mailers' => [
+                'ses',
+                'postmark',
+            ],
+            'retry_after' => 60,
+        ],
+
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Global "From" Address
+    |--------------------------------------------------------------------------
+    |
+    | You may wish for all emails sent by your application to be sent from
+    | the same address. Here you may specify a name and address that is
+    | used globally for all emails that are sent by your application.
+    |
+    */
+
+    'from' => [
+        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
+        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
+    ],
+
+];
+
+
+
+==================== FILE: config\queue.php ====================
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Default Queue Connection Name
+    |--------------------------------------------------------------------------
+    |
+    | Laravel's queue supports a variety of backends via a single, unified
+    | API, giving you convenient access to each backend using identical
+    | syntax for each. The default queue connection is defined below.
+    |
+    */
+
+    'default' => env('QUEUE_CONNECTION', 'database'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Queue Connections
+    |--------------------------------------------------------------------------
+    |
+    | Here you may configure the connection options for every queue backend
+    | used by your application. An example configuration is provided for
+    | each backend supported by Laravel. You're also free to add more.
+    |
+    | Drivers: "sync", "database", "beanstalkd", "sqs", "redis",
+    |          "deferred", "background", "failover", "null"
+    |
+    */
+
+    'connections' => [
+
+        'sync' => [
+            'driver' => 'sync',
+        ],
+
+        'database' => [
+            'driver' => 'database',
+            'connection' => env('DB_QUEUE_CONNECTION'),
+            'table' => env('DB_QUEUE_TABLE', 'jobs'),
+            'queue' => env('DB_QUEUE', 'default'),
+            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 90),
+            'after_commit' => false,
+        ],
+
+        'beanstalkd' => [
+            'driver' => 'beanstalkd',
+            'host' => env('BEANSTALKD_QUEUE_HOST', 'localhost'),
+            'queue' => env('BEANSTALKD_QUEUE', 'default'),
+            'retry_after' => (int) env('BEANSTALKD_QUEUE_RETRY_AFTER', 90),
+            'block_for' => 0,
+            'after_commit' => false,
+        ],
+
+        'sqs' => [
+            'driver' => 'sqs',
+            'key' => env('AWS_ACCESS_KEY_ID'),
+            'secret' => env('AWS_SECRET_ACCESS_KEY'),
+            'prefix' => env('SQS_PREFIX', 'https://sqs.us-east-1.amazonaws.com/your-account-id'),
+            'queue' => env('SQS_QUEUE', 'default'),
+            'suffix' => env('SQS_SUFFIX'),
+            'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
+            'after_commit' => false,
+        ],
+
+        'redis' => [
+            'driver' => 'redis',
+            'connection' => env('REDIS_QUEUE_CONNECTION', 'default'),
+            'queue' => env('REDIS_QUEUE', 'default'),
+            'retry_after' => (int) env('REDIS_QUEUE_RETRY_AFTER', 90),
+            'block_for' => null,
+            'after_commit' => false,
+        ],
+
+        'deferred' => [
+            'driver' => 'deferred',
+        ],
+
+        'background' => [
+            'driver' => 'background',
+        ],
+
+        'failover' => [
+            'driver' => 'failover',
+            'connections' => [
+                'database',
+                'deferred',
+            ],
+        ],
+
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Job Batching
+    |--------------------------------------------------------------------------
+    |
+    | The following options configure the database and table that store job
+    | batching information. These options can be updated to any database
+    | connection and table which has been defined by your application.
+    |
+    */
+
+    'batching' => [
+        'database' => env('DB_CONNECTION', 'sqlite'),
+        'table' => 'job_batches',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Failed Queue Jobs
+    |--------------------------------------------------------------------------
+    |
+    | These options configure the behavior of failed queue job logging so you
+    | can control how and where failed jobs are stored. Laravel ships with
+    | support for storing failed jobs in a simple file or in a database.
+    |
+    | Supported drivers: "database-uuids", "dynamodb", "file", "null"
+    |
+    */
+
+    'failed' => [
+        'driver' => env('QUEUE_FAILED_DRIVER', 'database-uuids'),
+        'database' => env('DB_CONNECTION', 'sqlite'),
+        'table' => 'failed_jobs',
+    ],
+
+];
+
+
+
+==================== FILE: config\services.php ====================
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Third Party Services
+    |--------------------------------------------------------------------------
+    |
+    | This file is for storing the credentials for third party services such
+    | as Mailgun, Postmark, AWS and more. This file provides the de facto
+    | location for this type of information, allowing packages to have
+    | a conventional file to locate the various service credentials.
+    |
+    */
+
+    'postmark' => [
+        'key' => env('POSTMARK_API_KEY'),
+    ],
+
+    'resend' => [
+        'key' => env('RESEND_API_KEY'),
+    ],
+
+    'ses' => [
+        'key' => env('AWS_ACCESS_KEY_ID'),
+        'secret' => env('AWS_SECRET_ACCESS_KEY'),
+        'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
+    ],
+
+    'slack' => [
+        'notifications' => [
+            'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
+            'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
+        ],
+    ],
+
+];
+
+
+
+==================== FILE: config\session.php ====================
+<?php
+
+use Illuminate\Support\Str;
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Default Session Driver
+    |--------------------------------------------------------------------------
+    |
+    | This option determines the default session driver that is utilized for
+    | incoming requests. Laravel supports a variety of storage options to
+    | persist session data. Database storage is a great default choice.
+    |
+    | Supported: "file", "cookie", "database", "memcached",
+    |            "redis", "dynamodb", "array"
+    |
+    */
+
+    'driver' => env('SESSION_DRIVER', 'database'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Session Lifetime
+    |--------------------------------------------------------------------------
+    |
+    | Here you may specify the number of minutes that you wish the session
+    | to be allowed to remain idle before it expires. If you want them
+    | to expire immediately when the browser is closed then you may
+    | indicate that via the expire_on_close configuration option.
+    |
+    */
+
+    'lifetime' => (int) env('SESSION_LIFETIME', 120),
+
+    'expire_on_close' => env('SESSION_EXPIRE_ON_CLOSE', false),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Session Encryption
+    |--------------------------------------------------------------------------
+    |
+    | This option allows you to easily specify that all of your session data
+    | should be encrypted before it's stored. All encryption is performed
+    | automatically by Laravel and you may use the session like normal.
+    |
+    */
+
+    'encrypt' => env('SESSION_ENCRYPT', false),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Session File Location
+    |--------------------------------------------------------------------------
+    |
+    | When utilizing the "file" session driver, the session files are placed
+    | on disk. The default storage location is defined here; however, you
+    | are free to provide another location where they should be stored.
+    |
+    */
+
+    'files' => storage_path('framework/sessions'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Session Database Connection
+    |--------------------------------------------------------------------------
+    |
+    | When using the "database" or "redis" session drivers, you may specify a
+    | connection that should be used to manage these sessions. This should
+    | correspond to a connection in your database configuration options.
+    |
+    */
+
+    'connection' => env('SESSION_CONNECTION'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Session Database Table
+    |--------------------------------------------------------------------------
+    |
+    | When using the "database" session driver, you may specify the table to
+    | be used to store sessions. Of course, a sensible default is defined
+    | for you; however, you're welcome to change this to another table.
+    |
+    */
+
+    'table' => env('SESSION_TABLE', 'sessions'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Session Cache Store
+    |--------------------------------------------------------------------------
+    |
+    | When using one of the framework's cache driven session backends, you may
+    | define the cache store which should be used to store the session data
+    | between requests. This must match one of your defined cache stores.
+    |
+    | Affects: "dynamodb", "memcached", "redis"
+    |
+    */
+
+    'store' => env('SESSION_STORE'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Session Sweeping Lottery
+    |--------------------------------------------------------------------------
+    |
+    | Some session drivers must manually sweep their storage location to get
+    | rid of old sessions from storage. Here are the chances that it will
+    | happen on a given request. By default, the odds are 2 out of 100.
+    |
+    */
+
+    'lottery' => [2, 100],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Session Cookie Name
+    |--------------------------------------------------------------------------
+    |
+    | Here you may change the name of the session cookie that is created by
+    | the framework. Typically, you should not need to change this value
+    | since doing so does not grant a meaningful security improvement.
+    |
+    */
+
+    'cookie' => env(
+        'SESSION_COOKIE',
+        Str::slug((string) env('APP_NAME', 'laravel')).'-session'
+    ),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Session Cookie Path
+    |--------------------------------------------------------------------------
+    |
+    | The session cookie path determines the path for which the cookie will
+    | be regarded as available. Typically, this will be the root path of
+    | your application, but you're free to change this when necessary.
+    |
+    */
+
+    'path' => env('SESSION_PATH', '/'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Session Cookie Domain
+    |--------------------------------------------------------------------------
+    |
+    | This value determines the domain and subdomains the session cookie is
+    | available to. By default, the cookie will be available to the root
+    | domain without subdomains. Typically, this shouldn't be changed.
+    |
+    */
+
+    'domain' => env('SESSION_DOMAIN'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | HTTPS Only Cookies
+    |--------------------------------------------------------------------------
+    |
+    | By setting this option to true, session cookies will only be sent back
+    | to the server if the browser has a HTTPS connection. This will keep
+    | the cookie from being sent to you when it can't be done securely.
+    |
+    */
+
+    'secure' => env('SESSION_SECURE_COOKIE'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | HTTP Access Only
+    |--------------------------------------------------------------------------
+    |
+    | Setting this value to true will prevent JavaScript from accessing the
+    | value of the cookie and the cookie will only be accessible through
+    | the HTTP protocol. It's unlikely you should disable this option.
+    |
+    */
+
+    'http_only' => env('SESSION_HTTP_ONLY', true),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Same-Site Cookies
+    |--------------------------------------------------------------------------
+    |
+    | This option determines how your cookies behave when cross-site requests
+    | take place, and can be used to mitigate CSRF attacks. By default, we
+    | will set this value to "lax" to permit secure cross-site requests.
+    |
+    | See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#samesitesamesite-value
+    |
+    | Supported: "lax", "strict", "none", null
+    |
+    */
+
+    'same_site' => env('SESSION_SAME_SITE', 'lax'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Partitioned Cookies
+    |--------------------------------------------------------------------------
+    |
+    | Setting this value to true will tie the cookie to the top-level site for
+    | a cross-site context. Partitioned cookies are accepted by the browser
+    | when flagged "secure" and the Same-Site attribute is set to "none".
+    |
+    */
+
+    'partitioned' => env('SESSION_PARTITIONED_COOKIE', false),
+
+];
+
+
+
+==================== FILE: database\factories\UserFactory.php ====================
+<?php
+
+namespace Database\Factories;
+
+use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+
+/**
+ * @extends Factory<User>
+ */
+class UserFactory extends Factory
+{
+    /**
+     * The current password being used by the factory.
+     */
+    protected static ?string $password;
+
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'name' => fake()->name(),
+            'email' => fake()->unique()->safeEmail(),
+            'email_verified_at' => now(),
+            'password' => static::$password ??= Hash::make('password'),
+            'remember_token' => Str::random(10),
+        ];
+    }
+
+    /**
+     * Indicate that the model's email address should be unverified.
+     */
+    public function unverified(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'email_verified_at' => null,
+        ]);
+    }
+}
+
+
+
+==================== FILE: database\migrations\0001_01_01_000000_create_users_table.php ====================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('users', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->timestamp('email_verified_at')->nullable();
+            $table->string('password');
+            $table->rememberToken();
+            $table->timestamps();
+        });
+
+        Schema::create('password_reset_tokens', function (Blueprint $table) {
+            $table->string('email')->primary();
+            $table->string('token');
+            $table->timestamp('created_at')->nullable();
+        });
+
+        Schema::create('sessions', function (Blueprint $table) {
+            $table->string('id')->primary();
+            $table->foreignId('user_id')->nullable()->index();
+            $table->string('ip_address', 45)->nullable();
+            $table->text('user_agent')->nullable();
+            $table->longText('payload');
+            $table->integer('last_activity')->index();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('users');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('sessions');
+    }
+};
+
+
+
+==================== FILE: database\migrations\0001_01_01_000001_create_cache_table.php ====================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('cache', function (Blueprint $table) {
+            $table->string('key')->primary();
+            $table->mediumText('value');
+            $table->integer('expiration')->index();
+        });
+
+        Schema::create('cache_locks', function (Blueprint $table) {
+            $table->string('key')->primary();
+            $table->string('owner');
+            $table->integer('expiration')->index();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('cache');
+        Schema::dropIfExists('cache_locks');
+    }
+};
+
+
+
+==================== FILE: database\migrations\0001_01_01_000002_create_jobs_table.php ====================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('jobs', function (Blueprint $table) {
+            $table->id();
+            $table->string('queue')->index();
+            $table->longText('payload');
+            $table->unsignedTinyInteger('attempts');
+            $table->unsignedInteger('reserved_at')->nullable();
+            $table->unsignedInteger('available_at');
+            $table->unsignedInteger('created_at');
+        });
+
+        Schema::create('job_batches', function (Blueprint $table) {
+            $table->string('id')->primary();
+            $table->string('name');
+            $table->integer('total_jobs');
+            $table->integer('pending_jobs');
+            $table->integer('failed_jobs');
+            $table->longText('failed_job_ids');
+            $table->mediumText('options')->nullable();
+            $table->integer('cancelled_at')->nullable();
+            $table->integer('created_at');
+            $table->integer('finished_at')->nullable();
+        });
+
+        Schema::create('failed_jobs', function (Blueprint $table) {
+            $table->id();
+            $table->string('uuid')->unique();
+            $table->text('connection');
+            $table->text('queue');
+            $table->longText('payload');
+            $table->longText('exception');
+            $table->timestamp('failed_at')->useCurrent();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('jobs');
+        Schema::dropIfExists('job_batches');
+        Schema::dropIfExists('failed_jobs');
+    }
+};
+
+
+
+==================== FILE: database\migrations\2026_12_22_172709_create_services_table.php ====================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('services', function (Blueprint $table) {
+            $table->id();
+
+            $table->string('title', 150);
+            $table->string('slug', 180)->unique();
+            $table->string('icon', 50)->nullable();        // ظ…ظپطھط§ط­ ط£ظٹظ‚ظˆظ†ط© ط§ظ„ظˆط§ط¬ظ‡ط©: globe, bag, code ...
+
+            $table->string('summary', 500)->nullable();    // ط§ظ„ظˆطµظپ ط§ظ„ظ…ط®طھطµط± ظپظٹ ط§ظ„ط¨ط·ط§ظ‚ط§طھ
+            $table->longText('description')->nullable();   // ط§ظ„ظˆطµظپ ط§ظ„ظƒط§ظ…ظ„ ظپظٹ طµظپط­ط© ط§ظ„ط®ط¯ظ…ط©
+            $table->json('features')->nullable();          // ظ‚ط§ط¦ظ…ط© "ظ…ط§ط°ط§ طھط´ظ…ظ„ ط§ظ„ط®ط¯ظ…ط©طں"
+            $table->string('image')->nullable();
+
+            $table->string('status', 20)->default('draft')->index();
+            $table->unsignedInteger('sort_order')->default(0)->index();
+
+            $table->string('meta_title', 160)->nullable();
+            $table->string('meta_description', 300)->nullable();
+
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('services');
+    }
+};
+
+
+
+==================== FILE: database\migrations\2026_12_22_172831_create_projects_table.php ====================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('projects', function (Blueprint $table) {
+            $table->id();
+
+            $table->string('title', 180);
+            $table->string('slug', 200)->unique();
+            $table->string('category', 100)->nullable()->index();   // طھط¬ط§ط±ط©طŒ طµط­ط©طŒ طھط¹ظ„ظٹظ… ...
+            $table->unsignedSmallInteger('year')->nullable();
+            $table->string('accent', 7)->default('#ff7a00');        // ظ„ظˆظ† ط؛ظ„ط§ظپ ط§ظ„ظ…ط´ط±ظˆط¹ ط§ظ„ط§ظپطھط±ط§ط¶ظٹ
+
+            $table->string('summary', 500)->nullable();
+            $table->longText('description')->nullable();
+            $table->text('challenge')->nullable();
+            $table->text('solution')->nullable();
+            $table->json('tags')->nullable();
+
+            $table->string('cover_image')->nullable();
+            $table->json('gallery')->nullable();
+
+            $table->string('client_name')->nullable();
+            $table->string('project_url', 2048)->nullable();
+
+            $table->boolean('is_featured')->default(false)->index();  // ظٹط¸ظ‡ط± ظپظٹ ط§ظ„طµظپط­ط© ط§ظ„ط±ط¦ظٹط³ظٹط©
+            $table->boolean('is_example')->default(false);            // ط´ط§ط±ط© "ظ†ظ…ظˆط°ط¬ طھظˆط¶ظٹط­ظٹ"
+
+            $table->string('status', 20)->default('draft')->index();
+            $table->unsignedInteger('sort_order')->default(0)->index();
+
+            $table->string('meta_title', 160)->nullable();
+            $table->string('meta_description', 300)->nullable();
+
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('projects');
+    }
+};
+
+
+
+==================== FILE: database\seeders\DatabaseSeeder.php ====================
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
+        // ط­ط³ط§ط¨ ط§ظ„ظ…ط¯ظٹط± ط§ظ„ط£ظˆظ„: ط§ظ„ظ‚ظٹظ… ظ…ظ† ظ…ظ„ظپ .env (ط؛ظٹظ‘ط±ظ‡ط§ ظ‚ط¨ظ„ ط£ظٹ ظ†ط´ط±)
+        User::updateOrCreate(
+            ['email' => env('ADMIN_EMAIL', 'admin@ofoq.test')],
+            [
+                'name' => env('ADMIN_NAME', 'ظ…ط¯ظٹط± ط§ظ„ظ†ط¸ط§ظ…'),
+                'password' => env('ADMIN_PASSWORD', 'password'),
+            ],
+        );
+
+        $this->call([
+            ServiceSeeder::class,
+            ProjectSeeder::class,
+        ]);
+    }
+}
+
+
+
+==================== FILE: database\seeders\ProjectSeeder.php ====================
+<?php
+
+namespace Database\Seeders;
+
+use App\Enums\PublishStatus;
+use App\Models\Project;
+use Illuminate\Database\Seeder;
+
+class ProjectSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $projects = [
+            [
+                'slug' => 'delivery-platform',
+                'title' => 'ظ…ظ†طµط© ط·ظ„ط¨ط§طھ ظˆطھظˆطµظٹظ„',
+                'category' => 'طھط¬ط§ط±ط© ظˆطھظˆطµظٹظ„',
+                'accent' => '#ff7a00',
+                'is_featured' => true,
+                'summary' => 'ظ…طھط¬ط± ظˆطھط·ط¨ظٹظ‚ ظ„ط·ظ„ط¨ ط§ظ„ظˆط¬ط¨ط§طھ ظ…ط¹ طھطھط¨ط¹ ط§ظ„ط·ظ„ط¨ ظˆظ„ظˆط­ط© ط¥ط¯ط§ط±ط© ظ„ظ„ظ…ط·ط¹ظ….',
+                'description' => 'طھطµظˆط± ظ„ظ…ظ†طµط© طھط±ط¨ط· ط§ظ„ظ…ط·ط§ط¹ظ… ط¨ط§ظ„ط¹ظ…ظ„ط§ط،: ظ‚ط§ط¦ظ…ط© ط·ط¹ط§ظ… طھظپط§ط¹ظ„ظٹط©طŒ ط³ظ„ط© ط³ط±ظٹط¹ط©طŒ ظˆظ…طھط§ط¨ط¹ط© ط­ط§ظ„ط© ط§ظ„ط·ظ„ط¨ ظ„ط­ط¸ط© ط¨ظ„ط­ط¸ط©طŒ ظ…ط¹ ظ„ظˆط­ط© ظٹط¯ظٹط± ظ…ظ†ظ‡ط§ طµط§ط­ط¨ ط§ظ„ظ…ط·ط¹ظ… ط§ظ„ظ‚ط§ط¦ظ…ط© ظˆط§ظ„ط·ظ„ط¨ط§طھ.',
+                'challenge' => 'طھظ‚ظ„ظٹظ„ ط®ط·ظˆط§طھ ط§ظ„ط·ظ„ط¨ ط¥ظ„ظ‰ ط£ظ‚ظ„ ط¹ط¯ط¯ ظ…ظ…ظƒظ†طŒ ظˆطھظ†ط¸ظٹظ… ط§ظ„ط·ظ„ط¨ط§طھ ط§ظ„ظ…طھط²ط§ظ…ظ†ط© ظپظٹ ط£ظˆظ‚ط§طھ ط§ظ„ط°ط±ظˆط©.',
+                'solution' => 'ظˆط§ط¬ظ‡ط© ط·ظ„ط¨ ظ…ظ† ط«ظ„ط§ط« ط®ط·ظˆط§طھطŒ ظˆط´ط§ط´ط© ظ…ط·ط¨ط® طھط¹ط±ط¶ ط§ظ„ط·ظ„ط¨ط§طھ ظ…ط±طھط¨ط© ط¨ط­ط³ط¨ ط§ظ„ط£ظˆظ„ظˆظٹط© ظ…ط¹ ط¥ط´ط¹ط§ط±ط§طھ ظ„ظ„ط¹ظ…ظٹظ„.',
+                'tags' => ['ظ‚ط§ط¦ظ…ط© ط·ط¹ط§ظ… طھظپط§ط¹ظ„ظٹط©', 'طھطھط¨ط¹ ط­ط§ظ„ط© ط§ظ„ط·ظ„ط¨', 'ظ„ظˆط­ط© ط¥ط¯ط§ط±ط©', 'ط¥ط´ط¹ط§ط±ط§طھ ظپظˆط±ظٹط©', 'طھظ‚ط§ط±ظٹط± ظٹظˆظ…ظٹط©'],
+            ],
+            [
+                'slug' => 'clinic-booking',
+                'title' => 'ظ†ط¸ط§ظ… ط­ط¬ظˆط²ط§طھ ط¹ظٹط§ط¯ط©',
+                'category' => 'طµط­ط©',
+                'accent' => '#14b8a6',
+                'is_featured' => true,
+                'summary' => 'ط­ط¬ط² ظ…ظˆط§ط¹ظٹط¯ ط¹ط¨ط± ط§ظ„ط¥ظ†طھط±ظ†طھ ظˆطھط°ظƒظٹط± ظ„ظ„ظ…ط±ط§ط¬ط¹ظٹظ† ظˆط¥ط¯ط§ط±ط© ظ„ط¬ط¯ط§ظˆظ„ ط§ظ„ط£ط·ط¨ط§ط،.',
+                'description' => 'ظ†ط¸ط§ظ… ظٹط®ظپظپ ط§ظ„ط¶ط؛ط· ط¹ظ„ظ‰ ط§ظ„ط§ط³طھظ‚ط¨ط§ظ„: ظٹط­ط¬ط² ط§ظ„ظ…ط±ط§ط¬ط¹ ظ…ظˆط¹ط¯ظ‡ ط¨ظ†ظپط³ظ‡طŒ ظˆظٹطµظ„ظ‡ طھط°ظƒظٹط± ظ‚ط¨ظ„ ط§ظ„ظ…ظˆط¹ط¯طŒ ظˆظٹط±ظ‰ ط§ظ„ط·ط¨ظٹط¨ ط¬ط¯ظˆظ„ظ‡ ط§ظ„ظٹظˆظ…ظٹ ط¨ظˆط¶ظˆط­.',
+                'challenge' => 'طھظ‚ظ„ظٹظ„ ط§ظ„ظ…ظˆط§ط¹ظٹط¯ ط§ظ„ط¶ط§ط¦ط¹ط© ظˆطھظ†ط¸ظٹظ… ط£ظˆظ‚ط§طھ ط£ظƒط«ط± ظ…ظ† ط·ط¨ظٹط¨ ط¯ظˆظ† طھط¹ط§ط±ط¶.',
+                'solution' => 'ط¬ط¯ظˆظ„ ظ…ط±ظ† ظ„ظƒظ„ ط·ط¨ظٹط¨طŒ ظˆطھط£ظƒظٹط¯ ظˆطھط°ظƒظٹط± طھظ„ظ‚ط§ط¦ظٹ ظ„ظ„ظ…ط±ط§ط¬ط¹طŒ ظˆطµظپط­ط© ط­ط¬ط² ط¨ط³ظٹط·ط© طھط¹ظ…ظ„ ط¹ظ„ظ‰ ط§ظ„ط¬ظˆط§ظ„.',
+                'tags' => ['ط­ط¬ط² ط¹ط¨ط± ط§ظ„ط¥ظ†طھط±ظ†طھ', 'طھط°ظƒظٹط± طھظ„ظ‚ط§ط¦ظٹ', 'ط¬ط¯ط§ظˆظ„ ط§ظ„ط£ط·ط¨ط§ط،', 'ظ…ظ„ظپ ظ…ط±ط§ط¬ط¹', 'طھظ‚ط§ط±ظٹط± ط§ظ„ط­ط¶ظˆط±'],
+            ],
+            [
+                'slug' => 'learning-platform',
+                'title' => 'ظ…ظ†طµط© ط¯ظˆط±ط§طھ طھط¯ط±ظٹط¨ظٹط©',
+                'category' => 'طھط¹ظ„ظٹظ…',
+                'accent' => '#6b73ff',
+                'is_featured' => true,
+                'summary' => 'ظ…ظ†طµط© ظ„ط¹ط±ط¶ ط§ظ„ط¯ظˆط±ط§طھ ظˆط§ظ„طھط³ط¬ظٹظ„ ظˆظ…طھط§ط¨ط¹ط© طھظ‚ط¯ظ… ط§ظ„ط·ظ„ط§ط¨ ظˆط¥طµط¯ط§ط± ط§ظ„ط´ظ‡ط§ط¯ط§طھ.',
+                'description' => 'ظ…ط³ط§ط­ط© طھط¹ظ„ظٹظ…ظٹط© ظ…طھظƒط§ظ…ظ„ط©: ظٹط¹ط±ط¶ ط§ظ„ظ…ط¯ط±ط¨ ط¯ظˆط±ط§طھظ‡طŒ ظٹط³ط¬ظ„ ط§ظ„ط·ط§ظ„ط¨ ظˆظٹطھط§ط¨ط¹ ط¯ط±ظˆط³ظ‡طŒ ظˆطھطµط¯ط± ط§ظ„ط´ظ‡ط§ط¯ط© طھظ„ظ‚ط§ط¦ظٹط§ظ‹ ط¹ظ†ط¯ ط§ظ„ط¥طھظ…ط§ظ….',
+                'challenge' => 'طھظ‚ط¯ظٹظ… طھط¬ط±ط¨ط© طھط¹ظ„ظ… ط³ظ„ط³ط© ظˆظ…طھط§ط¨ط¹ط© طھظ‚ط¯ظ… ظ…ط¦ط§طھ ط§ظ„ط·ظ„ط§ط¨ ط¯ظˆظ† ط¬ظ‡ط¯ ظٹط¯ظˆظٹ.',
+                'solution' => 'ظ…ط³ط§ط± طھط¹ظ„ظ… ظˆط§ط¶ط­ ظ„ظƒظ„ ط¯ظˆط±ط©طŒ ظˆط´ط±ظٹط· طھظ‚ط¯ظ…طŒ ظˆط§ط®طھط¨ط§ط±ط§طھ ظ‚طµظٹط±ط©طŒ ظˆط´ظ‡ط§ط¯ط§طھ طھظڈطµط¯ط± طھظ„ظ‚ط§ط¦ظٹط§ظ‹.',
+                'tags' => ['ط¯ط±ظˆط³ ظ…ط±ط¦ظٹط© ظˆظ…ط±ظپظ‚ط§طھ', 'ظ…طھط§ط¨ط¹ط© ط§ظ„طھظ‚ط¯ظ…', 'ط§ط®طھط¨ط§ط±ط§طھ ظ‚طµظٹط±ط©', 'ط´ظ‡ط§ط¯ط§طھ طھظ„ظ‚ط§ط¦ظٹط©', 'ظ„ظˆط­ط© ظ„ظ„ظ…ط¯ط±ط¨'],
+            ],
+            [
+                'slug' => 'real-estate-showcase',
+                'title' => 'ظˆط§ط¬ظ‡ط© ط¹ط±ط¶ ط¹ظ‚ط§ط±ط§طھ',
+                'category' => 'ط¹ظ‚ط§ط±ط§طھ',
+                'accent' => '#8b5cf6',
+                'is_featured' => false,
+                'summary' => 'ظ…ظˆظ‚ط¹ ظ„ط¹ط±ط¶ ط§ظ„ط¹ظ‚ط§ط±ط§طھ ظ…ط¹ ط¨ط­ط« ظ…طھظ‚ط¯ظ… ظˆط®ط±ظٹط·ط© ظˆطھظˆط§طµظ„ ظ…ط¨ط§ط´ط±.',
+                'description' => 'ظˆط§ط¬ظ‡ط© ط£ظ†ظٹظ‚ط© طھط¹ط±ط¶ ط§ظ„ط¹ظ‚ط§ط±ط§طھ ط¨طµظˆط± ظƒط¨ظٹط±ط© ظˆطھظپط§طµظٹظ„ ظˆط§ط¶ط­ط©طŒ ظ…ط¹ ظپظ„ط§طھط± طھط³ط§ط¹ط¯ ط§ظ„ط²ط§ط¦ط± ط¹ظ„ظ‰ ط§ظ„ظˆطµظˆظ„ ط¥ظ„ظ‰ ظ…ط§ ظٹظ†ط§ط³ط¨ظ‡ ط¨ط³ط±ط¹ط©.',
+                'challenge' => 'ط¬ط¹ظ„ ط§ظ„ط¨ط­ط« ط¨ظٹظ† ط¹ط¯ط¯ ظƒط¨ظٹط± ظ…ظ† ط§ظ„ط¹ظ‚ط§ط±ط§طھ ط³ط±ظٹط¹ط§ظ‹ ظˆظ…ظ…طھط¹ط§ظ‹.',
+                'solution' => 'ظپظ„ط§طھط± ط°ظƒظٹط© ط¨ط­ط³ط¨ ط§ظ„ظ†ظˆط¹ ظˆط§ظ„ط³ط¹ط± ظˆط§ظ„ظ…ظˆظ‚ط¹طŒ ظˆطµظپط­ط© طھظپطµظٹظ„ظٹط© ظ„ظƒظ„ ط¹ظ‚ط§ط± ظ…ط¹ ط²ط± طھظˆط§طµظ„ ظ…ط¨ط§ط´ط±.',
+                'tags' => ['ط¨ط­ط« ظˆظپظ„طھط±ط© ظ…طھظ‚ط¯ظ…ط©', 'ظ…ط¹ط±ط¶ طµظˆط±', 'ط¹ط±ط¶ ط¹ظ„ظ‰ ط§ظ„ط®ط±ظٹط·ط©', 'ط§ظ„ظ…ظپط¶ظ„ط©', 'طھظˆط§طµظ„ ظ…ط¨ط§ط´ط±'],
+            ],
+            [
+                'slug' => 'fleet-management',
+                'title' => 'ظ†ط¸ط§ظ… ط¥ط¯ط§ط±ط© ط£ط³ط·ظˆظ„',
+                'category' => 'ظ†ظ‚ظ„ ظˆظ„ظˆط¬ط³طھظٹط§طھ',
+                'accent' => '#f59e0b',
+                'is_featured' => false,
+                'summary' => 'ظ„ظˆط­ط© طھط­ظƒظ… ظ„ظ…طھط§ط¨ط¹ط© ط§ظ„ظ…ط±ظƒط¨ط§طھ ظˆط§ظ„ط±ط­ظ„ط§طھ ظˆط§ظ„طµظٹط§ظ†ط© ط§ظ„ط¯ظˆط±ظٹط©.',
+                'description' => 'ظ†ط¸ط§ظ… ظٹط¬ظ…ط¹ ط¨ظٹط§ظ†ط§طھ ط§ظ„ط£ط³ط·ظˆظ„ ظپظٹ ظ„ظˆط­ط© ظˆط§ط­ط¯ط©: ط£ظٹظ† ظƒظ„ ظ…ط±ظƒط¨ط©طŒ ظ…طھظ‰ طھط­طھط§ط¬ طµظٹط§ظ†ط©طŒ ظˆظƒظ… طھظƒظ„ظپ ط§ظ„ط±ط­ظ„ط§طھ.',
+                'challenge' => 'ط؛ظٹط§ط¨ ط§ظ„ط±ط¤ظٹط© ط§ظ„ظ…ظˆط­ط¯ط© ط¹ظ† ط­ط§ظ„ط© ط§ظ„ظ…ط±ظƒط¨ط§طھ ظˆطھظƒط§ظ„ظٹظپظ‡ط§.',
+                'solution' => 'ظ„ظˆط­ط© ظ…ط¤ط´ط±ط§طھ ظˆظ…طھط§ط¨ط¹ط© ظ„ظ„ط±ط­ظ„ط§طھ ظˆط¬ط¯ظˆظ„ط© ظ„ظ„طµظٹط§ظ†ط© ظ…ط¹ طھظ†ط¨ظٹظ‡ط§طھ ظ‚ط¨ظ„ ط§ظ„ط§ط³طھط­ظ‚ط§ظ‚.',
+                'tags' => ['ظ„ظˆط­ط© ظ…ط¤ط´ط±ط§طھ', 'ط¬ط¯ظˆظ„ط© ط§ظ„ط±ط­ظ„ط§طھ', 'طھظ†ط¨ظٹظ‡ط§طھ ط§ظ„طµظٹط§ظ†ط©', 'طھظ‚ط§ط±ظٹط± ط§ظ„طھظƒط§ظ„ظٹظپ', 'طµظ„ط§ط­ظٹط§طھ ط§ظ„ظ…ظˆط¸ظپظٹظ†'],
+            ],
+            [
+                'slug' => 'fashion-store',
+                'title' => 'ظ…طھط¬ط± ط£ط²ظٹط§ط، ط¥ظ„ظƒطھط±ظˆظ†ظٹ',
+                'category' => 'طھط¬ط§ط±ط© ط¥ظ„ظƒطھط±ظˆظ†ظٹط©',
+                'accent' => '#f43f5e',
+                'is_featured' => false,
+                'summary' => 'ظ…طھط¬ط± ط¨طھط¬ط±ط¨ط© طھط³ظˆظ‚ ط£ظ†ظٹظ‚ط© ظˆط¹ط±ط¶ ط¬ط°ط§ط¨ ظ„ظ„ظ…ظ†طھط¬ط§طھ ظˆط¥ط¯ط§ط±ط© ط³ظ‡ظ„ط© ظ„ظ„ط·ظ„ط¨ط§طھ.',
+                'description' => 'ظ…طھط¬ط± ظٹط¶ط¹ ط§ظ„طµظˆط±ط© ط£ظˆظ„ط§ظ‹: ط¹ط±ط¶ ظƒط¨ظٹط± ظ„ظ„ظ…ظ†طھط¬ط§طھطŒ ط§ط®طھظٹط§ط± ط³ط±ظٹط¹ ظ„ظ„ظ…ظ‚ط§ط³ ظˆط§ظ„ظ„ظˆظ†طŒ ظˆط¥طھظ…ط§ظ… ط´ط±ط§ط، ط¨ط®ط·ظˆط§طھ ظ‚طµظٹط±ط©.',
+                'challenge' => 'ط¥ط¨ط±ط§ط² ط§ظ„ظ…ظ†طھط¬ط§طھ ط¨طµط±ظٹط§ظ‹ ط¯ظˆظ† ط¥ط¨ط·ط§ط، طھط­ظ…ظٹظ„ ط§ظ„طµظپط­ط§طھ.',
+                'solution' => 'طµظˆط± ظ…ط­ط³ظ‘ظ†ط© ظˆطھط­ظ…ظٹظ„ طھط¯ط±ظٹط¬ظٹطŒ ظˆطµظپط­ط© ظ…ظ†طھط¬ ظˆط§ط¶ط­ط©طŒ ظˆظ„ظˆط­ط© طھطھظٹط­ طھط­ط¯ظٹط« ط§ظ„ظƒطھط§ظ„ظˆط¬ ط¨ط³ظ‡ظˆظ„ط©.',
+                'tags' => ['ط¹ط±ط¶ ظ…ظ†طھط¬ط§طھ ط¨طµط±ظٹ', 'ظ…ظ‚ط§ط³ط§طھ ظˆط£ظ„ظˆط§ظ†', 'ط³ظ„ط© ط³ط±ظٹط¹ط©', 'ط£ظƒظˆط§ط¯ ط®طµظ…', 'ط¥ط¯ط§ط±ط© ط§ظ„ط·ظ„ط¨ط§طھ'],
+            ],
+        ];
+
+        foreach ($projects as $i => $data) {
+            Project::updateOrCreate(
+                ['slug' => $data['slug']],
+                $data + [
+                    'year' => 2026,
+                    'is_example' => true, // ظ†ظ…ط§ط°ط¬ طھظˆط¶ظٹط­ظٹط©طŒ ط£ط²ظ„ظ‡ط§ ط¹ظ†ط¯ ط¥ط¶ط§ظپط© ظ…ط´ط§ط±ظٹط¹ ط­ظ‚ظٹظ‚ظٹط©
+                    'status' => PublishStatus::Published,
+                    'sort_order' => $i + 1,
+                ],
+            );
+        }
+    }
+}
+
+
+
+==================== FILE: database\seeders\ServiceSeeder.php ====================
+<?php
+
+namespace Database\Seeders;
+
+use App\Enums\PublishStatus;
+use App\Models\Service;
+use Illuminate\Database\Seeder;
+
+class ServiceSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $services = [
+            [
+                'slug' => 'websites',
+                'title' => 'طھطµظ…ظٹظ… ظˆطھط·ظˆظٹط± ط§ظ„ظ…ظˆط§ظ‚ط¹',
+                'icon' => 'globe',
+                'summary' => 'ظ…ظˆط§ظ‚ط¹ طھط¹ط±ظٹظپظٹط© ط³ط±ظٹط¹ط© ظˆط£ظ†ظٹظ‚ط© طھط¹ظƒط³ ظ‡ظˆظٹط© ط¹ظ…ظ„ظƒ ظˆطھظ‚ظ†ط¹ ط§ظ„ط²ط§ط¦ط± ط¨ط§ظ„طھظˆط§طµظ„ ظ…ط¹ظƒ.',
+                'description' => 'ظ†ط¨ظ†ظٹ ظ…ظˆظ‚ط¹ط§ظ‹ ظٹط¹ط¨ظ‘ط± ط¹ظ† ظ†ط´ط§ط·ظƒ ط¨ظˆط¶ظˆط­طŒ ظٹطھط­ظ…ظ‘ظ„ ط²ظٹط§ط±ط§طھ ظƒط«ظٹط±ط©طŒ ظˆظٹط¸ظ‡ط± ط¨ط£ظپط¶ظ„ طµظˆط±ط© ط¹ظ„ظ‰ ط§ظ„ط¬ظˆط§ظ„ ظˆط§ظ„ط­ط§ط³ظˆط¨. ظ†ط¨ط¯ط£ ط¨ظپظ‡ظ… ط¬ظ…ظ‡ظˆط±ظƒ ط«ظ… ظ†طµظ…ظ‘ظ… طھط¬ط±ط¨ط© طھظ‚ظˆط¯ ط§ظ„ط²ط§ط¦ط± ط¥ظ„ظ‰ ط§ظ„ط¥ط¬ط±ط§ط، ط§ظ„ظ…ط·ظ„ظˆط¨: ط§طھطµط§ظ„طŒ ط­ط¬ط²طŒ ط£ظˆ ط·ظ„ط¨.',
+                'features' => [
+                    'طھطµظ…ظٹظ… ظ…ط®طµطµ ظٹط¹ظƒط³ ظ‡ظˆظٹط© ظ†ط´ط§ط·ظƒ',
+                    'طھط¬ط§ظˆط¨ ظƒط§ظ…ظ„ ظ…ط¹ ط¬ظ…ظٹط¹ ط§ظ„ط´ط§ط´ط§طھ',
+                    'ط³ط±ط¹ط© طھط­ظ…ظٹظ„ ط¹ط§ظ„ظٹط©',
+                    'طھظ‡ظٹط¦ط© ظ„ظ…ط­ط±ظƒط§طھ ط§ظ„ط¨ط­ط«',
+                    'ظ„ظˆط­ط© ظ„طھط­ط¯ظٹط« ط§ظ„ظ…ط­طھظˆظ‰ ط¨ظ†ظپط³ظƒ',
+                    'ظ†ظ…ظˆط°ط¬ طھظˆط§طµظ„ ظˆط±ط¨ط· ظ…ط¹ ظˆط§طھط³ط§ط¨',
+                ],
+            ],
+            [
+                'slug' => 'online-stores',
+                'title' => 'ط§ظ„ظ…طھط§ط¬ط± ط§ظ„ط¥ظ„ظƒطھط±ظˆظ†ظٹط©',
+                'icon' => 'bag',
+                'summary' => 'ظ…طھط¬ط± ظ…طھظƒط§ظ…ظ„ ظٹط¹ط±ط¶ ظ…ظ†طھط¬ط§طھظƒ ظˆظٹط³طھظ‚ط¨ظ„ ط§ظ„ط·ظ„ط¨ط§طھ ظˆط§ظ„ظ…ط¯ظپظˆط¹ط§طھ ظˆظٹطھط§ط¨ط¹ ط§ظ„ظ…ط®ط²ظˆظ†.',
+                'description' => 'ظ†طµظ…ظ… ظ…طھط¬ط±ط§ظ‹ ظٹط³ظ‡ظ‘ظ„ ط¹ظ„ظ‰ ط§ظ„ط¹ظ…ظٹظ„ ط§ظ„ظˆطµظˆظ„ ط¥ظ„ظ‰ ط§ظ„ظ…ظ†طھط¬ ظˆط¥طھظ…ط§ظ… ط§ظ„ط´ط±ط§ط، ط¨ط®ط·ظˆط§طھ ظ‚ظ„ظٹظ„ط©طŒ ظˆظٹظ…ظ†ط­ظƒ ظ„ظˆط­ط© ظˆط§ط¶ط­ط© ظ„ط¥ط¯ط§ط±ط© ط§ظ„ظ…ظ†طھط¬ط§طھ ظˆط§ظ„ط·ظ„ط¨ط§طھ ظˆط§ظ„ط¹ظ…ظ„ط§ط،.',
+                'features' => [
+                    'ط¹ط±ط¶ ط§ظ„ظ…ظ†طھط¬ط§طھ ظˆط§ظ„طھطµظ†ظٹظپط§طھ ظˆط§ظ„ط¨ط­ط«',
+                    'ط³ظ„ط© ط´ط±ط§ط، ظˆط¥طھظ…ط§ظ… ط·ظ„ط¨ ط³ظ‡ظ„',
+                    'ط±ط¨ط· ظˆط³ط§ط¦ظ„ ط§ظ„ط¯ظپط¹ ط§ظ„ظ…ظ†ط§ط³ط¨ط© ظ„ط³ظˆظ‚ظƒ',
+                    'ط¥ط¯ط§ط±ط© ط§ظ„ظ…ط®ط²ظˆظ† ظˆط§ظ„ط·ظ„ط¨ط§طھ',
+                    'ط£ظƒظˆط§ط¯ ط®طµظ… ظˆط¹ط±ظˆط¶',
+                    'طھظ‚ط§ط±ظٹط± ظ…ط¨ظٹط¹ط§طھ ظ…ط¨ط³ط·ط©',
+                ],
+            ],
+            [
+                'slug' => 'mobile-apps',
+                'title' => 'طھط·ط¨ظٹظ‚ط§طھ ط§ظ„ط¬ظˆط§ظ„',
+                'icon' => 'smartphone',
+                'summary' => 'طھط·ط¨ظٹظ‚ط§طھ ط³ظ„ط³ط© ظ„ط£ط¬ظ‡ط²ط© ط£ظ†ط¯ط±ظˆظٹط¯ ظˆط¢ظٹظپظˆظ† طھظ‚ط±ظ‘ط¨ظƒ ظ…ظ† ط¹ظ…ظ„ط§ط¦ظƒ ظˆطھط³ظ‡ظ‘ظ„ ط¹ظ…ظ„ظ‡ظ… ظ…ط¹ظƒ.',
+                'description' => 'ظ…ظ† ط§ظ„ظپظƒط±ط© ط¥ظ„ظ‰ ط§ظ„ظ†ط´ط± ظپظٹ ط§ظ„ظ…طھط§ط¬ط±: ظ†ط­ط¯ط¯ ط§ظ„ظ…ط³ط§ط±ط§طھ ط§ظ„ط£ط³ط§ط³ظٹط©طŒ ظ†طµظ…ظ… ظˆط§ط¬ظ‡ط© ط¨ط³ظٹط·ط©طŒ ظˆظ†ط¨ظ†ظٹ طھط·ط¨ظٹظ‚ط§ظ‹ ط³ط±ظٹط¹ط§ظ‹ ظˆظ…ط³طھظ‚ط±ط§ظ‹طŒ ط«ظ… ظ†ط±ط§ظپظ‚ظƒ ظپظٹ ط§ظ„ط¥ط·ظ„ط§ظ‚ ظˆط§ظ„طھط­ط¯ظٹط«ط§طھ.',
+                'features' => [
+                    'طھطµظ…ظٹظ… ظˆط§ط¬ظ‡ط§طھ ط³ظ‡ظ„ط© ط§ظ„ط§ط³طھط®ط¯ط§ظ…',
+                    'طھط·ط¨ظٹظ‚ ظ„ط£ظ†ط¯ط±ظˆظٹط¯ ظˆط¢ظٹظپظˆظ†',
+                    'ط¥ط´ط¹ط§ط±ط§طھ ظپظˆط±ظٹط© ظ„ظ„ظ…ط³طھط®ط¯ظ…ظٹظ†',
+                    'ط­ط³ط§ط¨ط§طھ ظ…ط³طھط®ط¯ظ…ظٹظ† ظˆطھط³ط¬ظٹظ„ ط¯ط®ظˆظ„ ط¢ظ…ظ†',
+                    'ط±ط¨ط· ظ…ط¹ ط£ظ†ط¸ظ…طھظƒ ط§ظ„ط­ط§ظ„ظٹط©',
+                    'ظ†ط´ط± ظپظٹ ط§ظ„ظ…طھط§ط¬ط± ظˆظ…طھط§ط¨ط¹ط© ط§ظ„طھط­ط¯ظٹط«ط§طھ',
+                ],
+            ],
+            [
+                'slug' => 'custom-systems',
+                'title' => 'ط§ظ„ط£ظ†ط¸ظ…ط© ط§ظ„ظ…ط®طµطµط©',
+                'icon' => 'code',
+                'summary' => 'ط£ظ†ط¸ظ…ط© ط¥ط¯ط§ط±ط© طھظ†ط¸ظ‘ظ… ط¹ظ…ظ„ظƒ ط§ظ„ط¯ط§ط®ظ„ظٹ ظˆطھط®طھطµط± ط§ظ„ظˆظ‚طھ ظˆطھظ‚ظ„ظ„ ط§ظ„ط£ط®ط·ط§ط،.',
+                'description' => 'ط¥ط°ط§ ظƒط§ظ†طھ ط£ط¹ظ…ط§ظ„ظƒ طھظڈط¯ط§ط± ط¨ط§ظ„ط£ظˆط±ط§ظ‚ ط£ظˆ ط¨ط¬ط¯ط§ظˆظ„ ظ…طھظپط±ظ‚ط©طŒ ظپظ†ط¸ط§ظ… ظ…ط®طµطµ ظٹط¬ظ…ط¹ظ‡ط§ ظپظٹ ظ…ظƒط§ظ† ظˆط§ط­ط¯. ظ†ط¨ظ†ظٹظ‡ ط¹ظ„ظ‰ ظ…ظ‚ط§ط³ ط¹ظ…ظ„ظƒ: طµظ„ط§ط­ظٹط§طھ ظ„ظ„ظ…ظˆط¸ظپظٹظ†طŒ طھظ‚ط§ط±ظٹط± ظپظˆط±ظٹط©طŒ ظˆط£طھظ…طھط© ظ„ظ„ظ…ظ‡ط§ظ… ط§ظ„ظ…طھظƒط±ط±ط©.',
+                'features' => [
+                    'ظ„ظˆط­ط§طھ طھط­ظƒظ… ظˆطھظ‚ط§ط±ظٹط± ظپظˆط±ظٹط©',
+                    'طµظ„ط§ط­ظٹط§طھ ظ…طھط¹ط¯ط¯ط© ظ„ظ„ظ…ظˆط¸ظپظٹظ†',
+                    'ط£طھظ…طھط© ط§ظ„ظ…ظ‡ط§ظ… ط§ظ„ظ…طھظƒط±ط±ط©',
+                    'ط±ط¨ط· ط§ظ„ط£ظ†ط¸ظ…ط© ط¨ط¨ط¹ط¶ظ‡ط§',
+                    'ظ†ط³ط® ط§ط­طھظٹط§ط·ظٹ ظˆط­ظ…ط§ظٹط© ظ„ظ„ط¨ظٹط§ظ†ط§طھ',
+                    'ظ‚ط§ط¨ظ„ظٹط© ط§ظ„طھظˆط³ط¹ ظ…ط¹ ظ†ظ…ظˆ ط¹ظ…ظ„ظƒ',
+                ],
+            ],
+            [
+                'slug' => 'ui-ux-design',
+                'title' => 'طھطµظ…ظٹظ… ط§ظ„ظˆط§ط¬ظ‡ط§طھ ظˆطھط¬ط±ط¨ط© ط§ظ„ظ…ط³طھط®ط¯ظ…',
+                'icon' => 'layout',
+                'summary' => 'طھطµط§ظ…ظٹظ… ظˆط§ط¶ط­ط© ظˆط¬ظ…ظٹظ„ط© طھط¬ط¹ظ„ ظ…ظ†طھط¬ظƒ ط³ظ‡ظ„ط§ظ‹ ظپظٹ ط§ظ„ط§ط³طھط®ط¯ط§ظ… ظˆظ…ط­ط¨ظˆط¨ط§ظ‹.',
+                'description' => 'ظ†ط±ط³ظ… ط±ط­ظ„ط© ط§ظ„ظ…ط³طھط®ط¯ظ… ظ‚ط¨ظ„ ط±ط³ظ… ط§ظ„ط´ط§ط´ط§طھطŒ ط«ظ… ظ†ظ‚ط¯ظ… طھطµظ…ظٹظ…ط§ظ‹ ط¨طµط±ظٹط§ظ‹ ظ…طھظ†ط§ط³ظ‚ط§ظ‹ ظ…ط¹ ظ‡ظˆظٹطھظƒطŒ ظˆظ†ط¹ط±ط¶ظ‡ ط¹ظ„ظٹظƒ ظƒظ†ظ…ظˆط°ط¬ طھظپط§ط¹ظ„ظٹ ظ‚ط¨ظ„ ط§ظ„ط¨ط¯ط، ط¨ط§ظ„طھظ†ظپظٹط° ظ„طھطھط£ظƒط¯ ظ…ظ† ط§ظ„ظ†طھظٹط¬ط©.',
+                'features' => [
+                    'ط¯ط±ط§ط³ط© ط§ط­طھظٹط§ط¬ط§طھ ط§ظ„ظ…ط³طھط®ط¯ظ…ظٹظ†',
+                    'ظ…ط®ط·ط·ط§طھ ظˆظ…ط³ط§ط±ط§طھ ظˆط§ط¶ط­ط©',
+                    'طھطµظ…ظٹظ… ط¨طµط±ظٹ ظ…طھظƒط§ظ…ظ„',
+                    'ظ†ظ…ط§ط°ط¬ طھظپط§ط¹ظ„ظٹط© ظ‚ط¨ظ„ ط§ظ„طھظ†ظپظٹط°',
+                    'ظ†ط¸ط§ظ… طھطµظ…ظٹظ… ظ‚ط§ط¨ظ„ ظ„ظ„طھظˆط³ط¹',
+                    'ظ…ط±ط§ط¬ط¹ط© ظˆطھط­ط³ظٹظ† ط¨ط¹ط¯ ط§ظ„ط¥ط·ظ„ط§ظ‚',
+                ],
+            ],
+            [
+                'slug' => 'hosting-support',
+                'title' => 'ط§ظ„ط§ط³طھط¶ط§ظپط© ظˆط§ظ„ط¯ط¹ظ… ط§ظ„ظپظ†ظٹ',
+                'icon' => 'cloud',
+                'summary' => 'ط§ط³طھط¶ط§ظپط© ط¢ظ…ظ†ط© ظˆطµظٹط§ظ†ط© ظˆظ…طھط§ط¨ط¹ط© ظ…ط³طھظ…ط±ط© ظ„ظٹط¨ظ‚ظ‰ ظ…ط´ط±ظˆط¹ظƒ ط³ط±ظٹط¹ط§ظ‹ ظˆط¢ظ…ظ†ط§ظ‹.',
+                'description' => 'ظ†طھظˆظ„ظ‰ ط¹ظ†ظƒ ط§ظ„ط¬ط§ظ†ط¨ ط§ظ„ظپظ†ظٹ ط¨ط¹ط¯ ط§ظ„ط¥ط·ظ„ط§ظ‚: ط§ط³طھط¶ط§ظپط© ظ…ظˆط«ظˆظ‚ط©طŒ ظ†ط³ط® ط§ط­طھظٹط§ط·ظٹ ظ…ظ†طھط¸ظ…طŒ ظ…ط±ط§ظ‚ط¨ط© ظ„ظ„ط£ط¯ط§ط،طŒ ظˆط­ظ„ظ‘ ط³ط±ظٹط¹ ظ„ط£ظٹ ظ…ط´ظƒظ„ط© طھط¸ظ‡ط±طŒ ظ„طھط±ظƒظ‘ط² ط£ظ†طھ ط¹ظ„ظ‰ ط¹ظ…ظ„ظƒ.',
+                'features' => [
+                    'ط§ط³طھط¶ط§ظپط© ط³ط±ظٹط¹ط© ظˆط¢ظ…ظ†ط©',
+                    'ط´ظ‡ط§ط¯ط© ط­ظ…ط§ظٹط© ظˆطھط´ظپظٹط±',
+                    'ظ†ط³ط® ط§ط­طھظٹط§ط·ظٹ ظ…ظ†طھط¸ظ…',
+                    'ظ…ط±ط§ظ‚ط¨ط© ط§ظ„ط£ط¯ط§ط، ظˆط§ظ„ط£ط¹ط·ط§ظ„',
+                    'طھط­ط¯ظٹط«ط§طھ ظˆطµظٹط§ظ†ط© ط¯ظˆط±ظٹط©',
+                    'ط¯ط¹ظ… ظپظ†ظٹ ط³ط±ظٹط¹ ط§ظ„ط§ط³طھط¬ط§ط¨ط©',
+                ],
+            ],
+        ];
+
+        foreach ($services as $i => $data) {
+            Service::updateOrCreate(
+                ['slug' => $data['slug']],
+                $data + ['status' => PublishStatus::Published, 'sort_order' => $i + 1],
+            );
+        }
+    }
+}
+
+
+
+==================== FILE: public\index.php ====================
+<?php
+
+use Illuminate\Foundation\Application;
+use Illuminate\Http\Request;
+
+define('LARAVEL_START', microtime(true));
+
+// Determine if the application is in maintenance mode...
+if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php')) {
+    require $maintenance;
+}
+
+// Register the Composer autoloader...
+require __DIR__.'/../vendor/autoload.php';
+
+// Bootstrap Laravel and handle the request...
+/** @var Application $app */
+$app = require_once __DIR__.'/../bootstrap/app.php';
+
+$app->handleRequest(Request::capture());
+
+
+
+==================== FILE: resources\css\app.css ====================
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+
+
+==================== FILE: resources\js\app.js ====================
+import './bootstrap';
+
+
+
+==================== FILE: resources\js\bootstrap.js ====================
+import axios from 'axios';
+window.axios = axios;
+
+window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+
+
+
+==================== FILE: resources\views\home.blade.php ====================
+@extends('layouts.app')
+
+@section('title', 'ط£ظپظ‚ | ط­ظ„ظˆظ„ ط±ظ‚ظ…ظٹط© ظˆظ…ظ†طµط§طھ ظˆظٹط¨')
+
+@section('content')
+    <header class="section" style="border-bottom: 1px solid var(--border); background: radial-gradient(circle at 80% 15%, rgba(255,122,0,.16), transparent 48%);">
+        <div class="container">
+            <div style="color: var(--accent); font-weight: 700; font-size: 0.9rem;">ظ…ظ†طµط© ط£ظپظ‚ â€¢ OFOQ</div>
+            <h1 style="font-size: clamp(2rem, 4.5vw, 3.3rem); line-height: 1.2; margin: 0.75rem 0 1rem; max-width: 18ch;">
+                ظ†ط¨ظ†ظٹ ظ…ظ†طھط¬ط§طھ ط±ظ‚ظ…ظٹط© ظˆط§ط¶ط­ط©طŒ ط³ط±ظٹط¹ط©طŒ ظˆظ‚ط§ط¨ظ„ط© ظ„ظ„طھظˆط³ط¹
+            </h1>
+            <p style="color: var(--muted); max-width: 58ch; font-size: 1.06rem; margin: 0 0 1.75rem;">
+                طھطµظ…ظٹظ… ظˆطھط·ظˆظٹط± ظ…ظˆط§ظ‚ط¹ ظˆظ…ظ†طµط§طھ ط¹ط±ط¨ظٹط© ط¨ظ‡ظˆظٹط© ظ…طھظ…ط§ط³ظƒط© ظˆطھط¬ط±ط¨ط© ط§ط³طھط®ط¯ط§ظ… ط¯ظ‚ظٹظ‚ط© ظ…ظ† ط§ظ„ظپظƒط±ط© ط­طھظ‰ ط§ظ„ط¥ط·ظ„ط§ظ‚.
+            </p>
+            <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+                <a class="btn btn-primary" href="{{ route('projects.index') }}">ط§ط³طھط¹ط±ط¶ ط§ظ„ظ…ط´ط§ط±ظٹط¹</a>
+                <a class="btn btn-ghost" href="{{ route('services.index') }}">ط®ط¯ظ…ط§طھظ†ط§</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2 style="margin: 0;">ط§ظ„ط®ط¯ظ…ط§طھ</h2>
+                    <p class="muted">ط­ظ„ظˆظ„ ظ…طµظ…ظ…ط© ظ„طھط؛ط·ظٹط© ط¯ظˆط±ط© ط§ظ„ظ…ظ†طھط¬ ط¨ط§ظ„ظƒط§ظ…ظ„.</p>
+                </div>
+                <a class="btn btn-ghost" href="{{ route('services.index') }}">ظƒظ„ ط§ظ„ط®ط¯ظ…ط§طھ</a>
+            </div>
+            <div class="grid-3">
+                @foreach($services as $service)
+                    <x-service-card :service="$service" />
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2 style="margin: 0;">ظ…ط´ط§ط±ظٹط¹ ظ…ط®طھط§ط±ط©</h2>
+                    <p class="muted">ظ†ظ…ط§ط°ط¬ ظˆط£ط¹ظ…ط§ظ„ ظ…ظ†ط´ظˆط±ط© ظ…ط®طھط§ط±ط© ط¨ط¹ظ†ط§ظٹط©.</p>
+                </div>
+                <a class="btn btn-ghost" href="{{ route('projects.index') }}">ظƒظ„ ط§ظ„ظ…ط´ط§ط±ظٹط¹</a>
+            </div>
+            <div class="grid-3">
+                @foreach($featuredProjects as $project)
+                    <x-project-card :project="$project" />
+                @endforeach
+            </div>
+        </div>
+    </section>
+@endsection
+
+
+
+==================== FILE: resources\views\admin\dashboard.blade.php ====================
+@extends('admin.layouts.app')
+
+@section('title', 'ط§ظ„ط±ط¦ظٹط³ظٹط©')
+@section('page_title', 'ظ†ط¸ط±ط© ط¹ط§ظ…ط©')
+
+@section('topbar_actions')
+    <div style="display: flex; gap: 0.5rem;">
+        <a href="{{ route('admin.projects.create') }}" class="btn btn-primary">+ ظ…ط´ط±ظˆط¹ ط¬ط¯ظٹط¯</a>
+        <a href="{{ route('admin.services.create') }}" class="btn">+ ط®ط¯ظ…ط© ط¬ط¯ظٹط¯ط©</a>
+    </div>
+@endsection
+
+@section('content')
+    <section class="stats">
+        <div class="card">
+            <div class="stat-label">ط¥ط¬ظ…ط§ظ„ظٹ ط§ظ„ظ…ط´ط§ط±ظٹط¹</div>
+            <div class="stat-value">{{ $stats['projects_total'] }}</div>
+        </div>
+        <div class="card">
+            <div class="stat-label">ط§ظ„ظ…ط´ط§ط±ظٹط¹ ط§ظ„ظ…ظ†ط´ظˆط±ط©</div>
+            <div class="stat-value" style="color: var(--ok);">{{ $stats['projects_published'] }}</div>
+        </div>
+        <div class="card">
+            <div class="stat-label">ط§ظ„ظ…ط´ط§ط±ظٹط¹ ط§ظ„ظ…ظ…ظٹط²ط©</div>
+            <div class="stat-value" style="color: var(--accent);">{{ $stats['projects_featured'] }}</div>
+        </div>
+        <div class="card">
+            <div class="stat-label">ط¥ط¬ظ…ط§ظ„ظٹ ط§ظ„ط®ط¯ظ…ط§طھ</div>
+            <div class="stat-value">{{ $stats['services_total'] }}</div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3 style="margin: 0;">ط£ط­ط¯ط« ط§ظ„ظ…ط´ط§ط±ظٹط¹</h3>
+            <a href="{{ route('admin.projects.index') }}" class="btn">ط¹ط±ط¶ ط§ظ„ظƒظ„</a>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ط§ظ„ط¹ظ†ظˆط§ظ†</th>
+                        <th>ط§ظ„طھطµظ†ظٹظپ</th>
+                        <th>ط§ظ„ط³ظ†ط©</th>
+                        <th>ط§ظ„ط­ط§ظ„ط©</th>
+                        <th>ظ…ظ…ظٹط²</th>
+                        <th>ط¥ط¬ط±ط§ط،ط§طھ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($latestProjects as $project)
+                        <tr>
+                            <td>{{ $project->title }}</td>
+                            <td>{{ $project->category ?: 'â€”' }}</td>
+                            <td>{{ $project->year ?: 'â€”' }}</td>
+                            <td>
+                                <span class="badge {{ $project->status === 'published' ? 'badge-ok' : 'badge-warn' }}">
+                                    {{ $project->status === 'published' ? 'ظ…ظ†ط´ظˆط±' : 'ظ…ط³ظˆط¯ط©' }}
+                                </span>
+                            </td>
+                            <td>{{ $project->is_featured ? 'ظ†ط¹ظ…' : 'ظ„ط§' }}</td>
+                            <td>
+                                <a href="{{ route('admin.projects.edit', $project) }}" class="btn">طھط¹ط¯ظٹظ„</a>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="6" style="color: var(--muted); text-align: center;">ظ„ط§ طھظˆط¬ط¯ ظ…ط´ط§ط±ظٹط¹ ط¨ط¹ط¯.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </section>
+@endsection
+
+
+
+==================== FILE: resources\views\admin\projects\form.blade.php ====================
+@extends('admin.layouts.app')
+
+@section('title', $project->exists ? 'طھط¹ط¯ظٹظ„ ظ…ط´ط±ظˆط¹' : 'ظ…ط´ط±ظˆط¹ ط¬ط¯ظٹط¯')
+@section('page_title', $project->exists ? 'طھط¹ط¯ظٹظ„: ' . $project->title : 'ط¥ط¶ط§ظپط© ظ…ط´ط±ظˆط¹ ط¬ط¯ظٹط¯')
+
+@section('content')
+    <form class="card" style="display: grid; gap: 1.25rem;"
+          method="POST"
+          enctype="multipart/form-data"
+          action="{{ $project->exists ? route('admin.projects.update', $project) : route('admin.projects.store') }}">
+        @csrf
+        @if($project->exists) @method('PUT') @endif
+
+        <div class="form-grid">
+            <div class="field">
+                <label>ط¹ظ†ظˆط§ظ† ط§ظ„ظ…ط´ط±ظˆط¹ *</label>
+                <input name="title" value="{{ old('title', $project->title) }}" required maxlength="180">
+            </div>
+            <div class="field">
+                <label>ط§ظ„ط±ط§ط¨ط· ط§ظ„ظ…ط®طھطµط± (slug) *</label>
+                <input name="slug" value="{{ old('slug', $project->slug) }}" required maxlength="200">
+            </div>
+            <div class="field">
+                <label>ط§ظ„طھطµظ†ظٹظپ</label>
+                <input name="category" value="{{ old('category', $project->category) }}" placeholder="طھط¬ط§ط±ط©طŒ طµط­ط©طŒ طھط¹ظ„ظٹظ…...">
+            </div>
+            <div class="field">
+                <label>ط§ظ„ط³ظ†ط©</label>
+                <input type="number" name="year" value="{{ old('year', $project->year) }}" placeholder="2026">
+            </div>
+            <div class="field">
+                <label>ظ„ظˆظ† ط§ظ„ط؛ظ„ط§ظپ (accent)</label>
+                <input type="color" name="accent" value="{{ old('accent', $project->accent ?: '#ff7a00') }}" style="height: 44px; padding: 4px;">
+            </div>
+            <div class="field">
+                <label>ط§ظ„ط­ط§ظ„ط©</label>
+                <select name="status">
+                    <option value="draft" @selected(old('status', $project->status) === 'draft')>ظ…ط³ظˆط¯ط©</option>
+                    <option value="published" @selected(old('status', $project->status) === 'published')>ظ…ظ†ط´ظˆط±</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>ط§ظ„طھط±طھظٹط¨</label>
+                <input type="number" name="sort_order" value="{{ old('sort_order', $project->sort_order ?? 0) }}">
+            </div>
+            <div class="field">
+                <label>ط§ط³ظ… ط§ظ„ط¹ظ…ظٹظ„</label>
+                <input name="client_name" value="{{ old('client_name', $project->client_name) }}">
+            </div>
+        </div>
+
+        <div class="field">
+            <label>ظ…ظ„ط®طµ ظ‚طµظٹط±</label>
+            <textarea name="summary" rows="2" maxlength="500">{{ old('summary', $project->summary) }}</textarea>
+        </div>
+
+        <div class="field">
+            <label>ط§ظ„ظˆطµظپ ط§ظ„ظƒط§ظ…ظ„</label>
+            <textarea name="description" rows="4">{{ old('description', $project->description) }}</textarea>
+        </div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label>ط§ظ„طھط­ط¯ظٹ</label>
+                <textarea name="challenge" rows="3">{{ old('challenge', $project->challenge) }}</textarea>
+            </div>
+            <div class="field">
+                <label>ط§ظ„ط­ظ„</label>
+                <textarea name="solution" rows="3">{{ old('solution', $project->solution) }}</textarea>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label>ط§ظ„ظˆط³ظˆظ… (ظ…ظپطµظˆظ„ط© ط¨ظپط§طµظ„ط©)</label>
+                <input name="tags_text" value="{{ old('tags_text', is_array($project->tags) ? implode(', ', $project->tags) : '') }}" placeholder="Laravel, Astro, UI">
+            </div>
+            <div class="field">
+                <label>ط±ط§ط¨ط· ط§ظ„ظ…ط´ط±ظˆط¹</label>
+                <input type="url" name="project_url" value="{{ old('project_url', $project->project_url) }}" placeholder="https://...">
+            </div>
+            <div class="field">
+                <label>طµظˆط±ط© ط§ظ„ط؛ظ„ط§ظپ</label>
+                <input type="file" name="cover_image" accept="image/*">
+            </div>
+            <div class="field">
+                <label>ظ…ط¹ط±ط¶ ط§ظ„طµظˆط±</label>
+                <input type="file" name="gallery[]" accept="image/*" multiple>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label>Meta Title</label>
+                <input name="meta_title" value="{{ old('meta_title', $project->meta_title) }}" maxlength="160">
+            </div>
+            <div class="field">
+                <label>Meta Description</label>
+                <input name="meta_description" value="{{ old('meta_description', $project->meta_description) }}" maxlength="300">
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $project->is_featured))> ظ…ط´ط±ظˆط¹ ظ…ظ…ظٹط² (ظٹط¸ظ‡ط± ظپظٹ ط§ظ„ط±ط¦ظٹط³ظٹط©)
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="checkbox" name="is_example" value="1" @checked(old('is_example', $project->is_example))> ظ†ظ…ظˆط°ط¬ طھظˆط¶ظٹط­ظٹ
+            </label>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem;">
+            <button type="submit" class="btn btn-primary">{{ $project->exists ? 'ط­ظپط¸ ط§ظ„طھط¹ط¯ظٹظ„ط§طھ' : 'ط¥ظ†ط´ط§ط، ط§ظ„ظ…ط´ط±ظˆط¹' }}</button>
+            <a href="{{ route('admin.projects.index') }}" class="btn">ط¥ظ„ط؛ط§ط،</a>
+        </div>
+    </form>
+@endsection
+
+
+
+==================== FILE: resources\views\admin\projects\index.blade.php ====================
+@extends('layouts.admin')
+
+@section('title', 'ط¥ط¯ط§ط±ط© ط§ظ„ظ…ط´ط§ط±ظٹط¹ | ط£ظپظ‚')
+
+@section('content')
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+        <h1 style="margin:0;">ط§ظ„ظ…ط´ط§ط±ظٹط¹</h1>
+        <a href="{{ route('admin.projects.create') }}" class="btn btn-primary">ط¥ط¶ط§ظپط© ظ…ط´ط±ظˆط¹</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ط§ظ„ط¹ظ†ظˆط§ظ†</th>
+                <th>ط§ظ„طھطµظ†ظٹظپ</th>
+                <th>ط§ظ„ط­ط§ظ„ط©</th>
+                <th>ط¥ط¬ط±ط§ط،ط§طھ</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse($projects as $project)
+                <tr>
+                    <td>{{ $project->title }}</td>
+                    <td>{{ $project->category ?? '-' }}</td>
+                    <td>{{ $project->status }}</td>
+                    <td style="display:flex; gap:0.5rem;">
+                        <a href="{{ route('admin.projects.edit', $project) }}">طھط¹ط¯ظٹظ„</a>
+                        <form method="POST" action="{{ route('admin.projects.destroy', $project) }}">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">ط­ط°ظپ</button>
+                        </form>
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="4">ظ„ط§ طھظˆط¬ط¯ ظ…ط´ط§ط±ظٹط¹ ط¨ط¹ط¯.</td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
+
+    {{ $projects->links() }}
+@endsection
+
+
+
+==================== FILE: resources\views\admin\services\form.blade.php ====================
+@extends('admin.layouts.app')
+
+@section('title', $service->exists ? 'طھط¹ط¯ظٹظ„ ط®ط¯ظ…ط©' : 'ط®ط¯ظ…ط© ط¬ط¯ظٹط¯ط©')
+@section('page_title', $service->exists ? 'طھط¹ط¯ظٹظ„: ' . $service->title : 'ط¥ط¶ط§ظپط© ط®ط¯ظ…ط© ط¬ط¯ظٹط¯ط©')
+
+@section('content')
+    <form class="card" style="display: grid; gap: 1.25rem;"
+          method="POST"
+          enctype="multipart/form-data"
+          action="{{ $service->exists ? route('admin.services.update', $service) : route('admin.services.store') }}">
+        @csrf
+        @if($service->exists) @method('PUT') @endif
+
+        <div class="form-grid">
+            <div class="field">
+                <label>ط¹ظ†ظˆط§ظ† ط§ظ„ط®ط¯ظ…ط© *</label>
+                <input name="title" value="{{ old('title', $service->title) }}" required maxlength="150">
+            </div>
+            <div class="field">
+                <label>ط§ظ„ط±ط§ط¨ط· ط§ظ„ظ…ط®طھطµط± (slug) *</label>
+                <input name="slug" value="{{ old('slug', $service->slug) }}" required maxlength="180">
+            </div>
+            <div class="field">
+                <label>ظ…ظپطھط§ط­ ط§ظ„ط£ظٹظ‚ظˆظ†ط© (icon)</label>
+                <input name="icon" value="{{ old('icon', $service->icon) }}" placeholder="globe, bag, code...">
+            </div>
+            <div class="field">
+                <label>ط§ظ„ط­ط§ظ„ط©</label>
+                <select name="status">
+                    <option value="draft" @selected(old('status', $service->status) === 'draft')>ظ…ط³ظˆط¯ط©</option>
+                    <option value="published" @selected(old('status', $service->status) === 'published')>ظ…ظ†ط´ظˆط±</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>ط§ظ„طھط±طھظٹط¨</label>
+                <input type="number" name="sort_order" value="{{ old('sort_order', $service->sort_order ?? 0) }}">
+            </div>
+            <div class="field">
+                <label>طµظˆط±ط© ط§ظ„ط®ط¯ظ…ط©</label>
+                <input type="file" name="image" accept="image/*">
+            </div>
+        </div>
+
+        <div class="field">
+            <label>ظ…ظ„ط®طµ ظ‚طµظٹط±</label>
+            <textarea name="summary" rows="2" maxlength="500">{{ old('summary', $service->summary) }}</textarea>
+        </div>
+
+        <div class="field">
+            <label>ط§ظ„ظˆطµظپ ط§ظ„ظƒط§ظ…ظ„</label>
+            <textarea name="description" rows="4">{{ old('description', $service->description) }}</textarea>
+        </div>
+
+        <div class="field">
+            <label>ظ…ط§ط°ط§ طھط´ظ…ظ„ ط§ظ„ط®ط¯ظ…ط©طں (ظ…ظٹط²ط© ظˆط§ط­ط¯ط© ظپظٹ ظƒظ„ ط³ط·ط±)</label>
+            <textarea name="features_text" rows="4" placeholder="طھطµظ…ظٹظ… ظˆط§ط¬ظ‡ط§طھ RTL&#10;ط¨ط±ظ…ط¬ط© ظ„ظˆط­ط© طھط­ظƒظ…&#10;طھط­ط³ظٹظ† ط§ظ„ط£ط¯ط§ط،">{{ old('features_text', is_array($service->features) ? implode("\n", $service->features) : '') }}</textarea>
+        </div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label>Meta Title</label>
+                <input name="meta_title" value="{{ old('meta_title', $service->meta_title) }}" maxlength="160">
+            </div>
+            <div class="field">
+                <label>Meta Description</label>
+                <input name="meta_description" value="{{ old('meta_description', $service->meta_description) }}" maxlength="300">
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem;">
+            <button type="submit" class="btn btn-primary">{{ $service->exists ? 'ط­ظپط¸ ط§ظ„طھط¹ط¯ظٹظ„ط§طھ' : 'ط¥ظ†ط´ط§ط، ط§ظ„ط®ط¯ظ…ط©' }}</button>
+            <a href="{{ route('admin.services.index') }}" class="btn">ط¥ظ„ط؛ط§ط،</a>
+        </div>
+    </form>
+@endsection
+
+
+
+==================== FILE: resources\views\admin\services\index.blade.php ====================
+@extends('layouts.admin')
+
+@section('title', 'ط§ظ„ط®ط¯ظ…ط§طھ')
+@section('page_title', 'ط¥ط¯ط§ط±ط© ط§ظ„ط®ط¯ظ…ط§طھ')
+
+@section('topbar_actions')
+    <a href="{{ route('admin.services.create') }}" class="btn btn-primary">+ ط¥ط¶ط§ظپط© ط®ط¯ظ…ط©</a>
+@endsection
+
+@section('content')
+    <div class="card table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ط§ظ„طھط±طھظٹط¨</th>
+                    <th>ط§ظ„ط£ظٹظ‚ظˆظ†ط©</th>
+                    <th>ط§ظ„ط®ط¯ظ…ط©</th>
+                    <th>ط§ظ„ط­ط§ظ„ط©</th>
+                    <th>ط§ظ„ظ…ظٹط²ط§طھ</th>
+                    <th>ط¥ط¬ط±ط§ط،ط§طھ</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($services as $service)
+                    <tr>
+                        <td>{{ $service->sort_order }}</td>
+                        <td>{{ $service->icon ?: 'â—†' }}</td>
+                        <td><strong>{{ $service->title }}</strong></td>
+                        <td>
+                            <span class="badge {{ $service->status === 'published' ? 'badge-ok' : 'badge-warn' }}">
+                                {{ $service->status === 'published' ? 'ظ…ظ†ط´ظˆط±' : 'ظ…ط³ظˆط¯ط©' }}
+                            </span>
+                        </td>
+                        <td>{{ is_array($service->features) ? count($service->features) : 0 }}</td>
+                        <td style="display: flex; gap: 0.4rem;">
+                            <a href="{{ route('admin.services.edit', $service) }}" class="btn">طھط¹ط¯ظٹظ„</a>
+                            <form action="{{ route('admin.services.destroy', $service) }}" method="POST" onsubmit="return confirm('ط­ط°ظپ ظ‡ط°ظ‡ ط§ظ„ط®ط¯ظ…ط©طں')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger">ط­ط°ظپ</button>
+                            </form>
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="6" style="color: var(--muted); text-align: center;">ظ„ط§ طھظˆط¬ط¯ ط®ط¯ظ…ط§طھ ظ…ط¶ط§ظپط©.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+    <div>{{ $services->links() }}</div>
+@endsection
+
+
+
+==================== FILE: resources\views\Auth\login.blade.php ====================
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>طھط³ط¬ظٹظ„ ط§ظ„ط¯ط®ظˆظ„ | ط£ظپظ‚</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #0b0d12;
+            color: #f3f5f8;
+            font-family: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
+        }
+        .card {
+            width: min(400px, 92vw);
+            background: #131720;
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 16px;
+            padding: 1.75rem;
+            display: grid;
+            gap: 1rem;
+        }
+        .field { display: grid; gap: 0.35rem; }
+        label { color: #9aa3b2; font-size: 0.9rem; }
+        input[type="email"], input[type="password"] {
+            padding: 0.7rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,.12);
+            background: #0b0d12;
+            color: #f3f5f8;
+            font-family: inherit;
+        }
+        button {
+            padding: 0.75rem;
+            border: 0;
+            border-radius: 10px;
+            background: #ff7a00;
+            color: #111;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .error { color: #fca5a5; font-size: 0.88rem; }
+    </style>
+</head>
+<body>
+    <form class="card" method="POST" action="{{ route('login.store') }}">
+        @csrf
+        <h1 style="margin:0; font-size:1.35rem;">ط¯ط®ظˆظ„ ظ„ظˆط­ط© ط§ظ„طھط­ظƒظ…</h1>
+
+        @if($errors->any())
+            <div class="error">{{ $errors->first() }}</div>
+        @endif
+
+        <div class="field">
+            <label for="email">ط§ظ„ط¨ط±ظٹط¯ ط§ظ„ط¥ظ„ظƒطھط±ظˆظ†ظٹ</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus>
+        </div>
+
+        <div class="field">
+            <label for="password">ظƒظ„ظ…ط© ط§ظ„ظ…ط±ظˆط±</label>
+            <input id="password" type="password" name="password" required>
+        </div>
+
+        <label style="display:flex; gap:0.4rem; align-items:center;">
+            <input type="checkbox" name="remember" value="1"> طھط°ظƒط±ظ†ظٹ
+        </label>
+
+        <button type="submit">ط¯ط®ظˆظ„</button>
+    </form>
+</body>
+</html>
+
+
+
+==================== FILE: resources\views\components\project-card.blade.php ====================
+@props(['project'])
+
+@php
+    $accent = $project->accent ?: '#ff7a00';
+    $coverUrl = $project->cover_image ? \Illuminate\Support\Facades\Storage::disk('public')->url($project->cover_image) : null;
+    $tags = is_array($project->tags) ? array_slice($project->tags, 0, 3) : [];
+@endphp
+
+<article style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;">
+    <div style="position: relative; aspect-ratio: 16 / 10; background: radial-gradient(circle at 20% 20%, {{ $accent }}44, var(--surface-2));">
+        @if($coverUrl)
+            <img src="{{ $coverUrl }}" alt="{{ $project->title }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        @else
+            <div style="height: 100%; display: grid; place-items: center; font-weight: 700;">{{ $project->category ?: 'ط£ظپظ‚' }}</div>
+        @endif
+
+        <div style="position: absolute; inset-inline-start: 0.75rem; bottom: 0.75rem; display: flex; gap: 0.4rem; flex-wrap: wrap;">
+            @if($project->category)
+                <span style="background: rgba(11,13,18,.82); padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.78rem;">{{ $project->category }}</span>
+            @endif
+            @if($project->is_example)
+                <span style="background: rgba(11,13,18,.82); border: 1px solid {{ $accent }}88; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.78rem;">ظ†ظ…ظˆط°ط¬ طھظˆط¶ظٹط­ظٹ</span>
+            @endif
+        </div>
+    </div>
+
+    <div style="padding: 1.35rem; display: flex; flex-direction: column; gap: 0.7rem; flex: 1;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem;">
+            <h3 style="margin: 0; font-size: 1.15rem;">{{ $project->title }}</h3>
+            @if($project->year)
+                <span style="color: var(--muted); font-size: 0.85rem;">{{ $project->year }}</span>
+            @endif
+        </div>
+
+        @if($project->summary)
+            <p style="margin: 0; color: var(--muted); font-size: 0.94rem;">{{ $project->summary }}</p>
+        @endif
+
+        @if(count($tags))
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; color: {{ $accent }}; font-size: 0.82rem;">
+                @foreach($tags as $tag)
+                    <span>#{{ $tag }}</span>
+                @endforeach
+            </div>
+        @endif
+
+        <a href="{{ route('projects.show', $project->slug) }}" style="margin-top: auto; color: var(--text); text-decoration: none; font-weight: 600;">
+            ط§ط³طھط¹ط±ط§ط¶ ط§ظ„ظ…ط´ط±ظˆط¹ â†گ
+        </a>
+    </div>
+</article>
+
+
+
+==================== FILE: resources\views\components\service-card.blade.php ====================
+@props(['service'])
+
+@php
+    $features = is_array($service->features) ? array_slice($service->features, 0, 3) : [];
+@endphp
+
+<article style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.85rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,122,0,.14); color: var(--accent); font-weight: 700;">
+            {{ $service->icon ?: 'â—†' }}
+        </span>
+        <span style="color: var(--muted); font-size: 0.85rem;">#{{ $service->sort_order }}</span>
+    </div>
+
+    <h3 style="margin: 0; font-size: 1.2rem;">{{ $service->title }}</h3>
+
+    @if($service->summary)
+        <p style="margin: 0; color: var(--muted); font-size: 0.95rem;">{{ $service->summary }}</p>
+    @endif
+
+    @if(count($features))
+        <ul style="margin: 0; padding-inline-start: 1.15rem; color: #d4dae3; font-size: 0.9rem; display: grid; gap: 0.3rem;">
+            @foreach($features as $feature)
+                <li>{{ $feature }}</li>
+            @endforeach
+        </ul>
+    @endif
+
+    <a href="{{ route('services.show', $service->slug) }}" style="margin-top: auto; color: var(--accent); text-decoration: none; font-weight: 600;">
+        طھظپط§طµظٹظ„ ط§ظ„ط®ط¯ظ…ط© â†گ
+    </a>
+</article>
+
+
+
+==================== FILE: resources\views\layouts\admin.blade.php ====================
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'ظ„ظˆط­ط© ط§ظ„طھط­ظƒظ… | ط£ظپظ‚')</title>
+    <style>
+        :root {
+            --bg: #0b0d12;
+            --surface: #131720;
+            --border: rgba(255, 255, 255, 0.09);
+            --text: #f3f5f8;
+            --muted: #9aa3b2;
+            --accent: #ff7a00;
+            --radius: 14px;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+        }
+        aside {
+            background: var(--surface);
+            border-inline-end: 1px solid var(--border);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            padding: 0 0.5rem;
+        }
+        nav { display: grid; gap: 0.35rem; }
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            padding: 0.65rem 0.85rem;
+            border-radius: 10px;
+            transition: background 0.15s, color 0.15s;
+        }
+        nav a:hover, nav a.active {
+            background: rgba(255, 122, 0, 0.14);
+            color: var(--text);
+        }
+        main { padding: 2rem; max-width: 1200px; width: 100%; }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 0.95rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #111;
+            font-weight: 700;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        th, td {
+            padding: 0.85rem 1rem;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+        }
+        th { color: var(--muted); font-weight: 600; font-size: 0.88rem; }
+        .alert {
+            background: rgba(255, 122, 0, 0.12);
+            border: 1px solid rgba(255, 122, 0, 0.35);
+            color: var(--text);
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        @media (max-width: 820px) {
+            body { grid-template-columns: 1fr; }
+            aside { border-inline-end: 0; border-bottom: 1px solid var(--border); }
+        }
+    </style>
+</head>
+<body>
+    <aside>
+        <a class="brand" href="{{ route('admin.dashboard') }}">ط£ظپظ‚ â€” ط§ظ„ط¥ط¯ط§ط±ط©</a>
+        <nav>
+            <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">ط§ظ„ط±ط¦ظٹط³ظٹط©</a>
+            <a href="{{ route('admin.projects.index') }}" class="{{ request()->routeIs('admin.projects.*') ? 'active' : '' }}">ط§ظ„ظ…ط´ط§ط±ظٹط¹</a>
+            <a href="{{ route('admin.services.index') }}" class="{{ request()->routeIs('admin.services.*') ? 'active' : '' }}">ط§ظ„ط®ط¯ظ…ط§طھ</a>
+<a href="http://127.0.0.1:4321/" target="_blank" rel="noopener noreferrer">ط¹ط±ط¶ ط§ظ„ظ…ظˆظ‚ط¹</a>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="topbar">
+            <strong>{{ auth()->user()->name ?? 'ط§ظ„ظ…ط¯ظٹط±' }}</strong>
+            <form method="POST" action="{{ route('logout') }}" style="margin:0;">
+                @csrf
+                <button type="submit" class="btn">طھط³ط¬ظٹظ„ ط§ظ„ط®ط±ظˆط¬</button>
+            </form>
+        </div>
+
+        @if(session('status'))
+            <div class="alert">{{ session('status') }}</div>
+        @endif
+
+        @yield('content')
+    </main>
+</body>
+</html>
+
+
+
+==================== FILE: resources\views\layouts\app.blade.php ====================
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'ظ„ظˆط­ط© ط§ظ„طھط­ظƒظ…') | ط£ظپظ‚</title>
+    <style>
+        :root {
+            --bg: #0b0d12;
+            --surface: #131720;
+            --surface-2: #1a202c;
+            --text: #f3f5f8;
+            --muted: #9aa3b2;
+            --border: rgba(255,255,255,.09);
+            --accent: #ff7a00;
+            --ok: #22c55e;
+            --warn: #eab308;
+            --danger: #ef4444;
+            --radius: 14px;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+        .sidebar {
+            background: var(--surface);
+            border-inline-end: 1px solid var(--border);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .brand { font-size: 1.25rem; font-weight: 800; padding: 0 0.75rem 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 0.75rem; }
+        .brand span { color: var(--accent); }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 0.9rem;
+            border-radius: 10px;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .nav-link:hover, .nav-link.active { background: rgba(255,122,0,.14); color: var(--text); }
+        .nav-link.active { color: var(--accent); }
+        .main { display: flex; flex-direction: column; min-width: 0; }
+        .topbar {
+            height: 64px;
+            padding-inline: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(19,23,32,.6);
+        }
+        .content { padding: 1.5rem; display: grid; gap: 1.5rem; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+        }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .stat-label { color: var(--muted); font-size: 0.88rem; }
+        .stat-value { font-size: 1.85rem; font-weight: 800; margin-top: 0.25rem; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.6rem 1rem; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--surface-2); color: var(--text); text-decoration: none;
+            font-weight: 600; cursor: pointer; font-family: inherit; font-size: 0.9rem;
+        }
+        .btn-primary { background: var(--accent); color: #111; border-color: transparent; }
+        .btn-danger { background: rgba(239,68,68,.15); color: #fca5a5; border-color: rgba(239,68,68,.3); }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th, td { padding: 0.85rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+        th { color: var(--muted); font-weight: 600; }
+        .badge { padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+        .badge-ok { background: rgba(34,197,94,.16); color: #86efac; }
+        .badge-warn { background: rgba(234,179,8,.16); color: #fde047; }
+        .field { display: grid; gap: 0.4rem; }
+        .field label { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+        .field input, .field textarea, .field select {
+            width: 100%; padding: 0.65rem 0.85rem; border-radius: 10px;
+            border: 1px solid var(--border); background: var(--bg); color: var(--text);
+            font-family: inherit; font-size: 0.92rem;
+        }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+        .alert { padding: 0.8rem 1rem; border-radius: 10px; background: rgba(34,197,94,.14); border: 1px solid rgba(34,197,94,.3); color: #bbf7d0; }
+        @media (max-width: 820px) {
+            body { grid-template-columns: 1fr; }
+            .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; }
+            .brand { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">ط£ظپظ‚ <span>ADMIN</span></div>
+        <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">ط§ظ„ط±ط¦ظٹط³ظٹط©</a>
+        <a class="nav-link {{ request()->routeIs('admin.projects.*') ? 'active' : '' }}" href="{{ route('admin.projects.index') }}">ط§ظ„ظ…ط´ط§ط±ظٹط¹</a>
+        <a class="nav-link {{ request()->routeIs('admin.services.*') ? 'active' : '' }}" href="{{ route('admin.services.index') }}">ط§ظ„ط®ط¯ظ…ط§طھ</a>
+        <a class="nav-link" href="{{ url('/') }}" target="_blank" style="margin-top: auto;">ط¹ط±ط¶ ط§ظ„ظ…ظˆظ‚ط¹ â†—</a>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <strong>@yield('page_title', 'ظ„ظˆط­ط© ط§ظ„طھط­ظƒظ…')</strong>
+            @yield('topbar_actions')
+        </header>
+
+        <main class="content">
+            @if(session('success'))
+                <div class="alert">{{ session('success') }}</div>
+            @endif
+            @yield('content')
+        </main>
+    </div>
+</body>
+</html>
+
+
+
+==================== FILE: resources\views\layouts\header.blade.php ====================
+
+<header class="topbar">
+
+    <div class="page-heading">
+        <h1>@yield('page-title', 'ط§ظ„ط±ط¦ظٹط³ظٹط©')</h1>
+        <p>@yield('page-description', 'ظ…ط±ط­ط¨ط§ظ‹ ط¨ظƒ ظپظٹ ظ„ظˆط­ط© ط¥ط¯ط§ط±ط© ظ…ظˆظ‚ط¹ ط£ظپظ‚.')</p>
+    </div>
+
+    <div class="topbar-actions">
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            ط§ظ„ظ†ط¸ط§ظ… ظٹط¹ظ…ظ„
+        </div>
+
+        <button type="button" class="profile-button">
+            <span class="profile-avatar">A</span>
+            <span>ظ…ط¯ظٹط± ط§ظ„ظ†ط¸ط§ظ…</span>
+            <span class="dropdown-arrow">âŒ„</span>
+        </button>
+
+    </div>
+
+</header>
+
+
+
+==================== FILE: resources\views\layouts\sidebar.blade.php ====================
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-logo">O</div>
+        <div class="brand-info">
+            <h2>OFOQ</h2>
+            <span>ظ„ظˆط­ط© ط§ظ„ط¥ط¯ط§ط±ط©</span>
+        </div>
+    </div>
+
+    <div class="sidebar-section">
+        <span class="section-label">ط§ظ„ظ‚ط§ط¦ظ…ط© ط§ظ„ط±ط¦ظٹط³ظٹط©</span>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ route('admin.dashboard') }}"
+               class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                <span class="nav-icon">â–¦</span>
+                <span>ط§ظ„ط±ط¦ظٹط³ظٹط©</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">â—ˆ</span>
+                <span>ط§ظ„ط®ط¯ظ…ط§طھ</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">â–£</span>
+                <span>ط§ظ„ظ…ط´ط§ط±ظٹط¹</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">â–¤</span>
+                <span>ط§ظ„ظ…ط¯ظˆظ†ط©</span>
+                <span class="coming-soon">ظ„ط§ط­ظ‚ط§ظ‹</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">â–§</span>
+                <span>ط§ظ„ظˆط³ط§ط¦ط·</span>
+            </a>
+
+        </nav>
+    </div>
+
+    <div class="sidebar-section">
+        <span class="section-label">ط¥ط¯ط§ط±ط© ط§ظ„ظ†ط¸ط§ظ…</span>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link">
+                <span class="nav-icon">â™™</span>
+                <span>ط§ظ„ظ…ط³ط¤ظˆظ„ظˆظ†</span>
+            </a>
+        </nav>
+    </div>
+
+    <div class="sidebar-footer">
+        <div class="admin-avatar">A</div>
+        <div class="admin-info">
+            <strong>ظ…ط¯ظٹط± ط§ظ„ظ†ط¸ط§ظ…</strong>
+            <span>Administrator</span>
+        </div>
+    </div>
+
+</aside>
+
+
+
+==================== FILE: routes\console.php ====================
+<?php
+
+use Illuminate\Foundation\Inspiring;
+use Illuminate\Support\Facades\Artisan;
+
+Artisan::command('inspire', function () {
+    $this->comment(Inspiring::quote());
+})->purpose('Display an inspiring quote');
+
+
+
+==================== FILE: routes\web.php ====================
+<?php
+
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
+use App\Models\Project;
+use App\Models\Service;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\LoginController;
+
+/*
+|--------------------------------------------------------------------------
+| ظ…ط³ط§ط±ط§طھ ط§ظ„ظˆط§ط¬ظ‡ط© ط§ظ„ط¹ط§ظ…ط© (Public Site)
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/', function () {
+    $services = Service::where('status', 'published')
+        ->orderBy('sort_order')
+        ->get();
+
+    $featuredProjects = Project::where('status', 'published')
+        ->where('is_featured', true)
+        ->orderBy('sort_order')
+        ->take(6)
+        ->get();
+
+    return view('home', compact('services', 'featuredProjects'));
+})->name('home');
+
+// ط§ظ„ط®ط¯ظ…ط§طھ
+Route::get('/services', function () {
+    $services = Service::where('status', 'published')
+        ->orderBy('sort_order')
+        ->get();
+
+    return view('services.index', compact('services'));
+})->name('services.index');
+
+Route::get('/services/{slug}', function (string $slug) {
+    $service = Service::where('status', 'published')
+        ->where('slug', $slug)
+        ->firstOrFail();
+
+    return view('services.show', compact('service'));
+})->name('services.show');
+
+// ط§ظ„ظ…ط´ط§ط±ظٹط¹
+Route::get('/projects', function () {
+    $query = Project::where('status', 'published')
+        ->orderBy('sort_order');
+
+    if (request()->filled('category')) {
+        $query->where('category', request('category'));
+    }
+
+    $projects = $query->paginate(9)->withQueryString();
+
+    return view('projects.index', compact('projects'));
+})->name('projects.index');
+
+Route::get('/projects/{slug}', function (string $slug) {
+    $project = Project::where('status', 'published')
+        ->where('slug', $slug)
+        ->firstOrFail();
+
+    return view('projects.show', compact('project'));
+})->name('projects.show');
+
+/*
+|--------------------------------------------------------------------------
+| ظ…ط³ط§ط±ط§طھ ظ„ظˆط­ط© ط§ظ„طھط­ظƒظ… (Admin Dashboard)
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/', DashboardController::class)->name('dashboard');
+        Route::resource('projects', AdminProjectController::class)->except('show');
+        Route::resource('services', AdminServiceController::class)->except('show');
+    });
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store'])->name('login.store');
+});
+
+Route::post('/logout', [LoginController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('logout');
+
+
+
+==================== FILE: tests\TestCase.php ====================
+<?php
+
+namespace Tests;
+
+use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+
+abstract class TestCase extends BaseTestCase
+{
+    //
+}
+
+
+
+==================== FILE: tests\Feature\ExampleTest.php ====================
+<?php
+
+namespace Tests\Feature;
+
+// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class ExampleTest extends TestCase
+{
+    /**
+     * A basic test example.
+     */
+    public function test_the_application_returns_a_successful_response(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+    }
+}
+
+
+
+==================== FILE: tests\Unit\ExampleTest.php ====================
+<?php
+
+namespace Tests\Unit;
+
+use PHPUnit\Framework\TestCase;
+
+class ExampleTest extends TestCase
+{
+    /**
+     * A basic test example.
+     */
+    public function test_that_true_is_true(): void
+    {
+        $this->assertTrue(true);
+    }
+}
+

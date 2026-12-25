@@ -15,7 +15,7 @@ enum PublishStatus: string
         };
     }
 
-    /** للقوائم المنسدلة: ['draft' => 'مسودة', ...] */
+    /** @return array<string, string> */
     public static function options(): array
     {
         return collect(self::cases())

@@ -1,33 +1,74 @@
 ---
-// غلاف المشروع: صورة حقيقية إن وُجدت، وإلا نافذة تجريدية مسطحة بلون المشروع
-const { project, class: className = "" } = Astro.props;
-const accent = project.accent ?? "#ff7a00";
----
-
-{
-  project.cover ? (
-    <img
-      src={project.cover}
-      alt={project.title}
-      class:list={["h-full w-full object-cover", className]}
-      loading="lazy"
-    />
-  ) : (
-    <div class:list={["pcover", className]} style={`--accent:${accent}`} aria-hidden="true">
-      <div class="pcover__win">
-        <div class="pcover__bar"><i></i><i></i><i></i></div>
-        <div class="pcover__body">
-          <b class="pcover__hero"></b>
-          <b class="pcover__line"></b>
-          <b class="pcover__line pcover__line--s"></b>
-          <div class="pcover__cols"><b></b><b></b><b></b></div>
-        </div>
-      </div>
-    </div>
-  )
+interface Props {
+  project?: {
+    title?: string;
+    cover?: string | null;
+    cover_url?: string | null;
+  };
+  class?: string;
 }
 
+const { project = {}, class: className = "" } = Astro.props;
+const rawCover = project.cover ?? project.cover_url ?? null;
+
+const apiBase = (import.meta.env.PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1")
+  .replace(/\/api\/v1\/?$/, "")
+  .replace(/\/+$/, "");
+
+function resolveCoverUrl(src: unknown): string | null {
+  if (typeof src !== "string") return null;
+  const trimmed = src.trim();
+  if (!trimmed) return null;
+  if (/^(https?:\/\/|data:|blob:)/i.test(trimmed)) return trimmed;
+
+  const normalized = trimmed.replace(/^\/+/, "").replace(/^public\//i, "");
+  return `${apiBase}/${normalized}`;
+}
+
+const coverSrc = resolveCoverUrl(rawCover);
+---
+
+<div class:list={["pcover-wrap", className]}>
+  {
+    coverSrc && (
+      <img
+        src={coverSrc}
+        alt={project.title ?? ""}
+        class="pcover__img"
+        loading="lazy"
+        decoding="async"
+        onerror="this.dataset.broken='1';this.style.display='none';this.nextElementSibling?.removeAttribute('hidden');"
+      />
+    )
+  }
+
+  <div class="pcover" hidden={Boolean(coverSrc)} aria-hidden="true">
+    <div class="pcover__win">
+      <div class="pcover__bar"><i></i><i></i><i></i></div>
+      <div class="pcover__body">
+        <b class="pcover__hero"></b>
+        <b class="pcover__line"></b>
+        <b class="pcover__line pcover__line--s"></b>
+        <div class="pcover__cols"><b></b><b></b><b></b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <style>
+  .pcover-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .pcover__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
   .pcover {
     position: relative;
     display: grid;
@@ -35,16 +76,14 @@ const accent = project.accent ?? "#ff7a00";
     width: 100%;
     height: 100%;
     background-color: var(--color-surface-2, #171c2e);
-    background-image: none;
   }
+  .pcover[hidden] { display: none; }
   .pcover__win {
-    position: relative;
     width: 62%;
     border-radius: 14px;
     overflow: hidden;
     background-color: var(--color-surface, #131622);
     border: 1px solid var(--color-line, #262b40);
-    box-shadow: none;
   }
   .pcover__bar {
     display: flex;
@@ -54,43 +93,16 @@ const accent = project.accent ?? "#ff7a00";
     border-bottom: 1px solid var(--color-line, rgb(255 255 255 / 0.08));
   }
   .pcover__bar i { width: 6px; height: 6px; border-radius: 50%; background-color: rgb(255 255 255 / 0.22); }
-  .pcover__bar i:first-child { background-color: var(--accent); box-shadow: none; }
+  .pcover__bar i:first-child { background-color: var(--color-primary, #ea580c); }
   .pcover__body { display: grid; gap: 7px; padding: 10px; }
   .pcover__body b { display: block; border-radius: 5px; background-color: rgb(255 255 255 / 0.08); }
   .pcover__hero {
     height: 34px;
-    background-color: color-mix(in srgb, var(--accent) 26%, var(--color-surface-2, #171c2e)) !important;
-    background-image: none !important;
-    border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    background-color: color-mix(in srgb, var(--color-primary, #ea580c) 26%, var(--color-surface-2, #171c2e));
+    border: 1px solid color-mix(in srgb, var(--color-primary, #ea580c) 38%, transparent);
   }
   .pcover__line { height: 7px; width: 88%; }
   .pcover__line--s { width: 55%; }
   .pcover__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .pcover__cols b { height: 26px; background-color: rgb(255 255 255 / 0.06); }
-
-  /* ---------- الوضع النهاري ---------- */
-  :root[data-theme="light"] .pcover {
-    background-color: #f4f5fa;
-  }
-  :root[data-theme="light"] .pcover__win {
-    background-color: #ffffff;
-    border-color: rgb(20 24 40 / 0.12);
-  }
-  :root[data-theme="light"] .pcover__bar {
-    background-color: #eef0f6;
-    border-bottom-color: rgb(20 24 40 / 0.1);
-  }
-  :root[data-theme="light"] .pcover__bar i {
-    background-color: rgb(20 24 40 / 0.2);
-  }
-  :root[data-theme="light"] .pcover__body b {
-    background-color: rgb(20 24 40 / 0.08);
-  }
-  :root[data-theme="light"] .pcover__hero {
-    background-color: color-mix(in srgb, var(--accent) 18%, #ffffff) !important;
-    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-  }
-  :root[data-theme="light"] .pcover__cols b {
-    background-color: rgb(20 24 40 / 0.06);
-  }
 </style>

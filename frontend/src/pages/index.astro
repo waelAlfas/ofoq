@@ -3,7 +3,6 @@ import MainLayout from "../layouts/MainLayout.astro";
 import Hero from "../components/home/Hero.astro";
 import Marquee from "../components/common/Marquee.astro";
 import ServicesPreview from "../components/home/ServicesPreview.astro";
-import Stats from "../components/home/Stats.astro";
 import WhyUs from "../components/home/WhyUs.astro";
 import Process from "../components/home/Process.astro";
 import Sectors from "../components/home/Sectors.astro";
@@ -11,10 +10,10 @@ import ProjectsPreview from "../components/home/ProjectsPreview.astro";
 import FAQ from "../components/common/FAQ.astro";
 import CtaBanner from "../components/common/CtaBanner.astro";
 import { getAllServices } from "../services/serviceService.js";
-import { getFeaturedProjects } from "../services/projectService.js";
+import { getLatestProjects } from "../services/projectService.js";
 
 const services = await getAllServices();
-const projects = await getFeaturedProjects(3);
+const projects = await getLatestProjects(3);
 // عدد الخدمات يُحسب تلقائياً
 ---
 

@@ -2,9 +2,6 @@
 import MainLayout from "../../layouts/MainLayout.astro";
 import PageHeader from "../../components/ui/PageHeader.astro";
 import Section from "../../components/ui/Section.astro";
-import SectionTitle from "../../components/ui/SectionTitle.astro";
-import Button from "../../components/ui/Button.astro";
-import Icon from "../../components/ui/Icon.astro";
 import ServiceCard from "../../components/services/ServiceCard.astro";
 import Process from "../../components/home/Process.astro";
 import FAQ from "../../components/common/FAQ.astro";
@@ -14,149 +11,134 @@ import { getAllServices } from "../../services/serviceService.js";
 
 export async function getStaticPaths() {
   const services = await getAllServices();
-  return services.map((service) => ({
-    params: { slug: service.slug },
-    props: { service, others: services.filter((s) => s.slug !== service.slug).slice(0, 3) },
-  }));
+  const safeList = Array.isArray(services) ? services : [];
+
+  return safeList
+    .filter((service) => service && typeof service.slug === "string" && service.slug.trim().length > 0)
+    .map((service) => ({
+      params: { slug: service.slug },
+      props: {
+        service,
+        others: safeList.filter((s) => s.slug !== service.slug).slice(0, 3),
+      },
+    }));
 }
 
-const { service, others } = Astro.props;
+const { service, others = [] } = Astro.props;
+
+const features = Array.isArray(service.features)
+  ? service.features.filter(Boolean)
+  : typeof service.features === "string"
+    ? service.features.split(",").map((f) => f.trim()).filter(Boolean)
+    : [];
+
+const detailText =
+  (typeof service.description === "string" && service.description.trim()) ||
+  (typeof service.body === "string" && service.body.trim()) ||
+  service.summary ||
+  "";
+
+const requestHref = `/contact?service=${encodeURIComponent(service.slug)}`;
+const whatsappHref = waLink(`مرحباً، أرغب بالاستفسار عن خدمة: ${service.title}`);
 ---
 
-<MainLayout title={service.title} description={service.summary}>
-  <div class="service-detail">
+<MainLayout title={service.meta_title || service.title} description={service.meta_description || service.summary}>
+  <div class="service-detail-page" dir="rtl">
     <PageHeader
-      title={service.title}
-      subtitle={service.summary}
+      compact
       crumbs={[{ label: "الخدمات", href: "/services" }, { label: service.title }]}
     />
 
-    <Section class="service-detail__main">
-      <div class="grid gap-10 lg:grid-cols-3 lg:gap-12">
-        <div class="lg:col-span-2">
-          <p class="lead">{service.description}</p>
+    <Section class="service-section-tight">
+      <div class="space-y-8 text-right">
+        <header class="border-b border-line/70 pb-4 text-right">
+          <h1 class="text-3xl font-bold text-right">{service.title}</h1>
+        </header>
 
-          <h2 class="mt-12 text-2xl font-bold sm:text-3xl">ماذا تشمل الخدمة؟</h2>
-          <ul class="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4" data-stagger>
-            {
-              service.features.map((feature) => (
-                <li class="feat">
-                  <span class="feat__tick"><Icon name="check" class="h-3.5 w-3.5" /></span>
-                  <span>{feature}</span>
-                </li>
-              ))
-            }
-          </ul>
+        <div class="space-y-5">
+          <h2 class="text-2xl font-bold text-right">عن الخدمة</h2>
+          {detailText && (
+            <p class="whitespace-pre-line text-xl leading-10 text-muted text-right">
+              {detailText}
+            </p>
+          )}
+
+          {
+            features.length > 0 && (
+              <div class="space-y-3 pt-2">
+                <h3 class="text-xl font-bold text-right">ماذا تشمل الخدمة؟</h3>
+                <ul class="list-disc space-y-2 pr-6 text-lg leading-9 text-muted text-right">
+                  {features.map((feature) => <li>{feature}</li>)}
+                </ul>
+              </div>
+            )
+          }
         </div>
 
-        <aside class="side glass reveal" data-reveal="scale">
-          <span class="tile tile--lg side__tile"><Icon name={service.icon} class="h-7 w-7" /></span>
-          <h2 class="mt-6 text-xl font-bold">تحتاج هذه الخدمة؟</h2>
-          <p class="mt-2 leading-8 text-muted">أخبرنا عن مشروعك وسنرد عليك بخطوات واضحة وتقدير للوقت والتكلفة.</p>
-          <div class="mt-6 grid gap-3">
-            <Button href={`/contact?service=${service.slug}`} class="w-full" arrow>اطلب الخدمة</Button>
-            <Button
-              href={waLink(`مرحباً، أرغب بالاستفسار عن خدمة: ${service.title}`)}
-              variant="whatsapp"
-              class="w-full"
-              target="_blank"
-              rel="noopener"
-            >
-              تحدث معنا على واتساب
-            </Button>
+        <dl class="grid grid-cols-1 divide-y divide-line/70 border-y border-line/70 bg-transparent text-right sm:grid-cols-2">
+          <div class="py-5 sm:pe-6">
+            <dt class="text-sm text-muted">طلب الخدمة</dt>
+            <dd class="mt-1 font-bold">أخبرنا بمتطلباتك وسنرد عليك بتفاصيل التنفيذ والمدة.</dd>
           </div>
-        </aside>
+          <div class="py-5 sm:ps-6">
+            <dt class="text-sm text-muted">التواصل المباشر</dt>
+            <dd class="mt-2 flex flex-wrap items-center gap-3">
+              <a
+                href={requestHref}
+                class="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white transition hover:opacity-90"
+              >
+                <span>طلب الخدمة</span>
+                <span aria-hidden="true">←</span>
+              </a>
+
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-line px-4 py-2 text-sm font-bold text-ink transition hover:border-primary hover:text-primary"
+              >
+                <span>تحدث معنا على واتساب</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
       </div>
     </Section>
 
     <Process />
 
-    <Section tone="surface" class="service-detail__others">
-      <SectionTitle title="خدمات أخرى" />
-      <div class="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-stagger>
-        {others.map((s) => <ServiceCard service={s} />)}
-      </div>
-    </Section>
+    {
+      others.length > 0 && (
+        <Section tone="surface">
+          <h2 class="text-2xl font-bold text-right">خدمات أخرى</h2>
+          <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-stagger>
+            {others.map((s) => <ServiceCard service={s} />)}
+          </div>
+        </Section>
+      )
+    }
 
     <FAQ />
-    <CtaBanner />
   </div>
+
+  <CtaBanner title="هل تحتاج هذه الخدمة؟" />
 </MainLayout>
 
 <style>
-  .service-detail {
-    position: relative;
-    isolation: isolate;
-    background: var(--color-bg, #0c0e16);
-    color: var(--color-ink);
+  .service-detail-page,
+  .service-detail-page :global(h1),
+  .service-detail-page :global(h2),
+  .service-detail-page :global(h3),
+  .service-detail-page :global(p),
+  .service-detail-page :global(ul),
+  .service-detail-page :global(li),
+  .service-detail-page :global(dl),
+  .service-detail-page :global(nav) {
+    text-align: right;
   }
 
-  :global(.service-detail__main) {
-    position: relative;
-    isolation: isolate;
+  .service-section-tight {
+    padding-top: 0.75rem !important;
   }
-
-  :global(.service-detail__main)::before {
-    content: "";
-    position: absolute;
-    inset-inline: 50%;
-    top: 10%;
-    z-index: -1;
-    width: min(74rem, 100vw);
-    height: 24rem;
-    transform: translateX(-50%);
-    pointer-events: none;
-    background: radial-gradient(ellipse at center, rgb(255 122 0 / 0.1), transparent 72%);
-    filter: blur(64px);
-  }
-
-  .feat {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.8rem;
-    padding: 1.1rem 1.2rem;
-    border-radius: 1.25rem;
-    line-height: 1.75;
-    color: var(--color-ink);
-    background: linear-gradient(180deg, rgb(22 26 40 / 0.92), rgb(16 19 30 / 0.96));
-    box-shadow:
-      0 18px 38px -22px rgb(0 0 0 / 0.78),
-      inset 0 1px 0 rgb(255 255 255 / 0.08),
-      inset 0 0 0 1px rgb(255 255 255 / 0.06);
-    transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo), background 0.35s;
-  }
-  .feat__tick {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 1.5rem;
-    height: 1.5rem;
-    margin-top: 0.15rem;
-    border-radius: 50%;
-    color: var(--color-primary-light, #ff9d3b);
-    background: rgb(255 122 0 / 0.16);
-    box-shadow: inset 0 0 0 1px rgb(255 122 0 / 0.28);
-  }
-  @media (hover: hover) {
-    .feat:hover {
-      transform: translateY(-3px);
-      background: linear-gradient(180deg, rgb(26 31 48 / 0.98), rgb(18 22 35 / 0.98));
-      box-shadow:
-        0 24px 44px -22px rgb(0 0 0 / 0.88),
-        0 14px 30px -22px rgb(255 122 0 / 0.24),
-        inset 0 0 0 1px rgb(255 122 0 / 0.24);
-    }
-  }
-
-  .side {
-    height: fit-content;
-    padding: 1.75rem;
-    border-radius: 1.75rem;
-    background: linear-gradient(180deg, rgb(22 26 40 / 0.94), rgb(15 18 29 / 0.98));
-    box-shadow:
-      0 22px 48px -24px rgb(0 0 0 / 0.85),
-      inset 0 1px 0 rgb(255 255 255 / 0.09),
-      inset 0 0 0 1px rgb(255 122 0 / 0.18);
-  }
-  @media (min-width: 1024px) { .side { position: sticky; top: 8rem; padding: 2rem; } }
 </style>

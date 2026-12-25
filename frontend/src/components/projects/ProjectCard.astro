@@ -2,17 +2,14 @@
 import Icon from "../ui/Icon.astro";
 import ProjectCover from "./ProjectCover.astro";
 
-// variant: "card" (افتراضي) | "feature" (كبيرة مميزة) | "compact" (أفقية مصغّرة)
+// variant: "card" (افتراضي) | "compact" (أفقية مصغّرة)
 const { project, variant = "card" } = Astro.props;
-const tags = (project.tags ?? []).slice(0, variant === "feature" ? 4 : 3);
 const compact = variant === "compact";
 ---
 
-<a href={`/projects/${project.slug}`} class:list={["group pc", `pc--${variant}`]}>
+<a href={`/projects/${project.slug}`} class:list={["group pc", compact && "pc--compact"]}>
   <div class="pc__cover">
-    {project.example && <span class="pc__badge">نموذج توضيحي</span>}
     <ProjectCover project={project} />
-    <span class="pc__go" aria-hidden="true"><Icon name="arrow" class="h-5 w-5" /></span>
   </div>
 
   <div class="pc__body">
@@ -20,117 +17,121 @@ const compact = variant === "compact";
     <h3 class="pc__title">{project.title}</h3>
     <p class="pc__sum">{project.summary}</p>
     {
-      tags.length > 0 && !compact && (
-        <ul class="pc__tags">
-          {tags.map((t) => <li>{t}</li>)}
-        </ul>
+      !compact && (
+        <span class="pc__more">
+          <span>عرض التفاصيل</span>
+          <Icon name="arrow" class="pc__more-icon h-4 w-4" aria-hidden="true" />
+        </span>
       )
     }
   </div>
 </a>
 
 <style>
+  /* البطاقة كاملة بإطار واضح */
   .pc {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0.9rem;
+    border-radius: 1.5rem;
     color: var(--color-ink);
+    background-color: var(--color-surface, #131622);
     background-image: none;
+    border: 1px solid var(--color-line, #262b40);
+    box-shadow: none;
+    transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s var(--ease-out-expo);
   }
 
   .pc__cover {
     position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-radius: 1.5rem;
-    background-color: var(--color-surface, #131622);
+    border-radius: 1.1rem;
+    background-color: var(--color-surface-2, #1a1e2e);
     background-image: none;
     border: 1px solid var(--color-line, #262b40);
     box-shadow: none;
-    transition: border-color 0.3s ease, background-color 0.3s ease;
+    transition: border-color 0.3s ease;
   }
+
   .pc__cover :global(img),
   .pc__cover :global(svg) {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     box-shadow: none;
     filter: none;
   }
-  .pc:not(.pc--compact):active .pc__cover { transform: scale(0.99); }
 
-  .pc__badge {
-    position: absolute;
-    z-index: 10;
-    top: 0.75rem;
-    inset-inline-end: 0.75rem;
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    font-size: 0.75rem;
+  .pc:not(.pc--compact):active .pc__cover {
+    transform: scale(0.99);
+  }
+
+  .pc__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.1rem 0.25rem 0.2rem;
+  }
+
+  .pc__cat {
+    font-size: 0.875rem;
     font-weight: 700;
     color: var(--color-primary-light, #ff9d3b);
-    background-color: var(--color-surface, #131622);
-    border: 1px solid rgb(255 122 0 / 0.28);
-    box-shadow: none;
   }
 
-  /* زر دائري ثابت/هادئ بدون تدرج أو ظل */
-  .pc__go {
-    position: absolute;
-    z-index: 10;
-    bottom: 0.9rem;
-    inset-inline-start: 0.9rem;
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    color: #fff;
-    background-color: var(--color-primary, #ff7a00);
-    border: 1px solid transparent;
-    box-shadow: none;
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.25s ease, transform 0.35s var(--ease-out-expo), background-color 0.25s ease;
-  }
-  @media (hover: hover) {
-    .pc:hover .pc__go { opacity: 1; transform: none; }
-    .pc:hover .pc__go:hover { background-color: var(--color-primary-dark, #e06300); }
-  }
-  @media (hover: none) { .pc__go { opacity: 1; transform: none; } }
-
-  .pc__body { padding: 1.25rem 0.25rem 0; }
-  .pc__cat { font-size: 0.875rem; font-weight: 700; color: var(--color-primary-light, #ff9d3b); }
-  .pc__title { margin-top: 0.25rem; font-size: 1.25rem; font-weight: 700; color: var(--color-ink); transition: color 0.25s ease; }
-  .pc:hover .pc__title { color: var(--color-primary-light, #ff9d3b); }
-  .pc__sum { margin-top: 0.5rem; line-height: 1.85; color: var(--color-muted); }
-  .pc__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
-  .pc__tags li {
-    padding: 0.2rem 0.7rem;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--color-muted);
-    background-color: var(--color-surface, #131622);
-    border: 1px solid var(--color-line, #262b40);
-    box-shadow: none;
-    transition: color 0.25s ease, border-color 0.25s ease;
-  }
-  .pc:hover .pc__tags li {
+  .pc__title {
+    margin-top: 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 700;
     color: var(--color-ink);
-    border-color: rgb(255 122 0 / 0.35);
+    transition: color 0.25s ease;
+  }
+
+  .pc:hover .pc__title {
+    color: var(--color-primary-light, #ff9d3b);
+  }
+
+  .pc__sum {
+    margin-top: 0.5rem;
+    line-height: 1.85;
+    color: var(--color-muted);
+  }
+
+  /* بديل الوسوم: عرض التفاصيل + سهم */
+  .pc__more {
+    margin-top: auto;
+    padding-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-primary-light, #ff9d3b);
+    transition: color 0.25s ease;
+  }
+
+  .pc__more-icon {
+    flex-shrink: 0;
+    transition: transform 0.3s var(--ease-out-expo);
   }
 
   @media (hover: hover) {
-    .pc:hover .pc__cover {
+    .pc:hover {
       border-color: rgb(255 122 0 / 0.42);
     }
+    .pc:hover .pc__cover {
+      border-color: rgb(255 122 0 / 0.28);
+    }
+    .pc:hover .pc__more {
+      color: var(--color-primary, #ff7a00);
+    }
+    .pc:hover .pc__more-icon {
+      transform: translateX(calc(var(--dir, -1) * 4px));
+    }
   }
-
-  /* ---------- مميزة ---------- */
-  .pc--feature .pc__cover { aspect-ratio: 16 / 10.5; border-radius: 1.75rem; }
-  @media (min-width: 1024px) { .pc--feature .pc__cover { border-radius: 2rem; } }
-  .pc--feature .pc__body { padding-top: 1.5rem; }
-  .pc--feature .pc__title { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 800; line-height: 1.4; }
-  .pc--feature .pc__sum { max-width: 36rem; font-size: 1.05rem; }
 
   /* ---------- مصغّرة أفقية ---------- */
   .pc--compact {
@@ -139,40 +140,57 @@ const compact = variant === "compact";
     height: 100%;
     padding: 0.75rem;
     border-radius: 1.6rem;
-    background-color: var(--color-surface, #131622);
-    background-image: none;
-    border: 1px solid var(--color-line, #262b40);
-    box-shadow: none;
-    transition: border-color 0.25s ease;
   }
-  .pc--compact:hover { border-color: rgb(255 122 0 / 0.42); }
-  .pc--compact .pc__cover { aspect-ratio: 16 / 9; border-radius: 1.1rem; box-shadow: none; }
-  .pc--compact .pc__body { display: flex; flex-direction: column; justify-content: center; padding: 0.25rem 0.5rem 0.5rem; }
-  .pc--compact .pc__title { font-size: 1.1rem; }
-  .pc--compact .pc__sum { font-size: 0.9rem; line-height: 1.75; }
-  .pc--compact .pc__go { width: 2.25rem; height: 2.25rem; bottom: 0.6rem; inset-inline-start: 0.6rem; }
+  .pc--compact .pc__cover {
+    aspect-ratio: 16 / 9;
+    border-radius: 1.1rem;
+  }
+  .pc--compact .pc__body {
+    justify-content: center;
+    padding: 0.25rem 0.5rem 0.5rem;
+  }
+  .pc--compact .pc__title {
+    font-size: 1.1rem;
+  }
+  .pc--compact .pc__sum {
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
   @media (min-width: 640px) {
-    .pc--compact { grid-template-columns: 11rem 1fr; align-items: stretch; }
-    .pc--compact .pc__cover { aspect-ratio: auto; min-height: 8.5rem; }
-    .pc--compact .pc__body { padding: 0.5rem 0.5rem 0.5rem 0.25rem; }
+    .pc--compact {
+      grid-template-columns: 11rem 1fr;
+      align-items: stretch;
+    }
+    .pc--compact .pc__cover {
+      aspect-ratio: auto;
+      min-height: 8.5rem;
+    }
+    .pc--compact .pc__body {
+      padding: 0.5rem 0.5rem 0.5rem 0.25rem;
+    }
   }
 
   /* ---------- الوضع النهاري ---------- */
+  :root[data-theme="light"] .pc {
+    background-color: #ffffff;
+    border-color: rgb(20 24 40 / 0.12);
+  }
   :root[data-theme="light"] .pc__cover {
-    background-color: #ffffff;
-    border-color: rgb(20 24 40 / 0.12);
+    background-color: rgb(20 24 40 / 0.03);
+    border-color: rgb(20 24 40 / 0.1);
   }
-  :root[data-theme="light"] .pc__badge {
+  :root[data-theme="light"] .pc__more {
     color: var(--color-primary-dark, #e06300);
-    background-color: #ffffff;
-    border-color: rgb(255 122 0 / 0.3);
   }
-  :root[data-theme="light"] .pc__tags li {
-    background-color: #ffffff;
-    border-color: rgb(20 24 40 / 0.12);
-  }
-  :root[data-theme="light"] .pc--compact {
-    background-color: #ffffff;
-    border-color: rgb(20 24 40 / 0.12);
+
+  @media (prefers-reduced-motion: reduce) {
+    .pc,
+    .pc__cover,
+    .pc__title,
+    .pc__more,
+    .pc__more-icon {
+      transition: none;
+      transform: none;
+    }
   }
 </style>

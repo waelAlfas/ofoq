@@ -6,15 +6,20 @@ import Icon from "../ui/Icon.astro";
 export interface ServiceItem {
   slug: string;
   title: string;
-  summary: string;
+  summary?: string | null;
+  icon?: string | null;
+  image_url?: string | null;
+  features?: string[];
 }
 
 interface Props {
-  services: ServiceItem[];
+  services?: ServiceItem[];
 }
 
-const { services } = Astro.props;
+const { services = [] } = Astro.props;
+const items = Array.isArray(services) ? services : [];
 ---
+
 
 <section class="svc" aria-labelledby="svc-title">
   <!-- الفاصل العلوي: بحر هادئ من خمس طبقات، لكل طبقة شكل وطول موجة وسرعة واتجاه مختلف.

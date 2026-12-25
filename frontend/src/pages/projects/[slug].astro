@@ -2,80 +2,354 @@
 import MainLayout from "../../layouts/MainLayout.astro";
 import PageHeader from "../../components/ui/PageHeader.astro";
 import Section from "../../components/ui/Section.astro";
-import ProjectCover from "../../components/projects/ProjectCover.astro";
 import CtaBanner from "../../components/common/CtaBanner.astro";
-import { getAllProjects } from "../../services/projectService.js";
+import { getAllProjects, getProjectBySlug } from "../../services/projectService.js";
 
 export async function getStaticPaths() {
-  const projects = await getAllProjects();
-  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+  const list = await getAllProjects();
+  const safeList = Array.isArray(list) ? list : [];
+
+  return safeList
+    .filter((project) => project && typeof project.slug === "string" && project.slug.trim().length > 0)
+    .map((project) => ({
+      params: { slug: project.slug },
+      props: { initialProject: project },
+    }));
 }
 
-const { project } = Astro.props;
+const { slug } = Astro.params;
+const { initialProject } = Astro.props;
+const project = slug ? (await getProjectBySlug(slug)) ?? initialProject : initialProject;
+
+if (!project) {
+  return Astro.redirect("/404");
+}
+
+const tags = Array.isArray(project.tags)
+  ? project.tags.filter(Boolean)
+  : typeof project.tags === "string"
+    ? project.tags.split(",").map((t) => t.trim()).filter(Boolean)
+    : [];
+
+const galleryImages = [
+  project.cover_url ?? project.cover ?? null,
+  ...(Array.isArray(project.gallery_urls)
+    ? project.gallery_urls
+    : Array.isArray(project.gallery)
+      ? project.gallery
+      : Array.isArray(project.images)
+        ? project.images
+        : []),
+]
+  .filter((src): src is string => typeof src === "string" && src.trim().length > 0)
+  .filter((url, idx, arr) => arr.indexOf(url) === idx);
+
+const detailText =
+  (typeof project.description === "string" && project.description.trim()) ||
+  (typeof project.body === "string" && project.body.trim()) ||
+  project.summary ||
+  "";
 ---
 
-<MainLayout title={project.title} description={project.summary}>
-  <PageHeader
-    title={project.title}
-    subtitle={project.summary}
-    crumbs={[{ label: "المشاريع", href: "/projects" }, { label: project.title }]}
-  />
-
-  <Section>
-    {
-      project.example && (
-        <p class="mb-6 w-fit rounded-full bg-white/80 px-4 py-2 text-sm text-muted shadow-[inset_0_0_0_1px_rgba(20,20,27,0.08)]">
-          هذا نموذج توضيحي وليس مشروعاً منفذاً لعميل.
-        </p>
-      )
-    }
-
-    <div class="group reveal relative aspect-[16/8] overflow-hidden rounded-[2rem] bg-surface-2 shadow-[0_40px_70px_-34px_rgba(20,20,27,0.5)]" data-reveal="scale">
-      <ProjectCover project={project} />
+<MainLayout title={project.meta_title || project.title} description={project.meta_description || project.summary}>
+  <div class="project-detail-page" dir="rtl">
+    <div class="project-header-tight">
+      <PageHeader
+        crumbs={[{ label: "المشاريع", href: "/projects" }, { label: project.title }]}
+      />
     </div>
 
-    <div class="mt-14 grid gap-12 lg:grid-cols-3">
-      <div class="space-y-10 lg:col-span-2">
-        <div>
-          <h2 class="text-2xl font-bold">عن المشروع</h2>
-          <p class="mt-4 text-lg leading-9 text-muted">{project.description}</p>
+    <Section class="project-section-tight">
+      <div class="space-y-8 text-right">
+        {galleryImages.length > 0 && (
+          <div class="pd-strip-wrap">
+            <div class="pd-strip" data-drag-scroll tabindex="0" aria-label="معرض صور المشروع">
+              {galleryImages.map((src, i) => (
+                <figure class="pd-shot">
+                  <img
+                    src={src}
+                    alt={`${project.title} - صورة ${i + 1}`}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    draggable="false"
+                  />
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <header class="space-y-1.5 border-b border-line/70 pb-4 text-right">
+          <h1 class="text-3xl font-bold text-right">{project.title}</h1>
+          {(project.category || project.year) && (
+            <p class="text-sm font-semibold text-primary text-right">
+              {[project.category, project.year].filter(Boolean).join(" • ")}
+            </p>
+          )}
+        </header>
+
+        <div class="space-y-5">
+          <h2 class="text-2xl font-bold text-right">عن المشروع</h2>
+          {detailText && <p class="whitespace-pre-line text-xl leading-10 text-muted text-right">{detailText}</p>}
+
+          {
+            tags.length > 0 && (
+              <div class="space-y-3 pt-2">
+                <h3 class="text-xl font-bold text-right">أبرز الميزات</h3>
+                <ul class="list-disc space-y-2 pr-6 text-lg leading-9 text-muted text-right">
+                  {tags.map((feature) => <li>{feature}</li>)}
+                </ul>
+              </div>
+            )
+          }
         </div>
+
         {
-          project.challenge && (
-            <div>
-              <h2 class="text-2xl font-bold">التحدي</h2>
-              <p class="mt-4 text-lg leading-9 text-muted">{project.challenge}</p>
-            </div>
-          )
-        }
-        {
-          project.solution && (
-            <div>
-              <h2 class="text-2xl font-bold">الحل</h2>
-              <p class="mt-4 text-lg leading-9 text-muted">{project.solution}</p>
-            </div>
+          (project.client_name || project.project_url) && (
+            <dl class="grid grid-cols-1 divide-y divide-line/70 border-y border-line/70 bg-transparent text-right sm:grid-cols-2">
+              {
+                project.client_name && (
+                  <div class="py-5 sm:pe-6">
+                    <dt class="text-sm text-muted">العميل</dt>
+                    <dd class="mt-1 font-bold">{project.client_name}</dd>
+                  </div>
+                )
+              }
+              {
+                project.project_url && (
+                  <div class="py-5 sm:ps-6">
+                    <dt class="text-sm text-muted">رابط المشروع</dt>
+                    <dd class="mt-1">
+                      <a
+                        href={project.project_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 font-bold text-primary hover:underline"
+                      >
+                        <span>زيارة المشروع</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </dd>
+                  </div>
+                )
+              }
+            </dl>
           )
         }
       </div>
-
-      <dl class="glass h-fit divide-y divide-line/70 overflow-hidden rounded-3xl lg:sticky lg:top-32">
-        <div class="p-6">
-          <dt class="text-sm text-muted">المجال</dt>
-          <dd class="mt-1 font-bold">{project.category}</dd>
-        </div>
-        <div class="p-6">
-          <dt class="text-sm text-muted">السنة</dt>
-          <dd class="mt-1 font-bold">{project.year}</dd>
-        </div>
-        <div class="p-6">
-          <dt class="text-sm text-muted">أبرز الميزات</dt>
-          <dd class="mt-3 flex flex-wrap gap-2">
-            {project.tags.map((tag) => <span class="rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary-dark">{tag}</span>)}
-          </dd>
-        </div>
-      </dl>
-    </div>
-  </Section>
+    </Section>
+  </div>
 
   <CtaBanner title="هل لديك مشروع مشابه؟" />
 </MainLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-drag-scroll]").forEach((track) => {
+    let isPointerDown = false;
+    let isDragging = false;
+    let startX = 0;
+    let lastX = 0;
+    let lastTime = 0;
+    let velocity = 0; // px per ms
+    let rafId = 0;
+    let snapTimer = 0;
+
+    const stopMomentum = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const scheduleSnap = () => {
+      clearTimeout(snapTimer);
+      snapTimer = window.setTimeout(() => {
+        track.classList.remove("is-free-scrolling");
+      }, 140);
+    };
+
+    const startMomentum = () => {
+      stopMomentum();
+      let prevTime = performance.now();
+
+      const step = (now: number) => {
+        const dt = Math.min(now - prevTime, 32);
+        prevTime = now;
+
+        track.scrollLeft -= velocity * dt;
+        // احتكاك ناعم يعطي إحساساً طبيعياً بالقصور الذاتي
+        velocity *= Math.pow(0.92, dt / 16);
+
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (Math.abs(track.scrollLeft) >= maxScroll && maxScroll > 0) {
+          velocity = 0;
+        }
+
+        if (Math.abs(velocity) > 0.04) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          rafId = 0;
+          scheduleSnap();
+        }
+      };
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      stopMomentum();
+      clearTimeout(snapTimer);
+      isPointerDown = true;
+      isDragging = false;
+      startX = e.clientX;
+      lastX = e.clientX;
+      lastTime = performance.now();
+      velocity = 0;
+      track.setPointerCapture(e.pointerId);
+    });
+
+    track.addEventListener("pointermove", (e) => {
+      if (!isPointerDown) return;
+      const dxFromStart = e.clientX - startX;
+
+      if (!isDragging && Math.abs(dxFromStart) > 5) {
+        isDragging = true;
+        track.classList.add("is-dragging", "is-free-scrolling");
+      }
+
+      if (!isDragging) return;
+
+      const now = performance.now();
+      const dt = Math.max(now - lastTime, 1);
+      const dx = e.clientX - lastX;
+
+      track.scrollLeft -= dx;
+      // تنعيم السرعة لتفادي الطفرات المفاجئة عند الإفلات
+      velocity = velocity * 0.65 + (dx / dt) * 0.35;
+
+      lastX = e.clientX;
+      lastTime = now;
+    });
+
+    const endDrag = (e: PointerEvent) => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      if (track.hasPointerCapture(e.pointerId)) {
+        track.releasePointerCapture(e.pointerId);
+      }
+      track.classList.remove("is-dragging");
+
+      if (isDragging) {
+        isDragging = false;
+        if (Math.abs(velocity) > 0.12) {
+          startMomentum();
+        } else {
+          scheduleSnap();
+        }
+      }
+    };
+
+    track.addEventListener("pointerup", endDrag);
+    track.addEventListener("pointercancel", endDrag);
+
+    // تحويل عجلة الماوس العمودية إلى تمرير أفقي سلس
+    track.addEventListener(
+      "wheel",
+      (e) => {
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+        e.preventDefault();
+        stopMomentum();
+        track.classList.add("is-free-scrolling");
+        track.scrollLeft += e.deltaY * 1.1;
+        scheduleSnap();
+      },
+      { passive: false }
+    );
+  });
+</script>
+
+<style>
+  .project-detail-page,
+  .project-detail-page :global(h1),
+  .project-detail-page :global(h2),
+  .project-detail-page :global(h3),
+  .project-detail-page :global(p),
+  .project-detail-page :global(ul),
+  .project-detail-page :global(li),
+  .project-detail-page :global(dl),
+  .project-detail-page :global(nav) {
+    text-align: right;
+  }
+
+  .project-header-tight :global(header),
+  .project-header-tight :global(section),
+  .project-header-tight > div {
+    padding-bottom: 0.75rem !important;
+    margin-bottom: 0 !important;
+  }
+
+  .project-section-tight {
+    padding-top: 1rem !important;
+  }
+
+  .pd-strip-wrap {
+    max-width: 72rem;
+    margin-inline: auto;
+    position: relative;
+  }
+
+  .pd-strip {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    padding-bottom: 0.35rem;
+    cursor: grab;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .pd-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pd-strip.is-free-scrolling {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+  }
+
+  .pd-strip.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .pd-shot {
+    flex: 0 0 clamp(17rem, 36vw, 28rem);
+    margin: 0;
+    aspect-ratio: 16 / 10;
+    max-height: 21rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid var(--color-line, #262b40);
+    background-color: var(--color-surface-2, #1a1e2e);
+    scroll-snap-align: start;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pd-strip:not(.is-dragging) .pd-shot:hover {
+    transform: translateY(-2px);
+  }
+
+  .pd-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+</style>

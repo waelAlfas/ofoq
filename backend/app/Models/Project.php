@@ -16,18 +16,13 @@ class Project extends Model
         'slug',
         'category',
         'year',
-        'accent',
         'summary',
         'description',
-        'challenge',
-        'solution',
         'tags',
         'cover_image',
         'gallery',
         'client_name',
         'project_url',
-        'is_featured',
-        'is_example',
         'status',
         'sort_order',
         'meta_title',
@@ -40,8 +35,6 @@ class Project extends Model
             'tags' => 'array',
             'gallery' => 'array',
             'year' => 'integer',
-            'is_featured' => 'boolean',
-            'is_example' => 'boolean',
             'status' => PublishStatus::class,
             'sort_order' => 'integer',
         ];
@@ -50,11 +43,6 @@ class Project extends Model
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', PublishStatus::Published);
-    }
-
-    public function scopeFeatured(Builder $query): Builder
-    {
-        return $query->where('is_featured', true);
     }
 
     public function scopeOrdered(Builder $query): Builder

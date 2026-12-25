@@ -2,14 +2,14 @@
 import Container from "./Container.astro";
 
 // crumbs: [{ label, href }] — العنصر الأخير يُعرض نصاً فقط
-const { title, subtitle, crumbs = [] } = Astro.props;
+const { title, subtitle, crumbs = [], compact = false } = Astro.props;
 ---
 
 <header class="ph relative isolate overflow-hidden">
-  <Container class="relative py-12 sm:py-16 md:py-24">
+  <Container class={`relative ${compact ? "pt-6 pb-2" : "py-12 sm:py-16 md:py-24"}`}>
     {
       crumbs.length > 0 && (
-        <nav aria-label="مسار الصفحة" class="page-in mb-6">
+        <nav aria-label="مسار الصفحة" class={`page-in ${title ? "mb-6" : "mb-0"}`}>
           <ol class="crumbs">
             <li><a href="/">الرئيسية</a></li>
             {crumbs.map((c) => (
@@ -22,7 +22,7 @@ const { title, subtitle, crumbs = [] } = Astro.props;
         </nav>
       )
     }
-    <h1 class="ph__title page-in" style="--d:.1s">{title}</h1>
+    {title && <h1 class="ph__title page-in" style="--d:.1s">{title}</h1>}
     {subtitle && <p class="ph__sub page-in" style="--d:.25s">{subtitle}</p>}
   </Container>
 </header>

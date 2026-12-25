@@ -1,0 +1,305 @@
+---
+import Icon from "../ui/Icon.astro";
+import ProjectCover from "./ProjectCover.astro";
+
+interface Props {
+  project: any;
+  images?: string[];
+  class?: string;
+}
+
+const { project, images = [], class: className = "" } = Astro.props;
+const safeImages = (Array.isArray(images) ? images : []).filter(
+  (src): src is string => typeof src === "string" && src.trim().length > 0,
+);
+const total = safeImages.length;
+const many = total > 1;
+---
+
+<div class:list={["gal", className]} data-gallery>
+  <div class="gal__stage" data-stage>
+    {
+      total > 0 ? (
+        <div class="gal__slides">
+          {safeImages.map((src, i) => (
+            <figure class:list={["gal__slide", i === 0 && "is-on"]} data-slide data-src={src}>
+              <img
+                src={src}
+                alt={`${project?.title ?? "مشروع"} - صورة ${i + 1}`}
+                loading={i === 0 ? "eager" : "lazy"}
+                decoding="async"
+                draggable="false"
+              />
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div class="gal__fallback" aria-hidden="true">
+          <ProjectCover project={project} />
+        </div>
+      )
+    }
+
+    {
+      total > 0 && (
+        <>
+          <button type="button" class="gal__btn gal__zoom" data-zoom aria-label="تكبير الصورة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg>
+          </button>
+          <span class="gal__count" data-count dir="ltr">1 / {total}</span>
+        </>
+      )
+    }
+
+    {
+      many && (
+        <>
+          <button type="button" class="gal__btn gal__nav gal__nav--prev" data-prev aria-label="الصورة السابقة">
+            <Icon name="arrow" class="h-5 w-5 flip" />
+          </button>
+          <button type="button" class="gal__btn gal__nav gal__nav--next" data-next aria-label="الصورة التالية">
+            <Icon name="arrow" class="h-5 w-5" />
+          </button>
+        </>
+      )
+    }
+  </div>
+
+  {
+    many && (
+      <ul class="gal__thumbs" aria-label="صور المشروع">
+        {safeImages.map((src, i) => (
+          <li>
+            <button type="button" class="gal__thumb" data-thumb aria-label={`عرض الصورة ${i + 1}`} aria-current={i === 0 ? "true" : "false"}>
+              <img src={src} alt="" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    total > 0 && (
+      <dialog class="lb" data-lb aria-label="عرض الصورة">
+        <img alt="" />
+        <button type="button" class="gal__btn lb__close" data-lb-close aria-label="إغلاق"><Icon name="close" class="h-5 w-5" /></button>
+        {many && (
+          <>
+            <button type="button" class="gal__btn gal__nav gal__nav--prev" data-prev aria-label="السابقة"><Icon name="arrow" class="h-5 w-5 flip" /></button>
+            <button type="button" class="gal__btn gal__nav gal__nav--next" data-next aria-label="التالية"><Icon name="arrow" class="h-5 w-5" /></button>
+          </>
+        )}
+        <span class="gal__count lb__count" data-lb-count dir="ltr"></span>
+      </dialog>
+    )
+  }
+</div>
+
+<style>
+  .gal { position: relative; }
+
+  .gal__stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: 1.75rem;
+    border: 1px solid var(--color-line, #262b40);
+    background: var(--color-surface, #131622);
+    touch-action: pan-y pinch-zoom;
+  }
+  @media (min-width: 640px) { .gal__stage { aspect-ratio: 16 / 9; } }
+  @media (min-width: 1024px) { .gal__stage { aspect-ratio: 16 / 8; border-radius: 2rem; } }
+
+  .gal__slides { position: absolute; inset: 0; display: grid; }
+  .gal__slide {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    cursor: zoom-in;
+    transition: opacity 0.6s var(--ease-out-expo), visibility 0s linear 0.6s;
+  }
+  .gal__slide.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .gal__slide img { width: 100%; height: 100%; object-fit: cover; user-select: none; }
+  .gal__fallback { position: absolute; inset: 0; }
+
+  .gal__btn {
+    position: absolute;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: var(--color-ink);
+    background: color-mix(in srgb, var(--color-bg, #0c0e16) 70%, transparent);
+    border: 1px solid var(--color-line, #262b40);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.4s var(--ease-out-expo);
+  }
+  .gal__btn:active { transform: scale(0.94); }
+  @media (hover: hover) {
+    .gal__btn:hover { color: #fff; background: var(--color-primary, #ea580c); border-color: transparent; }
+  }
+  .gal__btn :global(.flip) { transform: rotate(180deg); }
+
+  .gal__nav { top: 50%; margin-top: -1.375rem; }
+  .gal__nav--prev { inset-inline-start: 0.9rem; }
+  .gal__nav--next { inset-inline-end: 0.9rem; }
+  .gal__zoom { top: 0.9rem; inset-inline-end: 0.9rem; width: 2.5rem; height: 2.5rem; }
+  .gal__zoom svg { width: 1.1rem; height: 1.1rem; }
+
+  .gal__count {
+    position: absolute;
+    z-index: 3;
+    bottom: 0.9rem;
+    inset-inline-start: 0.9rem;
+    padding: 0.25rem 0.8rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+    background: color-mix(in srgb, var(--color-bg, #0c0e16) 70%, transparent);
+    border: 1px solid var(--color-line, #262b40);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .gal__thumbs {
+    display: flex;
+    gap: 0.65rem;
+    margin-top: 0.85rem;
+    padding: 0.2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .gal__thumbs::-webkit-scrollbar { display: none; }
+  .gal__thumb {
+    display: block;
+    flex: 0 0 auto;
+    width: 6.5rem;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 0.9rem;
+    border: 2px solid transparent;
+    background: var(--color-surface-2, #1a1e2e);
+    opacity: 0.55;
+    cursor: pointer;
+    transition: opacity 0.3s, border-color 0.3s, transform 0.4s var(--ease-out-expo);
+  }
+  @media (min-width: 640px) { .gal__thumb { width: 8rem; } }
+  .gal__thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .gal__thumb[aria-current="true"] { opacity: 1; border-color: var(--color-primary, #ea580c); }
+  @media (hover: hover) { .gal__thumb:hover { opacity: 1; transform: translateY(-2px); } }
+
+  .lb {
+    width: min(96vw, 82rem);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    overflow: visible;
+  }
+  .lb::backdrop { background: rgb(5 7 12 / 0.9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .lb > img { display: block; width: 100%; max-height: 86vh; object-fit: contain; border-radius: 1rem; }
+  .lb .gal__btn { color: #fff; background: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.2); }
+  .lb__close { top: 0.75rem; inset-inline-end: 0.75rem; }
+  .lb__count { color: #fff; background: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.2); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gal__slide { transition: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>("[data-slide]")];
+    if (slides.length === 0) return;
+
+    const thumbs = [...root.querySelectorAll<HTMLButtonElement>("[data-thumb]")];
+    const count = root.querySelector<HTMLElement>("[data-count]");
+    const stage = root.querySelector<HTMLElement>("[data-stage]");
+    const dlg = root.querySelector<HTMLDialogElement>("[data-lb]");
+    const lbImg = dlg?.querySelector<HTMLImageElement>("img");
+    const lbCount = dlg?.querySelector<HTMLElement>("[data-lb-count]") ?? null;
+    const total = slides.length;
+    let i = 0;
+
+    const syncLightbox = () => {
+      const slide = slides[i];
+      const img = slide?.querySelector<HTMLImageElement>("img");
+      if (!slide || !img || !lbImg) return;
+      const src = slide.dataset.src || img.currentSrc || img.src;
+      if (lbImg.src !== src) lbImg.src = src;
+      lbImg.alt = img.alt;
+      if (lbCount) lbCount.textContent = `${i + 1} / ${total}`;
+    };
+
+    const go = (n: number) => {
+      i = (n + total) % total;
+      slides.forEach((s, k) => s.classList.toggle("is-on", k === i));
+      thumbs.forEach((t, k) => {
+        t.setAttribute("aria-current", String(k === i));
+        if (k === i) t.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      });
+      if (count) count.textContent = `${i + 1} / ${total}`;
+      if (dlg?.open) syncLightbox();
+    };
+
+    root.querySelectorAll("[data-prev]").forEach((b) => b.addEventListener("click", () => go(i - 1)));
+    root.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => go(i + 1)));
+    thumbs.forEach((t, k) => t.addEventListener("click", () => go(k)));
+
+    const openLightbox = () => {
+      if (!dlg) return;
+      syncLightbox();
+      if (typeof dlg.showModal === "function") dlg.showModal();
+      else dlg.setAttribute("open", "");
+    };
+    root.querySelector("[data-zoom]")?.addEventListener("click", openLightbox);
+    slides.forEach((s) => s.addEventListener("click", openLightbox));
+    root.querySelector("[data-lb-close]")?.addEventListener("click", () => dlg?.close());
+    dlg?.addEventListener("click", (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+      const active = dlg?.open || root.contains(document.activeElement);
+      if (!active || total < 2) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        go(i + 1);
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        go(i - 1);
+      }
+    });
+
+    if (stage && total > 1) {
+      let x0: number | null = null;
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse") return;
+        x0 = e.clientX;
+      });
+      stage.addEventListener("pointerup", (e) => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0;
+        x0 = null;
+        if (Math.abs(dx) < 40) return;
+        go(dx > 0 ? i + 1 : i - 1);
+      });
+      stage.addEventListener("pointercancel", () => (x0 = null));
+    }
+  });
+</script>
